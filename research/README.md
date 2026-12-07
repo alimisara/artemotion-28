@@ -32,3 +32,7 @@ These CPU checks use only official training data for the priors and score the re
 | ST3 | Vote-pooled training prior by language | 0.36439 contrast and 0.86776 bits |
 
 The ST1 control provides a floor for the text experiments. A ranked multimodal run must pass the image-conditioning check.
+
+## Swahili experiments
+
+Use the exact identifier `Swahili`. Keep multilingual transfer data in the official training partition and report language support and task-wide metrics. Both ST1 and ST3 use `research.siglip.siglip_features(root / "images", names, image_cache_dir)`. Set the same cache directory, dependency versions and device family in both Colab sessions. The module uses pooled SigLIP 2 vision states at revision `75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2` and emits normalized float32 vectors. The cache namespaces SigLIP 2 and CLIP separately and writes each image atomically. A cache hit uses the installed vision dependencies without loading weights.
