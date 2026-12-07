@@ -559,7 +559,8 @@ in each of ST1 and ST2. The development phase scores every language in the
 `val` split, and every one meets these minimums there.
 
 Do not use annotations of the evaluation paintings from any other source,
-including the original ArtELingo release.
+including the original ArtELingo release (see
+[Can I use LLMs or additional data?](#can-i-use-llms-or-additional-data)).
 
 ---
 
@@ -703,9 +704,28 @@ image. Predict every row normally. Decoys never count toward your scores; they
 only measure whether your multimodal run uses the image and whether your
 text-only run ignores it.
 
+<a id="can-i-use-llms-or-additional-data"></a>
 **Can I use LLMs or additional data?**
-Guidance will be published with the competition platform details. Any external
-resources must be cited in your system description paper.
+Yes, with one restriction.
+
+- **Models.** Pretrained image, language and vision-language models (including
+  LLMs) are allowed in every subtask, frozen or fine-tuned. There is no limit on
+  the number or size of models in your system.
+- **Additional labeled data.** Allowed, including the original
+  [ArtELingo](https://github.com/Vision-CAIR/artelingo) and ArtEmis
+  annotations, **except** for the evaluation paintings: your Evaluation-phase
+  system must not use any annotation, from any source, of a painting in
+  `phase_inputs/test/`. `phase_inputs/test/st3_test.csv`, released on 10 January
+  2027, lists every evaluation painting of all three subtasks; filter your
+  external data against it before training your final system.
+- **Training splits.** During the Development phase, train on `train` only,
+  since that phase is scored on `val`. For the Evaluation phase you may train on
+  `train` and `val` together.
+- **Unlabeled images.** Allowed, including the evaluation images (for example
+  for self-training on your own predictions).
+
+Cite every external resource in your system description paper. Organizers may
+ask teams for their code to verify results.
 
 **Do I get the artwork images?**
 Yes, mirrored here for convenience. They are third-party works and are not
