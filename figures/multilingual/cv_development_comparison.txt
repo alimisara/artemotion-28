@@ -1,0 +1,1 @@
+Original ST2 training_cv.csv and verified Development probabilities. Train-fold points use simulated reveals and fold-specific fitting. Development uses official reveals and full-Train fits. Lower is better within each panel.

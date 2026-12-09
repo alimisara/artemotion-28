@@ -1,0 +1,10 @@
+painting,mask,source_language,source_p_positive,source_prior,source_residual
+giorgio-morandi_cortile-di-via-fondazza-1956,0,Hausa,0.8,0.7658064516129032,0.03419354838709687
+giorgio-morandi_cortile-di-via-fondazza-1956,0,Igbo,0.4,0.7569739952718676,-0.3569739952718676
+giorgio-morandi_cortile-di-via-fondazza-1956,0,Kyrgyz,0.0,0.4937810945273632,-0.4937810945273632
+giorgio-morandi_cortile-di-via-fondazza-1956,1,Vietnamese,1.0,0.6633771929824561,0.3366228070175439
+giorgio-morandi_cortile-di-via-fondazza-1956,1,Yoruba,1.0,0.6264505119453925,0.3735494880546075
+giorgio-morandi_cortile-di-via-fondazza-1956,1,Igbo,0.4,0.7569739952718676,-0.3569739952718676
+giorgio-morandi_cortile-di-via-fondazza-1956,2,Kyrgyz,0.0,0.4937810945273632,-0.4937810945273632
+giorgio-morandi_cortile-di-via-fondazza-1956,2,Yoruba,1.0,0.6264505119453925,0.3735494880546075
+giorgio-morandi_cortile-di-via-fondazza-1956,2,Igbo,0.4,0.7569739952718676,-0.3569739952718676

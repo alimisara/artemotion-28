@@ -1,0 +1,3 @@
+split,annotations,paintings,raw_languages,valid_annotations,excluded_annotations,all_painting_language_groups,groups_with_valid_votes,groups_with_1_to_4_valid_votes,eligible_annotations,eligible_groups,eligible_paintings,eligible_languages,swahili_eligible_groups,groups_with_no_mappable_votes
+train,165013,1572,28,152447,12566,39106,39028,23009,82072,16019,1571,25,993,78
+val,8732,86,28,8057,675,2076,2071,1222,4320,849,85,22,55,5

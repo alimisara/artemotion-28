@@ -1,0 +1,185 @@
+case_id,painting,language,role,emotion,caption,polarity
+C01,albrecht-durer_the-sudarium-of-st-veronica-1510,Chinese,revealed,sadness,三个男人看着手上拿着的画像，呆呆的望着，给人一种伤感悲伤的感觉。,negative
+C01,albrecht-durer_the-sudarium-of-st-veronica-1510,Chinese,revealed,sadness,画面中的人低着头展开手绢，上有一个生动的头像，让人感到伤感。,negative
+C01,albrecht-durer_the-sudarium-of-st-veronica-1510,Chinese,revealed,contentment,几个穿着灰色衣服戴着灰色发巾的男子，看着很严肃。,positive
+C01,albrecht-durer_the-sudarium-of-st-veronica-1510,Chinese,revealed,contentment,女子站在中间，手上拿着一幅画，给人一种满足的感觉,positive
+C01,albrecht-durer_the-sudarium-of-st-veronica-1510,Chinese,revealed,fear,中间女子手里的透明袋子里居然装了一个男人的头颅，让人觉得害怕。,negative
+C01,albrecht-durer_the-sudarium-of-st-veronica-1510,Chinese,revealed,contentment,三人拿着一个头像，聊的津津有味。,positive
+C01,albrecht-durer_the-sudarium-of-st-veronica-1510,Igbo,revealed,sadness,"Umu nwoke atọ, abụọ n'ime ha emela agadi karịa onye nke nọ n'etiti, obi adighi ha mma onyikwara ka ọbụ ihe osise Jizọs onye nke nọ n'etiti ji n'aka na eme ha obi ọjọọ.",negative
+C01,albrecht-durer_the-sudarium-of-st-veronica-1510,Igbo,revealed,excitement,Etu ndị a si gbakọọ ọnụ n'ebe a na-egosipụta ịdị n'otu,positive
+C01,albrecht-durer_the-sudarium-of-st-veronica-1510,Igbo,revealed,awe,Otu nwaanyị na-esetipụ akwa e sere ịhu mmadụ n'ịhu ụmụnwoke abụọ,positive
+C01,albrecht-durer_the-sudarium-of-st-veronica-1510,Igbo,revealed,sadness,Nwaanyị nọ n'etiti mmadụ ato ji uwe esere ihu mmadụ na ya. Etu ndi a si mee ihu gosiri na ha nọ n'ihe mgbu.,negative
+C01,albrecht-durer_the-sudarium-of-st-veronica-1510,Igbo,revealed,fear,E bepụrụ isi nwoke a dị n'ime akwa nwaayị a ji.,negative
+C01,albrecht-durer_the-sudarium-of-st-veronica-1510,Indonesian,revealed,fear,Adegan tersebu terlihat sangat suram dan memprihatinkan. Seorang pria dipasung di sebuah ruangan yang sangat sempit.,negative
+C01,albrecht-durer_the-sudarium-of-st-veronica-1510,Indonesian,revealed,sadness,Tiga pria di dalam gambar tampak sedih sambil memandangi kepala pria yang ada di hadapan mereka. Tampaknya mereka tidak menyukai tugas itu.,negative
+C01,albrecht-durer_the-sudarium-of-st-veronica-1510,Indonesian,revealed,fear,Seorang pria tampak dipasung dan dijaga ketat oleh tiga orang dewasa.,negative
+C01,albrecht-durer_the-sudarium-of-st-veronica-1510,Indonesian,revealed,sadness,Pria yang ada di tengah sedang menerima hukuman yang dilaksanakan oleh tiga orang pria dewasa di sekelilingnya. Wajahnya tampak sedih dan menyesal.,negative
+C01,albrecht-durer_the-sudarium-of-st-veronica-1510,Indonesian,revealed,fear,sketsa tiga orang pria sedang berdiskusi mengenai tawanan kepala musuhnya,negative
+C01,albrecht-durer_the-sudarium-of-st-veronica-1510,IsiZulu,revealed,sadness,"Umdwebo uveza abalisa ababili, oyedwa uphethe isikhiye esikhulu ngesandla omunye uphethe inkemba. Owesifazane yena uphethe indwangu esathawula enombuso bowesilisa ogqoke umqhele wameva",negative
+C01,albrecht-durer_the-sudarium-of-st-veronica-1510,IsiZulu,revealed,awe,Kuhlangane isizwe sonke kuzobekwa umkhulu njengenkosi ngoba ethembekile.,positive
+C01,albrecht-durer_the-sudarium-of-st-veronica-1510,IsiZulu,revealed,sadness,"Babukeka ngathi bakhumbula usuku lokuhlushwa kukaJesu ngoba bephakamise isithombe esifaniswa naye, laludabukisa usuku lakhe.",negative
+C01,albrecht-durer_the-sudarium-of-st-veronica-1510,IsiZulu,revealed,sadness,"Lesi sithombe sibonisa amadoda abukeka njengabalandeli bakaJesu edangele ekamelweni, lokhu kungiphatha kabi njengoba lokhu kwaba ukulahlekelwa iNkosi yabo.",negative
+C01,albrecht-durer_the-sudarium-of-st-veronica-1510,IsiZulu,revealed,contentment,Abantu abamile ekhombaneni owesifazane uphethe indwangu enekhanda elinomqhele wameva kusho ukuthi uJesu kunokwaneliseka,positive
+C01,albrecht-durer_the-sudarium-of-st-veronica-1510,Malay,revealed,fear,mereka memegang kain yang mempunyai wajah orang lain seperti hendak diburu,negative
+C01,albrecht-durer_the-sudarium-of-st-veronica-1510,Malay,revealed,sadness,Tiga orang awam sedang meratapi tentang seseorang,negative
+C01,albrecht-durer_the-sudarium-of-st-veronica-1510,Malay,revealed,awe,mereka memegang kain yang terdapat muka seseorang di atasnya,positive
+C01,albrecht-durer_the-sudarium-of-st-veronica-1510,Malay,revealed,sadness,Dua orang lelaki tua dan seorang wanita sedang memegang kain bergambar seorang lelaki kelihatan sedih.,negative
+C01,albrecht-durer_the-sudarium-of-st-veronica-1510,Malay,revealed,awe,"""Seorang lelaki kelihatan memegang kunci bersaiz gergasi dan seorang lagi memegang pedang. "" 47",positive
+C01,albrecht-durer_the-sudarium-of-st-veronica-1510,Tamil,revealed,sadness,இயேசு கிறிஸ்துவின் முகம் பதித்த துணியை மூவரும் சேர்ந்து பிடித்துள்ளார் ஆழந்த சோகத்திலும் உள்ளார்கள்.,negative
+C01,albrecht-durer_the-sudarium-of-st-veronica-1510,Tamil,revealed,fear,ஓர் அரண்மனையில் இரு வீரர்கள் நின்றுக் கொண்டு இருக்கிறார்கள் அவர்கள் அருகில் ராஜா ஒருவனின் தலையை மற்றும் வைத்து நின்றுக் கொண்டு இருக்கிறான்,negative
+C01,albrecht-durer_the-sudarium-of-st-veronica-1510,Tamil,revealed,fear,முதியவருடையா கையில் நீளமான கத்தி இருப்பதை பார்ப்பதற்கு பயமாக உள்ளது,negative
+C01,albrecht-durer_the-sudarium-of-st-veronica-1510,Tamil,revealed,sadness,இயேசுவின் பாடுபட்ட புகைப்படத்தை அப்போஸ்தலர்களும் மேரி மாதாவும் கையில் ஏந்தி இருக்கின்றன.,negative
+C01,albrecht-durer_the-sudarium-of-st-veronica-1510,Tamil,revealed,sadness,ஒருவரை மூன்று பேர் பிடித்துக் கொண்டு இருப்பதை பார்க்க சோகமாக இருக்கிறது,negative
+C01,albrecht-durer_the-sudarium-of-st-veronica-1510,Yoruba,revealed,sadness,Ìbànújẹ ló sọ orí àgbà mẹ́ta kodo,negative
+C01,albrecht-durer_the-sudarium-of-st-veronica-1510,Yoruba,revealed,amusement,Orí bàbá apá òsì náà pá bí igún,positive
+C01,albrecht-durer_the-sudarium-of-st-veronica-1510,Yoruba,revealed,fear,"Ìrísí àwọn ènìyàn tó wà nínú àwòrán náà banilẹ́rù, wọn dàbí wèrè pẹ̀lú gbogbo aṣọ tí wọn kó mọ́ra àti Irun Orí méje ìgbọ̀n wọn",negative
+C01,albrecht-durer_the-sudarium-of-st-veronica-1510,Yoruba,revealed,sadness,Ìgbìmọ̀ àwọn àgbà ọkùnrin méjì àti obìnrin kan lórí enì kan,negative
+C01,albrecht-durer_the-sudarium-of-st-veronica-1510,Yoruba,revealed,contentment,Àwòrán àwọn mẹta nínú àwọn ọmọ ẹ̀yìn Jésù,positive
+C02,medi-wechsler-dinu_portrait-of-mamut,Hindi,revealed,sadness,एक बूढ़ा निर्लज इंसान वह चिंतित लग रहा है,negative
+C02,medi-wechsler-dinu_portrait-of-mamut,Hindi,revealed,sadness,यह आदमी बहुत उदास मन से बैठा हुआ है,negative
+C02,medi-wechsler-dinu_portrait-of-mamut,Hindi,revealed,sadness,एक व्यक्ति कुर्सी पर बैठकर कुछ सोच रहा है |,negative
+C02,medi-wechsler-dinu_portrait-of-mamut,Hindi,revealed,contentment,"एक आदमी कुर्सी संतोष से बैठकर धूप ले रहा है, इसे देखकर संतोष का भाव प्रकट होता है।",positive
+C02,medi-wechsler-dinu_portrait-of-mamut,Hindi,revealed,sadness,यह आदमी उदास मन से चाय के कप लिए कुछ सोच रहा है इसकी उदासी देख मुझे भी दुख हुआ,negative
+C02,medi-wechsler-dinu_portrait-of-mamut,Hindi,revealed,something else,शर्ट और पेंट पहने बैठा एक आदमी जिसकी आँखे ठीक से खुली नहीं हैं।,excluded
+C02,medi-wechsler-dinu_portrait-of-mamut,Hindi,revealed,amusement,एक आदमी धूप की रोशनी में कुर्सी पर बैठा है और धूप का आनंद ले रहा है। इसे देखकर आनंद का भाव प्रकट होता है।,positive
+C02,medi-wechsler-dinu_portrait-of-mamut,Malay,revealed,sadness,seorang lelaki berusia merenung jauh dan memandang ke tempat lain,negative
+C02,medi-wechsler-dinu_portrait-of-mamut,Malay,revealed,sadness,Lakaran seorang lelaki tua yang duduk berseorangan kelihatan sedih.,negative
+C02,medi-wechsler-dinu_portrait-of-mamut,Malay,revealed,sadness,seorang lelaki tua duduk di atas kerusi sambil merehatkan tangannya,negative
+C02,medi-wechsler-dinu_portrait-of-mamut,Malay,revealed,sadness,Seorang lelaki tua sedang duduk di atas sebuah kerusi sambil menikmati minuman seorang diri.,negative
+C02,medi-wechsler-dinu_portrait-of-mamut,Malay,revealed,sadness,Seorang lelaki tua yang kesunyian memikirkan nasibnya pada masa akan datang,negative
+C02,medi-wechsler-dinu_portrait-of-mamut,Tagalog,revealed,sadness,Mukhang nawalan na ng paningin ang matandang lalaki kaya siya ay nakaupo na lamang at dinadama ang paligid,negative
+C02,medi-wechsler-dinu_portrait-of-mamut,Tagalog,revealed,sadness,Isang lalaki na nakaupo sa silya at nakapikit ang mga mata.,negative
+C02,medi-wechsler-dinu_portrait-of-mamut,Tagalog,revealed,something else,naningkit ang kaniyang mga mata na mukhang nasilaw sa sikat ng araw,excluded
+C02,medi-wechsler-dinu_portrait-of-mamut,Tagalog,revealed,sadness,Ang pikit niyang mga mata  ay katunayan na siya ay bulag.,negative
+C02,medi-wechsler-dinu_portrait-of-mamut,Tagalog,revealed,sadness,Nkakalungkot talaga ang katandaan minsan dahil parati silang nakaupo at tila nawawalan na ng sigla,negative
+C02,medi-wechsler-dinu_portrait-of-mamut,Tagalog,revealed,sadness,ang nasa larawan ay isang matanda na malungkot,negative
+C02,medi-wechsler-dinu_portrait-of-mamut,Tamil,revealed,sadness,முதியவர் ஒருவர் சோர்வுடன் நாற்காலியில் அமர்ந்து இருப்பது போல் இருக்கிறது,negative
+C02,medi-wechsler-dinu_portrait-of-mamut,Tamil,revealed,amusement,முழுக்கை சட்டை அணிந்த முதியவர் கால்  மேல் கை வைத்து இருக்கிறார்,positive
+C02,medi-wechsler-dinu_portrait-of-mamut,Tamil,revealed,disgust,ஒரு பெரியவர் நாற்காலியில் வெறுப்புடன் அமர்ந்துக்கொண்டு எங்கேயோ பார்த்துக்கொண்டு இருக்கிறார்.,negative
+C02,medi-wechsler-dinu_portrait-of-mamut,Tamil,revealed,sadness,"இதில் ஒரு பெரியவர் சோகத்துடன் நாற்காலியில் அமர்ந்துக்கொண்டு இருக்கிறார், பக்கத்தில் ஒரு கோப்பை உள்ளது.",negative
+C02,medi-wechsler-dinu_portrait-of-mamut,Tamil,revealed,sadness,இதில் உள்ளவர் சோகத்துடன் யாரையோ எதிர்பார்த்து கொண்டியிருப்பது போல் தெரிகிறது,negative
+C02,medi-wechsler-dinu_portrait-of-mamut,Yoruba,revealed,sadness,O dàbí àwòrán ọkùnrin àgbàlagbà tí ó fólójú tí kò sí ní ẹni tí yíò dúró tí,negative
+C02,medi-wechsler-dinu_portrait-of-mamut,Yoruba,revealed,sadness,Ojú bàbá náà kó sínú bí tí afọ́jú tí kò ríran,negative
+C02,medi-wechsler-dinu_portrait-of-mamut,Yoruba,revealed,contentment,Àgbàlagbà a jókò a sì máa wòye ohun gbogbo bó ṣe ń lọ,positive
+C02,medi-wechsler-dinu_portrait-of-mamut,Yoruba,revealed,sadness,Ojú bàbá tó jókòó náà kò ríran dáradára,negative
+C02,medi-wechsler-dinu_portrait-of-mamut,Yoruba,revealed,contentment,Bàbá àgbàlagbà kan jókòó lórí àga tìmùtìmù pẹ̀lú ìtẹ́lọ́rùn,positive
+C03,ad-reinhardt_yellow-painting-1949,Hindi,revealed,amusement,अजीबो गरीब तस्वीर बनाया गया है पीले रंग से,positive
+C03,ad-reinhardt_yellow-painting-1949,Hindi,revealed,contentment,इस दीवार को पीले रंग से रंग आ गया है,positive
+C03,ad-reinhardt_yellow-painting-1949,Hindi,revealed,disgust,सफेद कागज जिसके ऊपर पीले रंग से कोई अजीब सा डिजाइन बना हुआ है।,negative
+C03,ad-reinhardt_yellow-painting-1949,Hindi,revealed,contentment,इस तरह की चिज़्ये में को सुकून देती है,positive
+C03,ad-reinhardt_yellow-painting-1949,Hindi,revealed,disgust,अज़ीब सा दिखने वाला आड़ा तिरछा पीले रंग का डिज़ाइन,negative
+C03,ad-reinhardt_yellow-painting-1949,Hindi,revealed,awe,"सुनहरे रंग से बनी आकृतियाँ है, जो देखने में घुमावदान रास्ते की जैसे लग रही हैं। जिन्हें देखकर आश्चर्य का भाव प्रकट होता है।",positive
+C03,ad-reinhardt_yellow-painting-1949,Indonesian,revealed,disgust,Pola tersebut menyerupai motif kulit ular anakonda yang biasanya berukuran besar.,negative
+C03,ad-reinhardt_yellow-painting-1949,Indonesian,revealed,anger,Lukisan seperti tembok yang dicat secara sembarangan. Sangat menyebalkan.,negative
+C03,ad-reinhardt_yellow-painting-1949,Indonesian,revealed,disgust,Warna kuning dan putih pada gambar menyerupai pola kulit ular. Mengerikan!,negative
+C03,ad-reinhardt_yellow-painting-1949,Indonesian,revealed,disgust,Pola pada gambar menyerupai pola kulit ular piton yang biasanya berukuran besar.,negative
+C03,ad-reinhardt_yellow-painting-1949,Indonesian,revealed,contentment,lukisan abstrak pola berwarna kuning dengan bentuk kotak dan persegi panjang,positive
+C03,ad-reinhardt_yellow-painting-1949,Vietnamese,revealed,contentment,Màu vàng tươi sáng nổi bật trên phông nền trắng.,positive
+C03,ad-reinhardt_yellow-painting-1949,Vietnamese,revealed,excitement,"Màu vàng trên nền trắng tạo cảm giác vui vẻ, tràn đầy năng lượng.",positive
+C03,ad-reinhardt_yellow-painting-1949,Vietnamese,revealed,amusement,Họa tiết sặc sỡ tươi sáng như trong một lễ hội.,positive
+C03,ad-reinhardt_yellow-painting-1949,Vietnamese,revealed,excitement,"Các vệt màu vàng nổi bật trên nền màu trắng, các khối màu có chiều rộng khác nhau tạo ra nhịp điệu trên bề mặt, giống như nhịp điệu của cuộc sống.",positive
+C03,ad-reinhardt_yellow-painting-1949,Vietnamese,revealed,disgust,"""Các vệt màu vàng trông giống cục phân."" 52",negative
+C03,ad-reinhardt_yellow-painting-1949,Yoruba,revealed,contentment,"Àwòrán náà rẹwà pẹ̀lú àwọ̀ yélò àti funfun náà, àwọ̀ méjèèjì mú bátánì náà yọ jáde dáradára",positive
+C03,ad-reinhardt_yellow-painting-1949,Yoruba,revealed,contentment,Bíi àdìre tí olùyàwòrán yà sí ara aṣọ funfun pẹ̀lú àwò èsúrú,positive
+C03,ad-reinhardt_yellow-painting-1949,Yoruba,revealed,disgust,O jé ìkórira torí kò ní ìtumò kankan pàtó,negative
+C03,ad-reinhardt_yellow-painting-1949,Yoruba,revealed,contentment,Bátánì aṣọ náà rẹwà nítorí bátánì yélò tí wọn lò,positive
+C03,ad-reinhardt_yellow-painting-1949,Yoruba,revealed,sadness,Gbogbo ènìyàn kọ́ lóle wọ aṣọ tó ní àwọ̀ òfééfèé nítorí kò dára lára ẹni pupa,negative
+C04,vincent-van-gogh_wheat-field-with-cypresses,Indonesian,revealed,awe,Rumput di padang tersebut tumbuh dengan sangat tinggi dan lebat sehingga menutupi bangunan di seberang padang.,positive
+C04,vincent-van-gogh_wheat-field-with-cypresses,Indonesian,revealed,contentment,"seni yang sangat unik , pemandangan bunga bungan dengan coretan yang indah dan tampak ada kota dikejauhan juga sangat indah",positive
+C04,vincent-van-gogh_wheat-field-with-cypresses,Indonesian,revealed,awe,Rumput-rumput pada gambar tampak lebat dan tinggi. Hamparan rumput itu menyulitkan orang-orang yang ingin pergi ke kota.,positive
+C04,vincent-van-gogh_wheat-field-with-cypresses,Indonesian,revealed,something else,"Padang rumput di dalam gambar cukup lebat, dan di kejauhan tampak sebuah desa yang penuh dengan rumah-rumah bertingkat. Suasananya tampak damai dan tenang, karena tak terlihat orang yang beraktivitas.",excluded
+C04,vincent-van-gogh_wheat-field-with-cypresses,Indonesian,revealed,awe,Padang ilalang tersebut terlihat sangat subur. Ilalangnya terlihat tumbuh tinggi dan lebat.,positive
+C04,vincent-van-gogh_wheat-field-with-cypresses,Indonesian,revealed,amusement,lanskap ladang rumput dengan kawasan rumah penduduk dan satu pohon pinus,positive
+C04,vincent-van-gogh_wheat-field-with-cypresses,Malay,revealed,awe,"Di sebelah ladang tersebut, terdapat istana yang besar",positive
+C04,vincent-van-gogh_wheat-field-with-cypresses,Malay,revealed,contentment,tanah yang luas dan sunyi tanpa kenderaan bising,positive
+C04,vincent-van-gogh_wheat-field-with-cypresses,Malay,revealed,contentment,"Kelihatan sebuah rumah di kejauhan dikelilingi pokok dan padang rumput, mewujudkan rasa kerinduan kepada kampung halaman.",positive
+C04,vincent-van-gogh_wheat-field-with-cypresses,Malay,revealed,fear,Hutan terbakar. Angin asap bertiupan ke arahrumah di kawasan tersebut,negative
+C04,vincent-van-gogh_wheat-field-with-cypresses,Malay,revealed,sadness,Gambar tidak jelas dan lukisan hanya samar samar,negative
+C04,vincent-van-gogh_wheat-field-with-cypresses,Malay,revealed,other,"""Lukisan abstrak di sebuah taman tanpa ton warna menjadikan imej tidak jelas."" 64",excluded
+C04,vincent-van-gogh_wheat-field-with-cypresses,Tagalog,revealed,contentment,Magaan sa mata ang kulay kapeng papel na ginuhitan ng damuhan.,positive
+C04,vincent-van-gogh_wheat-field-with-cypresses,Tagalog,revealed,sadness,Ang bahay ay pinaliligiran ng mga trigo sa kabukiran.,negative
+C04,vincent-van-gogh_wheat-field-with-cypresses,Tagalog,revealed,contentment,Magand at Malawak ang paligid dahil masagana sa yamang lupa,positive
+C04,vincent-van-gogh_wheat-field-with-cypresses,Tagalog,revealed,sadness,"Malabo ang langit, may isang bahay, ang guhit sa gitna ay mukhang apoy.",negative
+C04,vincent-van-gogh_wheat-field-with-cypresses,Tagalog,revealed,awe,Mukhang malakas ang hampas ng hangin sa lugar na ito,positive
+C04,vincent-van-gogh_wheat-field-with-cypresses,Tamil,revealed,contentment,அழகிய பூந்தோட்டங்களுக்கு நடுவில் ஒரு சிறிய வீடு அருகில் சிறு மரங்கள் உள்ளது,positive
+C04,vincent-van-gogh_wheat-field-with-cypresses,Tamil,revealed,something else,அவ்விடத்தில் அமைதிநிலவரமும்  தூய்மையான காற்றும் வீட்டை சூழ்ந்திருக்கும் புல்வெளிகளும் இருக்கிறது.,excluded
+C04,vincent-van-gogh_wheat-field-with-cypresses,Tamil,revealed,contentment,"இதில் புல் வெளியில் அருகே வீடு ஒன்று உள்ளது, பார்ப்பதற்கு மன நிறைவாக உள்ளது.",positive
+C04,vincent-van-gogh_wheat-field-with-cypresses,Tamil,revealed,sadness,பழுப்பு நிற வறண்ட வயல்கள் மற்றும் பகுதி மிகவும் சோகமாக உள்ளது,negative
+C04,vincent-van-gogh_wheat-field-with-cypresses,Tamil,revealed,contentment,படர்ந்த விவசாய நிலத்திற்கு அருகில் அமைந்து இருக்கும் வீடுகளை பார்ப்பதற்கு அழகாக இருக்கிறது,positive
+C04,vincent-van-gogh_wheat-field-with-cypresses,Tamil,revealed,excitement,ஒரு அழகான வயல் பகுதியில் ஒரு அழகான சிறிய உள்ளது அதை பார்ப்பதற்கு மகிழ்ச்சியாக உள்ளது,positive
+C05,mikhail-nesterov_old-painter-1884,Hindi,revealed,contentment,"""एक बूढ़ा कलाकार जो एक महिला की नग्न प्रतिमा को देखकर उसका चित्र कैनवास पर बना रहा है।"" 80",positive
+C05,mikhail-nesterov_old-painter-1884,Hindi,revealed,contentment,"""एक बूढ़ा चित्रकार एक महिला की नग्न प्रतिमा को देखकर उसका चित्र बना रहा है।"" 66",positive
+C05,mikhail-nesterov_old-painter-1884,Hindi,revealed,awe,यह चित्रकार कुछ देख देख कर बना रहा है,positive
+C05,mikhail-nesterov_old-painter-1884,Hindi,revealed,contentment,एक बूढ़ा चित्रकार जो एक सफेद नग्न प्रतिमा को देखकर उसका चित्र बना रहा है।,positive
+C05,mikhail-nesterov_old-painter-1884,Hindi,revealed,awe,एक बूढ़ा आदमी एक नंगी लकड़ी की मुर्ती को देखकर कागज पर उसका चित्र बना रहा है। जिसे देखकर आश्चर्य का भाव प्रकट होता है।,positive
+C05,mikhail-nesterov_old-painter-1884,Hindi,revealed,contentment,एक बूढ़ा चित्रकार एक महिला की नग्न प्रतिमा को देखकर उसका चित्र बना रहा है।,positive
+C05,mikhail-nesterov_old-painter-1884,Swahili,revealed,disgust,"mzee anachora akiangalia picha ya mwanamke asiye na nguo,anaonekana anamchora,inachukiza sana!",negative
+C05,mikhail-nesterov_old-painter-1884,Swahili,revealed,disgust,Anajaribu kuchora picha hii lakini ni picha ya kupotosha yenye ukosefu was heshima,negative
+C05,mikhail-nesterov_old-painter-1884,Swahili,revealed,anger,"Msanii anachora kutoka kwenye mchongo, mnunuzi wa kike akiingia kwenye duka hili , atahisi aibu",negative
+C05,mikhail-nesterov_old-painter-1884,Swahili,revealed,disgust,"Mchoraji mzee amekaza macho akitazama sanamu ya mwanamke aliye uchi huku akimchora, ne tendo la aibu linalofedhehesha.",negative
+C05,mikhail-nesterov_old-painter-1884,Swahili,revealed,contentment,uzoefu na ustadi wake unaonekana kupitia michoro yake inayopendeza.,positive
+C05,mikhail-nesterov_old-painter-1884,Yoruba,revealed,disgust,Ayàwòrán náà tún ya àwòrán obìnrin tó wà ní ìhòhò sí ara pátákó,negative
+C05,mikhail-nesterov_old-painter-1884,Yoruba,revealed,sadness,Bàbá àgbà náà ń ya obìnrin tó wà ní ìhòhò èyí kò dára,negative
+C05,mikhail-nesterov_old-painter-1884,Yoruba,revealed,anger,Bàbá náà kò rí àwòrán mìíràn yà o jẹ́ ti obìnrin tí ó wà ní ìhòhò tí ó fi ọwọ́ bo ọyàn ní o ń yà èyí kò dára tó láti gbé ohun ìkọ̀kọ̀ sí gbangba,negative
+C05,mikhail-nesterov_old-painter-1884,Yoruba,revealed,contentment,Olùyàwòrán kan ń ya àwòrán ère obìnrin kan tó dúró sí ara pátákó,positive
+C05,mikhail-nesterov_old-painter-1884,Yoruba,revealed,anger,Kíni àbọ̀rọ̀ ya ènìyàn ní ìhòòhò pàápàá obínrin,negative
+C06,rembrandt_batavernas-trohetsed-1662,IsiZulu,revealed,fear,I inkosi ihlezi namasosha ayo balungisa izinkemba zabo kuyasabisa ngoba awazi bayohlasela kuphi,negative
+C06,rembrandt_batavernas-trohetsed-1662,IsiZulu,revealed,sadness,Inkosi nabantu ebaphethe babambe umhlangano abantu bazocela kwinkosi ukuthi ibasize yakhe amathuba omsebenzi,negative
+C06,rembrandt_batavernas-trohetsed-1662,IsiZulu,revealed,disgust,siyanginyanyisa lesi sithombe ngoba kubukeka sengathi lamadoda afunga ephethe izinkemba zawo ebhekise enkembeni yomholi.,negative
+C06,rembrandt_batavernas-trohetsed-1662,IsiZulu,revealed,fear,"""Kubonakala amadoda ephakabisa izinkemba ngathi ahlosa ukuya empini.""",negative
+C06,rembrandt_batavernas-trohetsed-1662,IsiZulu,revealed,contentment,Emzini wenkosi kukhona idili elikubungaza ingane yenkosi ezoshada.,positive
+C06,rembrandt_batavernas-trohetsed-1662,Malay,revealed,fear,"""Terdapat beberapa orang yang memegang pedang dan kelihatan bercahaya."" 194",negative
+C06,rembrandt_batavernas-trohetsed-1662,Malay,revealed,awe,warna kuning terlalu terang dan seorang lelaki seperti sedang memegang pisau,positive
+C06,rembrandt_batavernas-trohetsed-1662,Malay,revealed,fear,Beberapa orang lelaki memegang pedang seperti sedang berbalah.,negative
+C06,rembrandt_batavernas-trohetsed-1662,Malay,revealed,fear,seperti satu upacara sedang dijalankan beramai ramai sambil memegang pedang,negative
+C06,rembrandt_batavernas-trohetsed-1662,Malay,revealed,fear,Seorang raja dierikan pedang khas direka untuknya sebelum bergerak pergi bertempur,negative
+C06,rembrandt_batavernas-trohetsed-1662,Tamil,revealed,fear,பலர் ஒன்று கூடி நடுவே ஒரு கத்தியை வைத்துக் கொண்டு அதனை சுற்றி அமர்ந்து ஏதோ செய்துக் கொண்டு இருக்கின்றனர்.,negative
+C06,rembrandt_batavernas-trohetsed-1662,Tamil,revealed,amusement,மக்கள் சிலர் ஒரு குகையில் நின்றுக் கொண்டு கையில் வாளை வைத்துள்ளனர்.,positive
+C06,rembrandt_batavernas-trohetsed-1662,Tamil,revealed,excitement,ராஜாவின் கைகளில் கத்தி வைத்து கொண்டு உற்சாகத்துடன் வழி அனுப்பி கொண்டு இருக்கின்றனர் மக்கள்.,positive
+C06,rembrandt_batavernas-trohetsed-1662,Tamil,revealed,sadness,ஒரு அரசர் போருக்கு செல்வது போலவும் அவரை அனைவரும் சோகத்துடன் இருப்பது போல தெரிவதை பார்ப்பதற்கு சோகத்தை தருகிறது.,negative
+C06,rembrandt_batavernas-trohetsed-1662,Tamil,revealed,fear,ஒரு இளவரசன் எதிர்த்து கையில் கத்தி வைத்து கொண்டு சண்டை இட்டு உள்ளார்கள்,negative
+C06,rembrandt_batavernas-trohetsed-1662,Thai,revealed,contentment,พระราชาองค์เก่าทรงหยิบดาบมรดกตกทอดออกมา,positive
+C06,rembrandt_batavernas-trohetsed-1662,Thai,revealed,contentment,กษัตริย์หยิบดาบออกมาและไปฆ่าศัตรู,positive
+C06,rembrandt_batavernas-trohetsed-1662,Thai,revealed,anger,บุคคลกำลังรวมตัวกันเพื่อพิธีกรรมบางอย่าง ชายถือดาบมีสายตาแข็งกร้าวเหมือนมีความคั่งแค้นซ่อนอยู่ในใจ,negative
+C06,rembrandt_batavernas-trohetsed-1662,Thai,revealed,contentment,ทุกคนตั้งใจทำพิธีอยู่,positive
+C06,rembrandt_batavernas-trohetsed-1662,Thai,revealed,fear,ผู้คนที่รวมตัวกัน มีบางคนที่ถือดาบและถ้วยเหมือนกำลังประกอบพิธีกรรม ## ## ## ## ## ## ##.,negative
+C06,rembrandt_batavernas-trohetsed-1662,Uzbek,revealed,contentment,Bu yerdagi odamlarning boshchisi huddi qandaydir joyga urush qilish uchun kuchlarini birlashtirayotganga oʻxshaydi,positive
+C06,rembrandt_batavernas-trohetsed-1662,Uzbek,revealed,fear,Biror davlatlarning qirollari huddi birlashib biror bir yurtga urush qilmoqchiga oʻxshaydi,negative
+C06,rembrandt_batavernas-trohetsed-1662,Uzbek,revealed,excitement,Juda yorqin va ajoyib ranglar. Bu odamni hissiyotlarini jumbushga keltiradi,positive
+C06,rembrandt_batavernas-trohetsed-1662,Uzbek,revealed,awe,Bu katta qadimiy rasm ritsarlarning yigʻilishiga oʻxshaydi xuddi merlin afsonasi singari,positive
+C06,rembrandt_batavernas-trohetsed-1662,Uzbek,revealed,contentment,o'zining podshohiga sadoqatligi va xalqini ximoya qilish uchun bergan vadasi tushurilgan surat,positive
+C06,rembrandt_batavernas-trohetsed-1662,Vietnamese,revealed,fear,"Một nhóm người chạm kiếm, như thể đang bàn chuyện chém giết.",negative
+C06,rembrandt_batavernas-trohetsed-1662,Vietnamese,revealed,sadness,Biểu cảm của các nhân vật gợi liên tưởng một buổi hiến tế đầy u buồn.,negative
+C06,rembrandt_batavernas-trohetsed-1662,Vietnamese,revealed,sadness,Sự xuất hiện của những thanh kiếm càng khiến bầu không khí thêm phần nghiêm trọng.,negative
+C06,rembrandt_batavernas-trohetsed-1662,Vietnamese,revealed,fear,Nghi thức tâm linh trước khi trừng phạt ai đó.,negative
+C06,rembrandt_batavernas-trohetsed-1662,Vietnamese,revealed,fear,Ba người chụm kiếm vào nhau. Ba người ngồi cuối bàn ở bên phải có bộ mặt giống ma quỷ.,negative
+C01,albrecht-durer_the-sudarium-of-st-veronica-1510,Vietnamese,hidden,sadness,Một người đàn ông có khuôn mặt khắc khổ đội dây gai.,negative
+C01,albrecht-durer_the-sudarium-of-st-veronica-1510,Vietnamese,hidden,sadness,"Hành động và biểu cảm của các nhân vật gợi liên tưởng đang tiếc thương, đau buồn.",negative
+C01,albrecht-durer_the-sudarium-of-st-veronica-1510,Vietnamese,hidden,fear,"""Người phụ nữ đang cầm cái bao đựng đầu người."" 21",negative
+C01,albrecht-durer_the-sudarium-of-st-veronica-1510,Vietnamese,hidden,disgust,Người phụ nữ cầm túi đựng cái đầu trông thật gớm ghiếc.,negative
+C01,albrecht-durer_the-sudarium-of-st-veronica-1510,Vietnamese,hidden,fear,Người phụ nữ đang cầm chiếc bao đựng đầu người.,negative
+C02,medi-wechsler-dinu_portrait-of-mamut,Swahili,hidden,sadness,ana upweke mwingi kutokana na hali mbaya ya uzee. pia inasikitisha kuwa ni kipofu.,negative
+C02,medi-wechsler-dinu_portrait-of-mamut,Swahili,hidden,sadness,"Mzee ni kipofu, anaishi katika Hali ya upweke, mazingira yake ni duni hii ni Kwa sababu hakuna anaye mlinda",negative
+C02,medi-wechsler-dinu_portrait-of-mamut,Swahili,hidden,sadness,"baba ameketi kwa upole,macho yake yamefunga,anaonekana ni kipofu",negative
+C02,medi-wechsler-dinu_portrait-of-mamut,Swahili,hidden,sadness,"Mwanamume anaonekana amepoteza uwezo wake wa kuona, anategemea wengine nyumbani kumsaidia kutafuta anachohitaji",negative
+C02,medi-wechsler-dinu_portrait-of-mamut,Swahili,hidden,sadness,"Mwanamum maskini, huenda anafanya kazi ngumu lakini malipo ni kidogo. Nguo zake zimekunjana, yuko na kikombe cha chai lakini inaonekana kuna uhaba wa chakula.",negative
+C03,ad-reinhardt_yellow-painting-1949,Tamil,hidden,disgust,ஒரு வெள்ளை நிற காகிதத்தில் மஞ்சள் நிற சாயத்தை பூசியது போல் இருக்கிறது,negative
+C03,ad-reinhardt_yellow-painting-1949,Tamil,hidden,disgust,ஓர் வெள்ளை நிற சுவற்றில் மஞ்சள் நிற சாயத்தை பூசியது போல் இருக்கிறது,negative
+C03,ad-reinhardt_yellow-painting-1949,Tamil,hidden,disgust,வெள்ளை நிற தாளில் மஞ்சள் நிற சாயத்தைக் கொண்டு அங்கும் இங்கும் பூசியது போல் இருக்கிறது,negative
+C03,ad-reinhardt_yellow-painting-1949,Tamil,hidden,disgust,"ஒரு சுவற்றில் மஞ்சள் நிறத்தை பூசி வைக்கப்பட்டு உள்ளது போல் இருக்கிறது, பார்ப்பதற்கு வெறுப்பாக உள்ளது.",negative
+C03,ad-reinhardt_yellow-painting-1949,Tamil,hidden,disgust,இதில் மஞ்சள் நிற சாயத்தை தெளித்து உள்ளது போல தெரிவது வெறுப்பை தருகிறது,negative
+C04,vincent-van-gogh_wheat-field-with-cypresses,Swahili,hidden,sadness,"Nyumba zinaonekana zimefunikwa kwa vumbi,inaonekana bomu imelipukia sehemu hiyo",negative
+C04,vincent-van-gogh_wheat-field-with-cypresses,Swahili,hidden,sadness,"Rangi ya kahawia iliyotumiwa haivutii, inaonekana jua iliwaka sana na mimea ikakauka kabla ya kukoma.",negative
+C04,vincent-van-gogh_wheat-field-with-cypresses,Swahili,hidden,fear,"Nyumba hizi zimejengwa katikati ya kichaka , ni rahisi washambuliwa na wanyama pori",negative
+C04,vincent-van-gogh_wheat-field-with-cypresses,Swahili,hidden,contentment,Nyasi ni nyingi lakini inastahili kukatwa ili uwanja uwe nadhifu usifanane na vichaka vya wanyama pori,positive
+C04,vincent-van-gogh_wheat-field-with-cypresses,Swahili,hidden,sadness,mavuno hayatakuwa mengi kutokana na majira ya kiangazi yanayoendelea.,negative
+C05,mikhail-nesterov_old-painter-1884,Korean,hidden,contentment,조각상을 보고 열심히 그림을 그리는 노인의 모습에서 열정이 느껴져요.,positive
+C05,mikhail-nesterov_old-painter-1884,Korean,hidden,amusement,석고상을 매서운 눈길로 관찰하고 섬세한 기술로 표현해내고자 하는 화가의 장인정신이 엿보인다.,positive
+C05,mikhail-nesterov_old-painter-1884,Korean,hidden,awe,나이가 든 노인이 열정적으로 그림을 그리는 모습이 존경스럽고 멋있어보,positive
+C05,mikhail-nesterov_old-painter-1884,Korean,hidden,contentment,예술의 한 작품을 완성하기 위한 예술가의 모습이 열정적으로 느껴진다.,positive
+C05,mikhail-nesterov_old-painter-1884,Korean,hidden,contentment,화가가 인물 동상을 오른쪽에 놓고 열심히 관찰하면서 그리고 있다,positive
+C06,rembrandt_batavernas-trohetsed-1662,Swahili,hidden,excitement,Ni picha ya Yesu na wafuasi wake wakiwa kwenye karamu wakila .,positive
+C06,rembrandt_batavernas-trohetsed-1662,Swahili,hidden,contentment,taa zimewashwa kwa sababau ni kipindi cha usiku.,positive
+C06,rembrandt_batavernas-trohetsed-1662,Swahili,hidden,excitement,watu wengi wamekutana ili kujiburudisha pamoja na mfalme,positive
+C06,rembrandt_batavernas-trohetsed-1662,Swahili,hidden,contentment,Wanaume wameunganisha panga zao za vita. Wanakula kiapo cha kulinda watu wao,positive
+C06,rembrandt_batavernas-trohetsed-1662,Swahili,hidden,anger,"Upanga walizonazo na nyuso za wengine zinaonyesha hasira kali, rangi ya kimanjano inaashiria moto.",negative

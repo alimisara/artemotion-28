@@ -1,0 +1,162 @@
+model,position,feature,dtype
+binomial logistic,1,revealed,float64
+binomial logistic,2,center,float64
+binomial logistic,3,spread,float64
+binomial logistic,4,positive_share,float64
+binomial logistic,5,residual_Arabic,float64
+binomial logistic,6,residual_Burmese,float64
+binomial logistic,7,residual_Chinese,float64
+binomial logistic,8,residual_Darija,float64
+binomial logistic,9,residual_Emakhuwa,float64
+binomial logistic,10,residual_English,float64
+binomial logistic,11,residual_Hausa,float64
+binomial logistic,12,residual_Hindi,float64
+binomial logistic,13,residual_Igbo,float64
+binomial logistic,14,residual_Indonesian,float64
+binomial logistic,15,residual_IsiZulu,float64
+binomial logistic,16,residual_Kinyarwanda,float64
+binomial logistic,17,residual_Korean,float64
+binomial logistic,18,residual_Kyrgyz,float64
+binomial logistic,19,residual_Malay,float64
+binomial logistic,20,residual_Setswana,float64
+binomial logistic,21,residual_Swahili,float64
+binomial logistic,22,residual_Tagalog,float64
+binomial logistic,23,residual_Tamil,float64
+binomial logistic,24,residual_Thai,float64
+binomial logistic,25,residual_Turkish,float64
+binomial logistic,26,residual_Urdu,float64
+binomial logistic,27,residual_Uzbek,float64
+binomial logistic,28,residual_Vietnamese,float64
+binomial logistic,29,residual_Yoruba,float64
+binomial logistic,30,present_Arabic,float64
+binomial logistic,31,present_Burmese,float64
+binomial logistic,32,present_Chinese,float64
+binomial logistic,33,present_Darija,float64
+binomial logistic,34,present_Emakhuwa,float64
+binomial logistic,35,present_English,float64
+binomial logistic,36,present_Hausa,float64
+binomial logistic,37,present_Hindi,float64
+binomial logistic,38,present_Igbo,float64
+binomial logistic,39,present_Indonesian,float64
+binomial logistic,40,present_IsiZulu,float64
+binomial logistic,41,present_Kinyarwanda,float64
+binomial logistic,42,present_Korean,float64
+binomial logistic,43,present_Kyrgyz,float64
+binomial logistic,44,present_Malay,float64
+binomial logistic,45,present_Setswana,float64
+binomial logistic,46,present_Swahili,float64
+binomial logistic,47,present_Tagalog,float64
+binomial logistic,48,present_Tamil,float64
+binomial logistic,49,present_Thai,float64
+binomial logistic,50,present_Turkish,float64
+binomial logistic,51,present_Urdu,float64
+binomial logistic,52,present_Uzbek,float64
+binomial logistic,53,present_Vietnamese,float64
+binomial logistic,54,present_Yoruba,float64
+binomial logistic,55,target_prior,float64
+binomial logistic,56,target_indicator__Arabic,float64
+binomial logistic,57,target_indicator__Burmese,float64
+binomial logistic,58,target_indicator__Chinese,float64
+binomial logistic,59,target_indicator__Darija,float64
+binomial logistic,60,target_indicator__Emakhuwa,float64
+binomial logistic,61,target_indicator__English,float64
+binomial logistic,62,target_indicator__Hausa,float64
+binomial logistic,63,target_indicator__Hindi,float64
+binomial logistic,64,target_indicator__Igbo,float64
+binomial logistic,65,target_indicator__Indonesian,float64
+binomial logistic,66,target_indicator__IsiZulu,float64
+binomial logistic,67,target_indicator__Kinyarwanda,float64
+binomial logistic,68,target_indicator__Korean,float64
+binomial logistic,69,target_indicator__Kyrgyz,float64
+binomial logistic,70,target_indicator__Malay,float64
+binomial logistic,71,target_indicator__Setswana,float64
+binomial logistic,72,target_indicator__Swahili,float64
+binomial logistic,73,target_indicator__Tagalog,float64
+binomial logistic,74,target_indicator__Tamil,float64
+binomial logistic,75,target_indicator__Thai,float64
+binomial logistic,76,target_indicator__Turkish,float64
+binomial logistic,77,target_indicator__Urdu,float64
+binomial logistic,78,target_indicator__Uzbek,float64
+binomial logistic,79,target_indicator__Vietnamese,float64
+binomial logistic,80,target_indicator__Yoruba,float64
+binomial logistic,81,center_x_target_indicator__Arabic,float64
+binomial logistic,82,center_x_target_indicator__Burmese,float64
+binomial logistic,83,center_x_target_indicator__Chinese,float64
+binomial logistic,84,center_x_target_indicator__Darija,float64
+binomial logistic,85,center_x_target_indicator__Emakhuwa,float64
+binomial logistic,86,center_x_target_indicator__English,float64
+binomial logistic,87,center_x_target_indicator__Hausa,float64
+binomial logistic,88,center_x_target_indicator__Hindi,float64
+binomial logistic,89,center_x_target_indicator__Igbo,float64
+binomial logistic,90,center_x_target_indicator__Indonesian,float64
+binomial logistic,91,center_x_target_indicator__IsiZulu,float64
+binomial logistic,92,center_x_target_indicator__Kinyarwanda,float64
+binomial logistic,93,center_x_target_indicator__Korean,float64
+binomial logistic,94,center_x_target_indicator__Kyrgyz,float64
+binomial logistic,95,center_x_target_indicator__Malay,float64
+binomial logistic,96,center_x_target_indicator__Setswana,float64
+binomial logistic,97,center_x_target_indicator__Swahili,float64
+binomial logistic,98,center_x_target_indicator__Tagalog,float64
+binomial logistic,99,center_x_target_indicator__Tamil,float64
+binomial logistic,100,center_x_target_indicator__Thai,float64
+binomial logistic,101,center_x_target_indicator__Turkish,float64
+binomial logistic,102,center_x_target_indicator__Urdu,float64
+binomial logistic,103,center_x_target_indicator__Uzbek,float64
+binomial logistic,104,center_x_target_indicator__Vietnamese,float64
+binomial logistic,105,center_x_target_indicator__Yoruba,float64
+CatBoost,1,target_language,object
+CatBoost,2,revealed,int64
+CatBoost,3,center,float64
+CatBoost,4,spread,float64
+CatBoost,5,positive_share,float64
+CatBoost,6,residual_Arabic,float64
+CatBoost,7,residual_Burmese,float64
+CatBoost,8,residual_Chinese,float64
+CatBoost,9,residual_Darija,float64
+CatBoost,10,residual_Emakhuwa,float64
+CatBoost,11,residual_English,float64
+CatBoost,12,residual_Hausa,float64
+CatBoost,13,residual_Hindi,float64
+CatBoost,14,residual_Igbo,float64
+CatBoost,15,residual_Indonesian,float64
+CatBoost,16,residual_IsiZulu,float64
+CatBoost,17,residual_Kinyarwanda,float64
+CatBoost,18,residual_Korean,float64
+CatBoost,19,residual_Kyrgyz,float64
+CatBoost,20,residual_Malay,float64
+CatBoost,21,residual_Setswana,float64
+CatBoost,22,residual_Swahili,float64
+CatBoost,23,residual_Tagalog,float64
+CatBoost,24,residual_Tamil,float64
+CatBoost,25,residual_Thai,float64
+CatBoost,26,residual_Turkish,float64
+CatBoost,27,residual_Urdu,float64
+CatBoost,28,residual_Uzbek,float64
+CatBoost,29,residual_Vietnamese,float64
+CatBoost,30,residual_Yoruba,float64
+CatBoost,31,present_Arabic,float64
+CatBoost,32,present_Burmese,float64
+CatBoost,33,present_Chinese,float64
+CatBoost,34,present_Darija,float64
+CatBoost,35,present_Emakhuwa,float64
+CatBoost,36,present_English,float64
+CatBoost,37,present_Hausa,float64
+CatBoost,38,present_Hindi,float64
+CatBoost,39,present_Igbo,float64
+CatBoost,40,present_Indonesian,float64
+CatBoost,41,present_IsiZulu,float64
+CatBoost,42,present_Kinyarwanda,float64
+CatBoost,43,present_Korean,float64
+CatBoost,44,present_Kyrgyz,float64
+CatBoost,45,present_Malay,float64
+CatBoost,46,present_Setswana,float64
+CatBoost,47,present_Swahili,float64
+CatBoost,48,present_Tagalog,float64
+CatBoost,49,present_Tamil,float64
+CatBoost,50,present_Thai,float64
+CatBoost,51,present_Turkish,float64
+CatBoost,52,present_Urdu,float64
+CatBoost,53,present_Uzbek,float64
+CatBoost,54,present_Vietnamese,float64
+CatBoost,55,present_Yoruba,float64
+CatBoost,56,target_prior,float64

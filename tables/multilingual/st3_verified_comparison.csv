@@ -1,0 +1,5 @@
+model,provenance,contrast,multilingual_log_loss_bits,contrast_paintings,development_pairs,development_paintings,swahili_n,swahili_log_loss_bits,swahili_brier_group,swahili_brier_vote,swahili_mae,swahili_calibration_gap,swahili_pearson_across_paintings
+language_prior,"Original recorded SigLIP 2 run, verified local replay of predictions",0.3643938073934239,0.8677576488110037,82.0,849.0,85.0,55.0,0.9807414377698214,0.10224266892877075,0.24333357801967978,0.2635649546827794,0.02522017760688422,
+visual_logistic,"Original recorded SigLIP 2 run, verified local replay of predictions",0.4638295979329178,0.7513316081420021,82.0,849.0,85.0,55.0,0.835411936416901,0.056018089954385834,0.19710899904529494,0.18728307147766746,0.049991741281094404,0.6960380164342886
+visual_residual,"Original recorded SigLIP 2 run, verified local replay of predictions",0.43064643810733405,0.773946191681288,82.0,849.0,85.0,55.0,0.8520850736457459,0.06007381038097598,0.20116471947188508,0.20030112599999997,0.045172846000000044,0.6548619754725064
+organizer_clip,"Organizer documentation, published reference",0.448,0.75,,,,,,,,,,

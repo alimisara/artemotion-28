@@ -4,6 +4,7 @@ import numpy as np
 import pandas as pd
 
 from research.st2.model import features, from_phase, priors, simulate
+from research.st2.run import select_candidate, summary
 
 
 class ST2Checks(unittest.TestCase):
@@ -49,3 +50,47 @@ class ST2Checks(unittest.TestCase):
         phase.loc[1, "source_language"] = "Swahili"
         with self.assertRaises(ValueError):
             from_phase(phase)
+
+
+class ST2SelectionChecks(unittest.TestCase):
+    def setUp(self):
+        self.cv = pd.DataFrame(
+            [(model, fold, global_loss + .01 * fold, swahili_loss)
+             for model, global_loss, swahili_loss in [
+                 ("official_blend", .30, .30),
+                 ("binomial", .61, .72),
+                 ("shrinkage_0.5", .64, .71),
+             ]
+             for fold in range(3)],
+            columns=["model", "fold", "all_target_log_loss", "swahili_log_loss"],
+        )
+
+    def test_global_default_and_historical_swahili_choice(self):
+        self.assertEqual(select_candidate(self.cv), "binomial")
+        self.assertEqual(select_candidate(self.cv, "Swahili"), "shrinkage_0.5")
+
+    def test_custom_target_aligned_to_the_requested_language(self):
+        cv = self.cv.assign(selection_target_language="Thai",
+                            selection_target_log_loss=self.cv["swahili_log_loss"])
+        self.assertEqual(select_candidate(cv, "Thai"), "shrinkage_0.5")
+        with self.assertRaises(ValueError):
+            select_candidate(cv, "Tamil")
+
+    def test_incomplete_or_duplicated_fold_results_are_rejected(self):
+        for bad in (self.cv.drop(index=4), pd.concat([self.cv, self.cv.iloc[[4]]])):
+            with self.subTest(rows=len(bad)), self.assertRaises(ValueError):
+                select_candidate(bad)
+        incomplete = self.cv.copy()
+        incomplete.loc[4, "all_target_log_loss"] = np.nan
+        with self.assertRaises(ValueError):
+            select_candidate(incomplete)
+
+    def test_single_target_scores_preserve_swahili_diagnostic_columns(self):
+        rows = pd.DataFrame({"painting": ["one"], "target_language": ["Thai"],
+                             "source_language": ["A"], "source_p_positive": [.8],
+                             "k": [5], "n": [5], "binomial": [.5]})
+        scores = summary(rows, ["binomial"], selection_scope="Thai").iloc[0]
+        self.assertEqual(scores["selection_target_log_loss"], 1)
+        self.assertEqual(scores["selection_target_language"], "Thai")
+        self.assertTrue(np.isnan(scores["swahili_log_loss"]))
+        self.assertEqual(scores["swahili_source_partners"], 0)

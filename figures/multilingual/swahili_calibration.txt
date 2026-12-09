@@ -1,0 +1,1 @@
+Original ST2 Development. Labels are integer counts of distinct paintings; 28 total per panel. Blend forecasts are averaged across sources within each painting for this diagnostic.

@@ -1,0 +1,7 @@
+model_a,model_b,min_paintings,source_target_pairs,same_sign_pairs,spearman_delta
+binomial,catboost,1,389,342,0.8867942568125432
+binomial,catboost,5,206,184,0.899287202243065
+binomial,shrinkage_0.5,1,389,320,0.804606619508062
+binomial,shrinkage_0.5,5,206,178,0.8676742613774808
+catboost,shrinkage_0.5,1,389,323,0.8545704442694584
+catboost,shrinkage_0.5,5,206,180,0.88278406380518

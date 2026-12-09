@@ -16,6 +16,7 @@ from research.st2.model import (
 )
 
 FOCUS = "Swahili"
+MULTILINGUAL = "multilingual"
 METHODS = [BASELINE, *SHRINKAGES, LOGISTIC, CATBOOST]
 
 
@@ -25,20 +26,55 @@ def subset(scenarios, paintings):
                        for frame in [scenarios.sources, scenarios.targets, scenarios.triples]))
 
 
-def summary(rows, candidates, evaluation=False):
+def selection_metric(selection_scope):
+    """Map the scope to a training CV column, keeping historical column names."""
+    return {
+        MULTILINGUAL: "all_target_log_loss",
+        FOCUS: "swahili_log_loss",
+    }.get(selection_scope, "selection_target_log_loss")
+
+
+def select_candidate(cv, selection_scope=MULTILINGUAL):
+    """Minimize mean fold loss over nonbaseline models supported on every fold."""
+    metric = selection_metric(selection_scope)
+    if metric not in cv.columns:
+        raise ValueError(f"CV does not contain the {selection_scope} selection metric")
+    if metric == "selection_target_log_loss" and (
+        "selection_target_language" not in cv.columns
+        or not cv["selection_target_language"].eq(selection_scope).all()
+    ):
+        raise ValueError(f"CV metrics do not match the requested target {selection_scope}")
+    candidates = cv.loc[cv["model"].ne(BASELINE), ["model", "fold", metric]]
+    if candidates.empty or candidates.duplicated(["model", "fold"]).any():
+        raise ValueError("Expected one result per candidate and painting fold")
+    expected_folds = cv["fold"].nunique()
+    if (not candidates.groupby("model")["fold"].nunique().eq(expected_folds).all()
+            or not np.isfinite(candidates[metric]).all()):
+        raise ValueError(f"Every candidate needs a finite {selection_scope} score on every fold")
+    # groupby sorts names, and idxmin retains their order when losses tie.
+    return str(candidates.groupby("model")[metric].mean().idxmin())
+
+
+def summary(rows, candidates, evaluation=False, selection_scope=MULTILINGUAL):
     results = []
     for name in candidates:
         scored = st2_scores(rows.assign(p_positive=rows[name]), evaluation=evaluation)
         targets = scored["by_target"]
-        swahili = targets.loc[FOCUS]
-        results.append({"model": name, "all_target_log_loss": scored["log_loss"],
-                        "swahili_log_loss": swahili["log_loss"],
-                        "swahili_source_partners": int(swahili["sources"]),
-                        "swahili_ranked": bool(swahili["ranked"])})
+        swahili = targets.loc[FOCUS] if FOCUS in targets.index else {}
+        result = {"model": name, "all_target_log_loss": scored["log_loss"],
+                  "swahili_log_loss": swahili.get("log_loss", np.nan),
+                  "swahili_source_partners": int(swahili.get("sources", 0)),
+                  "swahili_ranked": bool(swahili.get("ranked", False))}
+        if selection_scope not in (MULTILINGUAL, FOCUS):
+            result["selection_target_language"] = selection_scope
+            result["selection_target_log_loss"] = (
+                targets["log_loss"].get(selection_scope, np.nan))
+        results.append(result)
     return pd.DataFrame(results)
 
 
-def choose_candidate(train, scenarios, candidates, folds, seed, use_catboost):
+def choose_candidate(train, scenarios, candidates, folds, seed, use_catboost,
+                     selection_scope=MULTILINGUAL):
     scores = []
     for fold, group in folds.groupby("fold"):
         holdout = set(group["painting"])
@@ -48,11 +84,10 @@ def choose_candidate(train, scenarios, candidates, folds, seed, use_catboost):
                                 seed, use_catboost)
         weight = ordered_training_blend(fitting, prior)
         rows = make_predictions(subset(scenarios, holdout), prior, pooled, models, weight)
-        scores.append(summary(rows, candidates).assign(fold=int(fold)))
+        scores.append(summary(rows, candidates, selection_scope=selection_scope)
+                      .assign(fold=int(fold)))
     cv = pd.concat(scores, ignore_index=True)
-    ranking = (cv.loc[cv["model"].ne(BASELINE)].groupby("model")["swahili_log_loss"]
-               .mean().sort_values())
-    return str(ranking.index[0]), cv
+    return select_candidate(cv, selection_scope), cv
 
 
 def leave_one_source_out(scenarios, scored, chosen, prior, pooled, models, weight):
@@ -95,20 +130,24 @@ def swahili_bootstrap(scored, candidate, seed):
             "n_paintings": len(deltas), "bootstrap_replicates": len(sample)}
 
 
-def run(root, out, seed=42, phase="dev", use_catboost=False):
+def run(root, out, seed=42, phase="dev", use_catboost=False, selection_scope=MULTILINGUAL):
     root, out = Path(root).resolve(), Path(out).resolve()
     out.mkdir(parents=True, exist_ok=True)
     inputs = load_phase(root, "st2", phase)
     revealed = from_phase(inputs)
     groups = sentiment_groups(load_annotations(root))
     train = groups.loc[groups["split"].eq("train")]
+    if selection_scope != MULTILINGUAL and selection_scope not in set(train["language"]):
+        raise ValueError(f"No eligible training groups for target {selection_scope}")
     scenarios = simulate(train, n_masks=3, seed=seed)
     candidates = METHODS if use_catboost else METHODS[:-1]
     folds = painting_folds(train, n_splits=3, seed=seed)
     folds.to_csv(out / "painting_folds.csv", index=False)
-    selected, cv = choose_candidate(train, scenarios, candidates, folds, seed, use_catboost)
+    selected, cv = choose_candidate(train, scenarios, candidates, folds, seed, use_catboost,
+                                    selection_scope)
     cv.to_csv(out / "training_cv.csv", index=False)
-    print("Selected on three painting folds using Swahili source-macro loss:", selected, flush=True)
+    print(f"Selected on three painting folds using {selection_scope} log loss: {selected}",
+          flush=True)
 
     prior, pooled = priors(train)
     weight = ordered_training_blend(train, prior)
@@ -120,15 +159,19 @@ def run(root, out, seed=42, phase="dev", use_catboost=False):
                                    on=["painting", "target_language"], validate="many_to_one")
         if len(scored) != len(inputs):
             raise ValueError("Development gold lacks one or more phase targets")
-        scores = pd.concat([summary(scored, candidates).assign(protocol="development"),
-                            summary(scored, candidates, evaluation=True).assign(
+        scores = pd.concat([summary(scored, candidates, selection_scope=selection_scope)
+                            .assign(protocol="development"),
+                            summary(scored, candidates, evaluation=True,
+                                    selection_scope=selection_scope).assign(
                                 protocol="evaluation_support_emulation")], ignore_index=True)
         scores.to_csv(out / "metrics.csv", index=False)
         scored.to_csv(out / "scored_development.csv", index=False)
         print(scores.to_string(index=False), flush=True)
-        leave_one_source_out(revealed, scored, selected, prior, pooled, models, weight).to_csv(
-            out / "swahili_source_ablation.csv", index=False)
-        save_manifest(out / "swahili_paired_bootstrap.json", swahili_bootstrap(scored, selected, seed))
+        if scored["target_language"].eq(FOCUS).any():
+            leave_one_source_out(revealed, scored, selected, prior, pooled, models, weight).to_csv(
+                out / "swahili_source_ablation.csv", index=False)
+            save_manifest(out / "swahili_paired_bootstrap.json",
+                          swahili_bootstrap(scored, selected, seed))
     key = KEYS["st2"]
     for name in candidates:
         predictions[key + [name]].rename(columns={name: "p_positive"}).to_csv(
@@ -140,7 +183,9 @@ def run(root, out, seed=42, phase="dev", use_catboost=False):
     manifest = run_manifest(root, seed=seed, inputs=[
         "annotations/artelingo28_train_val.csv", f"phase_inputs/{phase}/st2_test.csv"])
     manifest.update({"selected": selected, "reference_weight": weight, "phase": phase,
-                     "selection": "Swahili source-macro log loss across 3 training painting folds",
+                     "selection": f"Mean {selection_scope} log loss across 3 training painting folds",
+                     "selection_scope": selection_scope,
+                     "selection_metric": selection_metric(selection_scope),
                      "training_masks_per_painting": 3,
                      "shrinkage_lambda": SHRINKAGES, "binomial_C": .03,
                      "catboost": {"version": version("catboost"), "iterations": 120,
@@ -156,5 +201,9 @@ if __name__ == "__main__":
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--phase", choices=["dev", "test"], default="dev")
     parser.add_argument("--catboost", action="store_true")
+    parser.add_argument(
+        "--selection-scope", default=MULTILINGUAL,
+        help="multilingual (default), or the exact target language name, e.g. Swahili",
+    )
     args = parser.parse_args()
-    run(args.root, args.out, args.seed, args.phase, args.catboost)
+    run(args.root, args.out, args.seed, args.phase, args.catboost, args.selection_scope)

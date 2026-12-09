@@ -1,0 +1,1 @@
+Public Development paintings, grouped by reveal-set size. Counts are integer painting counts. Size varies with painting and language composition, so this is a descriptive association.

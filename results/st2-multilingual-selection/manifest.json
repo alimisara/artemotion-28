@@ -1,0 +1,71 @@
+{
+  "candidate_refits": 0,
+  "development_best_descriptive": "catboost",
+  "development_rows": 2320,
+  "historical_swahili_selected": "shrinkage_0.5",
+  "inputs_sha256": {
+    "annotations/artelingo28_train_val.csv": "070194c3f786a8116e1a02bbe30bea8ac1d4f42404b4a56649bc667a489b7787",
+    "phase_inputs/dev/st2_test.csv": "56f74a5e8dd2df1d2c2677ea0bbfed3ac0ce7b1f6e7f95eb7e81b2ad06f56908"
+  },
+  "selected": "binomial",
+  "selection": "Mean all-target log loss across three painting-disjoint Train folds",
+  "selection_metric": "all_target_log_loss",
+  "selection_scope": "multilingual",
+  "selection_source": "Archived Train cross-validation",
+  "source_artifact_sha256": {
+    "manifest.json": "3e49624fd55f5af43c43af16ba58d141010a15f640c8466f93dd36cfc75f115b",
+    "metrics.csv": "e1b7e74e0a823bc98932e691840068f3b6cf17a1dcef6170de4d8a54730ed24e",
+    "painting_folds.csv": "ac1ffae07472193f3e3150b5d673d799af47c256db51e1814302b63a6c7732d7",
+    "predictions_binomial.csv": "a3bd6febbcd94c35e355eaf169eb2c6a49e447ac1e78538f54f358832c8251c7",
+    "predictions_catboost.csv": "4afd21f5865e9f2c2b757b1d33f3537bba9f4dc1ab8ec183b455425eda5fcb87",
+    "predictions_official_blend.csv": "3a3292dfbba8185785042db2220987f317f183c9fd9c81266e916f9142d7c216",
+    "predictions_shrinkage_0.5.csv": "60af1651bbca9a78ab84984201f64d48c9e866537fbcbb9536e76cfe86e21d19",
+    "predictions_shrinkage_2.csv": "3c118d57da917ed927aca95c1e0d8bd723982024006c30f1a55761616393be2d",
+    "predictions_shrinkage_5.csv": "936838ac7bfe0bc7f5d5b7e052685d084f7587e8bcffac055e3c61a5e7bb43a9",
+    "scored_development.csv": "6b6ed642dc09d498a049bfe4f3cb4a7b03f6261f25bca938472f4a1db32f82fd",
+    "training_cv.csv": "c5f2ed824ce9980bc4a1d98d186cebcda6453c439067c7c5f0bb4a84dcdfe43e"
+  },
+  "source_experiment": "original-st2",
+  "source_fit_commit": "aaa6d3f1730bcd12022bcc98e615d100a0b50e44",
+  "source_fit_manifest": {
+    "binomial_C": 0.03,
+    "catboost": {
+      "depth": 4,
+      "iterations": 120,
+      "learning_rate": 0.05,
+      "version": "1.2.8"
+    },
+    "git_commit": "aaa6d3f1730bcd12022bcc98e615d100a0b50e44",
+    "git_dirty": false,
+    "inputs_sha256": {
+      "annotations/artelingo28_train_val.csv": "070194c3f786a8116e1a02bbe30bea8ac1d4f42404b4a56649bc667a489b7787",
+      "phase_inputs/dev/st2_test.csv": "56f74a5e8dd2df1d2c2677ea0bbfed3ac0ce7b1f6e7f95eb7e81b2ad06f56908"
+    },
+    "packages": {
+      "matplotlib": "3.10.3",
+      "numpy": "2.2.6",
+      "pandas": "2.2.3",
+      "pillow": "11.2.1",
+      "scikit-learn": "1.6.1",
+      "scipy": "1.15.3",
+      "torch": "2.14.1+cpu",
+      "transformers": "5.24.1"
+    },
+    "phase": "dev",
+    "python": "3.13.18",
+    "reference_weight": 0.55,
+    "seed": 42,
+    "selected": "shrinkage_0.5",
+    "selection": "Swahili source-macro log loss across 3 training painting folds",
+    "shrinkage_lambda": {
+      "shrinkage_0.5": 0.5,
+      "shrinkage_2": 2,
+      "shrinkage_5": 5
+    },
+    "training_masks_per_painting": 3
+  },
+  "source_fit_seed": 42,
+  "submission_csv_sha256": "a3bd6febbcd94c35e355eaf169eb2c6a49e447ac1e78538f54f358832c8251c7",
+  "submission_file": "st2_dev_submission.zip",
+  "submission_zip_validated": true
+}

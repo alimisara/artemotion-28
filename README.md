@@ -836,3 +836,7 @@ See [LICENSE](LICENSE) for the full statement.
 ## Swahili ST2 scientific investigation and oral preparation
 
 The [analysis and reproduction guide](research/st2_analysis/README.md) links to the executable notebook, French scientific report, English oral examination slides, preparation guide and run evidence.
+
+## Multilingual ST2 revision
+
+[Multilingual Cross-Cultural Sentiment Prediction through Multi-Source Learning](research/st2_multilingual/README.md), by Alimi Sara Gankou, uses multilingual Train cross-validation for model selection and treats Swahili as an in-depth diagnostic. It includes a runnable Colab notebook, a verified Development submission, a French scientific report and an English examination presentation.
