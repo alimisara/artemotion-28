@@ -1,0 +1,7 @@
+{
+  "bootstrap_replicates": 2000,
+  "delta_bits": -0.0695025337146415,
+  "n_paintings": 28,
+  "percentile_95_lower": -0.1350860598980116,
+  "percentile_95_upper": -0.010288587719399944
+}

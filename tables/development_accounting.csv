@@ -1,0 +1,2 @@
+triplets,paintings,unique_revealed_source_rows,unique_hidden_target_rows,source_languages,target_languages,duplicate_triplets,swahili_target_triplets,swahili_target_paintings,swahili_source_paintings,val_groups_not_targeted
+2320,83,404,443,22,21,0,147,28,27,406

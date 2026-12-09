@@ -1,0 +1,10 @@
+{
+  "local_development": {
+    "local_jsd_bits": 0.07909405485411693,
+    "local_pooled_shift_pearson": 0.5555647024102517,
+    "log_loss_bits": 0.7953844978600456
+  },
+  "organizer_reported_development": {
+    "log_loss_bits": 0.795
+  }
+}

@@ -832,3 +832,7 @@ the terms applying to each work at its source.
 [MIT License](baselines/LICENSE).
 
 See [LICENSE](LICENSE) for the full statement.
+
+## Swahili ST2 scientific investigation and oral preparation
+
+The [analysis and reproduction guide](research/st2_analysis/README.md) links to the executable notebook, French scientific report, English oral examination slides, preparation guide and run evidence.

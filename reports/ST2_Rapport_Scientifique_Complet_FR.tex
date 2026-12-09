@@ -1,0 +1,437 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage[french,provide=*]{babel}
+\usepackage{amsmath,amssymb,booktabs,longtable,array,graphicx,geometry,xcolor,hyperref,microtype}
+\geometry{margin=25mm}
+\setmainfont{Liberation Serif}
+\setsansfont{Liberation Sans}
+\setmonofont{DejaVu Sans Mono}[Scale=.85]
+\definecolor{accent}{HTML}{244A54}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,pdftitle={Estimation du sentiment cible entre langues},pdfauthor={Alimi Sara Gankou}}
+\setlength\parskip{.45em}
+\setlength\parindent{0pt}
+\setlength\emergencystretch{2em}
+\setcounter{tocdepth}{2}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\KL}{D_{\mathrm{KL}}}
+\newcommand{\B}{\operatorname{Bern}}
+\newcommand{\clip}{\operatorname{clip}}
+\newcommand{\sigmoid}{\operatorname{logit}^{-1}}
+\begin{document}
+\begin{titlepage}
+\vspace*{34mm}
+{\large\sffamily ArtEmotion-28\par}
+\vspace{9mm}
+{\huge\bfseries Estimation du sentiment cible entre langues\par}
+\vspace{4mm}
+{\Large Analyse statistique de ST2 et étude du swahili\par}
+\vspace{14mm}
+{\large Alimi Sara Gankou\par}
+{\large Rapport scientifique et préparation à la soutenance\par}
+\vfill
+SemEval 2027 · Analyse de la phase Development
+\end{titlepage}
+
+\section*{Résumé}
+ST2 demande d'estimer la proportion de votes positifs pour une langue cible à partir des proportions révélées pour d'autres langues qui ont évalué le même tableau. Le système étudié exprime chaque source par son écart à sa fréquence positive d'entraînement. Il transfère ensuite ce signal vers le niveau moyen de la langue cible, soit par rétrécissement, soit par une régression logistique binomiale, soit par CatBoost. La sélection interne utilise la perte du swahili cible sur des plis construits par tableau. Le classement global de Development donne le même poids aux langues cibles éligibles. Ces deux critères répondent à des questions distinctes.
+La reproduction locale indépendante abaisse la perte swahilie de $0{,}848917$ à $0{,}779415$ bit avec le rétrécissement $\lambda=0{,}5$ sélectionné sur Train. L'écart apparié est de $-0{,}069503$ bit, avec un intervalle percentile à 95\,\% de $[-0{,}135086\,;\,-0{,}010289]$ sur 28 tableaux de Development. CatBoost obtient la plus faible perte dans la comparaison descriptive de Development ($0{,}727855$ en global et $0{,}773021$ en swahili). Les archives Drive originales confirment les résultats et l’identité des deux modèles des ZIP. Les chiffres de plateforme disponibles dans le brief restent des valeurs déclarées par l’auteur.
+
+{\small\setlength{\parskip}{0pt}\tableofcontents}
+\vspace{1em}
+
+\section{Question scientifique}
+Sur un tableau donné, certains groupes d'annotation évaluent l'œuvre plus positivement que d'autres. Une source révèle à la fois une caractéristique de l'œuvre et une tendance moyenne du groupe qui l'a annotée. La question centrale est de savoir si des écarts à cette tendance moyenne apportent un signal prédictif pour un autre groupe. L'unité de prédiction est une probabilité et l'évaluation repose sur les votes binaires observés. La qualité d'une estimation de l'incertitude est donc une partie du problème scientifique.
+
+Le swahili est la langue d'intérêt pour la sélection des modèles et les analyses ciblées. L'utilisation de données multilingues rend possible le transfert entre groupes. Le corpus représente des annotations collectées dans le cadre d'une étude sur l'art et un ensemble de langues renseignées. La catégorie de langue est un attribut opérationnel du corpus. Toute interprétation culturelle doit tenir compte de la composition de l'échantillon, de la traduction, des consignes d'annotation, des tableaux disponibles et de la variation entre personnes parlant la même langue.
+
+ArtELingo-28 étend la collecte de légendes émotionnelles pour des reproductions de WikiArt à 28 langues \cite{artelingo}. ArtEmotion-28 utilise ce matériau pour des objectifs de décision distincts \cite{competition}. ST1 s'intéresse à l'émotion d'une légende. ST2 transfère une distribution de sentiment entre langues, avec accès aux seules proportions révélées pour ce tableau. ST3 demande de prédire la distribution à partir de l'image et de la langue.
+
+\section{Du corpus à la cible ST2}
+\subsection{Sémantique d'une ligne}
+Une observation associe une légende et un choix d'émotion à une langue et un tableau. Plusieurs lignes peuvent porter sur le même couple tableau--langue. La légende sert à l'exploration linguistique et peut éclairer une erreur, tout en restant en dehors des variables du modèle ST2. Les tableaux appartiennent soit à Train, soit à la validation publique. Le code vérifie qu'un tableau appartient à une seule partition.
+
+Les émotions positives retenues sont \emph{amusement}, \emph{awe}, \emph{contentment} et \emph{excitement}. Les émotions négatives retenues sont \emph{anger}, \emph{disgust}, \emph{fear} et \emph{sadness}. Les autres valeurs sont écartées avant agrégation. Le vocabulaire fixe la cible et peut réunir sous une même polarité des expériences distinctes. Pour le tableau $i$, la langue $t$ et les annotations binaires retenues $y_{itj}\in\{0,1\}$ :
+\[
+n_{it}=\sum_j 1,\qquad k_{it}=\sum_j y_{itj},\qquad \hat p_{it}=k_{it}/n_{it}.
+\]
+On retient le groupe lorsque $n_{it}\ge 5$. Un groupe peut donc disparaître après l'exclusion des émotions hors barème. La proportion désigne la fréquence empirique dans ce groupe. Elle est discrète et varie par incréments de $1/n_{it}$, ce qui motive un examen des désaccords et de la taille des groupes. Dans \code{research/data.py}, \code{emotion_rows} et \code{sentiment_groups} réalisent exactement ces opérations.
+
+\subsection{Effectifs observés et contrôle des données}
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Unité & Train & Validation publique \\
+\midrule
+Annotations brutes & 165\,013 & 8\,732 \\
+Tableaux bruts & 1\,572 & 86 \\
+Langues brutes & 28 & 28 \\
+Votes binarisables & 152\,447 & 8\,057 \\
+Annotations hors barème & 12\,566 & 675 \\
+Groupes tableau--langue bruts & 39\,106 & 2\,076 \\
+Groupes avec un à quatre votes retenus & 23\,009 & 1\,222 \\
+Groupes admissibles & 16\,019 & 849 \\
+Votes des groupes admissibles & 82\,072 & 4\,320 \\
+Langues contenant des groupes admissibles & 25 & 22 \\
+Groupes admissibles en swahili & 993 & 55 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Ces valeurs proviennent du fichier d'annotations et du tableau \code{dataset_split_accounting.csv}. Il contient 173\,745 lignes brutes et 1\,658 tableaux. L'audit recense 127 doublons exacts au-delà de la première occurrence. Le traitement conserve les lignes selon l'implémentation de référence. Un identifiant numérique \code{image_id} peut correspondre à plusieurs tableaux. Le champ \code{painting} sert de clé de regroupement. Le swahili compte 7\,319 annotations pour 1\,600 tableaux, dont 7\,314 votes binarisables et 4\,507 positifs (61,62\,\%).
+
+Le fichier officiel de Development ST2 contient 2\,320 triplets distincts pour 83 tableaux, 404 groupes sources révélés et 443 groupes cibles cachés. Il contient 22 langues sources et 21 cibles. Les 147 triplets à cible swahilie représentent 28 tableaux et 20 langues partenaires. La présence de 55 groupes swahilis dans la validation publique répond à une autre unité. Les groupes de validation ne deviennent pas tous des cibles ST2.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{report_assets/eda_artwork_examples.png}
+\caption{Œuvres annotées dans les entrées sources. Les images proviennent du corpus WikiArt distribué avec la tâche.}
+\end{figure}
+
+Dans le portrait de Miss Lilian Macintosh par George Frederic Watts, le groupe swahili de Train contient un vote positif sur cinq, contre cinq sur cinq en arabe et trois sur six en chinois. Les écarts concernent ces annotations et cette œuvre. Pour \emph{Children Sleeping} de Vasily Perov, la légende swahilie « hali yao duni ya maisha inaonekana kupitia sehemu walipolala. » est annotée \emph{sadness}. Elle évoque des conditions de vie difficiles visibles à l'endroit où les enfants dorment. Cette lecture repose sur cette légende, et les autres personnes peuvent interpréter la scène différemment.
+
+
+\subsection{Masques et unités de comptage}
+Pour un tableau avec $L_i\ge 2$ langues admissibles, le simulateur trie les langues, les permute avec un générateur pseudo-aléatoire et en révèle $r_i=\lfloor L_i/2\rfloor$. Les $h_i=L_i-r_i$ autres forment les cibles du masque. Un tableau avec une seule langue admissible peut contribuer aux a priori. Il ne contribue ni à des paires interlangues du mélange ni aux cibles simulées.
+
+Avec trois masques par tableau, on compte $3\sum_i r_i$ lignes de sources, $3\sum_i h_i$ lignes-cibles et $3\sum_i r_i h_i$ triplets dirigés dans une expansion complète. Les lignes-cibles et les triplets demeurent corrélés car le même tableau, voire le même groupe de votes, peut réapparaître. La logistique représente les $T$ cibles simulées par $2T$ lignes algébriques pondérées. CatBoost conserve $T$ lignes munies de poids $n$. Le mélange de référence utilise les paires dirigées complètes de Train, soit $\sum_i L_i(L_i-1)$, sans la simulation par masques. Sur Train, on obtient 1\,553 tableaux masqués, 4\,659 masques, 22\,878 lignes-sources, 25\,125 lignes-cibles et 132\,690 triplets après expansion. Les entrées logistiques comptent 105 variables, les matrices CatBoost 56 colonnes. Les 50\,250 lignes logistiques comprennent 39\,664 lignes de poids non nul. Les deux objectifs pondérés reçoivent un poids total de 128\,816 votes répliqués par les masques. Le mélange examine 161\,668 paires dirigées de Train. Ces comptages expliquent pourquoi le nombre d'annotations, le nombre d'exemples pour un estimateur et le nombre de tableaux indépendants répondent à des questions différentes.
+
+\section{Modèles et objectifs d'optimisation}
+\subsection{Problème probabiliste}
+Pour un tableau $i$, posons $S_i$ l'ensemble de ses langues révélées, $t\notin S_i$ la cible et $q_{it}$ la probabilité positive estimée. Le modèle exploite $\{(s,\hat p_{is}):s\in S_i\}$ et l'identité de $t$. Un modèle à une source indexe aussi sa prédiction par $s$, soit $q_{ist}$. Le schéma de soumission exige ce triplet même lorsqu'un estimateur multi-source donne une valeur commune pour toutes les lignes $(i,s,t)$ associées à $(i,t)$.
+
+Une hypothèse de travail binomiale postule $K_{it}\mid n_{it},q_{it}\sim\mathrm{Binomiale}(n_{it},q_{it})$. Elle regroupe des votes supposés conditionnellement échangeables et indépendants de même probabilité. Une dépendance entre votes ou des probabilités individuelles hétérogènes rendent la binomiale trop simple comme description de la variance. Les modèles utilisent tout de même une fonction de risque probabiliste sur les fréquences observées. L'incertitude comparative est estimée en tenant compte des tableaux répétés.
+
+\subsection{Mélange officiel}
+Pour les groupes admissibles de Train, l'a priori d'une langue $\ell$ est la fréquence mutualisée
+\[
+\pi_\ell=\frac{\sum_i k_{i\ell}}{\sum_i n_{i\ell}}.
+\]
+Cette somme donne le même poids à chaque vote, donc davantage de poids aux groupes fournis. La fréquence mutualisée sur toutes les langues sert de repli pour une langue absente du train. Pour chaque triplet, la référence calcule $q_{ist}=w\hat p_{is}+(1-w)\pi_t$. Le code \code{baselines/st2/blend.py} examine $w\in\{0,0.05,\ldots,1\}$ et minimise la moyenne non pondérée des pertes par paire dirigée de Train, après écrêtage des probabilités pour la perte. Le score rapporté à Development emploie une agrégation hiérarchique. Le prédicteur officiel effectue un arrondi à six décimales dans les sorties. L'a priori seul est le cas $w=0$. Copier la source correspond à $w=1$.
+
+Exemple de calcul théorique : avec $\hat p_{is}=0{,}8$, $\pi_t=0{,}6$ et $w=0{,}5$, la combinaison est $0{,}7$. Le vote observé par la source n'est pas l'estimation directe d'un effet de l'œuvre. Un niveau durablement plus positif caractérisant cette source peut expliquer une partie du $0{,}8$.
+
+\subsection{Caractéristiques multi-sources}
+Le résidu d'une source $s$ est $d_{is}=\hat p_{is}-\pi_s$. La moyenne $\bar d_i=m_i^{-1}\sum_{s\in S_i}d_{is}$ mesure un déplacement positif ou négatif dans le tableau relativement aux a priori de ses sources, où $m_i=|S_i|$. Pour les modèles ajustés, le code fournit aussi $m_i$, l'écart-type empirique des résidus, la moyenne des proportions révélées, l'a priori cible et, pour chaque langue connue, un emplacement de résidu et un indicateur de présence. L'indicateur distingue une source absente d'une source présente de résidu zéro. L'écart-type manquant est remplacé par zéro. Une moyenne des parts brutes indisponible reçoit la fréquence mutualisée. Si aucune source ne reste après une ablation, la moyenne des résidus et le nombre de sources sont nuls.
+
+Les a priori servent de paramètres de prétraitement et sont recalculés sur chaque jeu d'ajustement. L'espacement des langues dans la matrice est déterminé par l'index des langues de ces a priori. L'identité du tableau et le masque structurent les jointures puis quittent la matrice d'apprentissage. Les effectifs cibles $k$ et $n$ sont retirés des caractéristiques.
+
+\subsection{Rétrécissement adaptatif}
+Pour $\lambda>0$, l'estimateur implémenté s'écrit
+\[
+q_{it}=\clip_{[.01,.99]}\left(\pi_t+\frac{m_i}{m_i+\lambda}\bar d_i\right).
+\]
+Une façon de dériver le facteur consiste à minimiser $\sum_{s\in S_i}(d_{is}-u)^2+\lambda u^2$ en $u$. La dérivée est $2(m_i+\lambda)u-2\sum_s d_{is}$, d'où $u=m_i\bar d_i/(m_i+\lambda)$. Dans le modèle auxiliaire d'erreurs gaussiennes indépendantes de variance $\sigma^2$ et d'a priori $u\sim\mathcal{N}(0,\tau^2)$, ce même calcul donne une moyenne a posteriori avec $\lambda=\sigma^2/\tau^2$. Cette interprétation concerne le résidu et motive une heuristique de régularisation. Le code n'estime pas les deux variances et les votes ne suivent pas ce modèle gaussien. Les candidats utilisent $\lambda\in\{0{,}5,2,5\}$.
+
+Avec deux résidus $+0{,}20$ et $-0{,}10$, $\bar d_i=0{,}05$. Pour $\lambda=0{,}5$ et $\pi_t=0{,}60$, $q_{it}=0{,}64$. Le modèle rend $\pi_t$ lorsque $m_i=0$. Le rétrécissement varie avec le nombre de langues révélées et ne représente explicitement ni leurs nombres de votes ni leurs dépendances. Si toutes les sources partagent le même biais de recrutement, une augmentation de $m_i$ peut surestimer la quantité d'information disponible.
+
+\subsection{Régression logistique binomiale}
+Soit $x$ le vecteur des variables numériques, des indicateurs de langue cible et de leurs interactions avec $\bar d_i$. Pour le vecteur de coefficients $\beta$ et l'interception $b$, $q=\sigmoid(b+x^\top\beta)=1/(1+\exp[-b-x^\top\beta])$. L'interaction ajoute une pente du signal agrégé propre à la langue cible. Pour une cible avec $k$ votes positifs et $n-k$ votes négatifs, la vraisemblance est $\binom nk q^k(1-q)^{n-k}$. Le logarithme négatif vaut, à constante en $\beta$ près,
+\[
+-k\ln q-(n-k)\ln(1-q)
+=n\ln(1+e^z)-kz,\qquad z=b+x^\top\beta.
+\]
+La dérivée en $z$ est $nq-k$ et la dérivée seconde $nq(1-q)$. Le gradient tend à corriger l'écart entre le nombre prédit de votes positifs et le nombre observé. Les deux pseudo-observations $(x,1)$ de poids $k$ et $(x,0)$ de poids $n-k$ donnent exactement les deux termes. Ainsi un groupe de trois votes positifs sur cinq fournit des poids 3 et 2.
+
+L'implémentation utilise \code{LogisticRegression(C=.03, max_iter=150)} et le paramétrage par défaut de scikit-learn \cite{sklearn}. $C$ détermine l'inverse de la force de régularisation L2. Plus petit, il resserre les coefficients. La surface logistique est linéaire en $x$ sur l'échelle des log-cotes et la pénalisation stabilise les effets peu documentés. L'ajustement pondéré par $n$ optimise une perte de votes mutualisés. Le classement utilise au contraire une moyenne hiérarchique, ce qui peut modifier l'ordre des candidats.
+
+\subsection{CatBoost}
+CatBoost construit une somme d'arbres de décision $F(x)=\sum_j\eta f_j(x)$ sur l'échelle des log-cotes et produit $q=\sigmoid(F(x))$. L'implémentation fournit la cible souple $p=k/n$, le poids $n$, l'objectif \code{CrossEntropy}, 120 itérations, une profondeur 4 et un pas $\eta=0{,}05$. La cible \code{target_language} est catégorielle. Le modèle peut apprendre des seuils et des interactions non linéaires entre langue, présence et résidus, sous réserve d'un support suffisant.
+
+La contribution à l'objectif s'écrit $n[-p\ln q-(1-p)\ln(1-q)]$. En remplaçant $p$ par $k/n$, on retrouve la perte binomiale à constante près. Les dérivées $nq-k$ et $nq(1-q)$ expliquent l'information utilisée pour construire des améliorations successives. Le schéma effectif de traitement de la catégorie dépend de la version de CatBoost et de ses paramètres. Dans la réexécution de référence, les paramètres effectifs précisent un boosting Plain et une limite de codage one-hot de 2 catégories. Le dump du modèle contient 457 divisions flottantes et 23 basées sur les statistiques de catégories. Cette inspection décrit le modèle ajusté au cours de la reproduction. L'article CatBoost présente des mécanismes d'ordonnancement qui réduisent certains biais de traitement des catégories \cite{catboost}. Le regroupement par tableau reste assuré à l'extérieur de cet algorithme.
+
+\section{Sélection interne et Development}
+\subsection{Chronologie et prévention des fuites}
+\begin{enumerate}
+\item Charger les annotations, filtrer les émotions et construire les groupes admissibles. Isoler les groupes de Train.
+\item Créer trois masques pseudo-aléatoires par tableau admissible et assigner les tableaux de Train à trois plis équilibrés par ordre pseudo-aléatoire. La graine par défaut de l'exécution est 42.
+\item Pour chaque pli, calculer les a priori et ajuster les modèles avec les seuls tableaux des deux autres plis. Prévoir les cibles cachées du pli réservé.
+\item Pour chaque candidat, calculer la perte moyenne par source partenaire du swahili cible, puis la moyenne des trois scores de pli. Sélectionner le minimum parmi les candidats de recherche.
+\item Ajuster sur tout Train et prédire le fichier officiel de Development. Pour une œuvre, récupérer ses sources à partir des seules lignes d'entrée. Contrôler l'unicité des clés et l'alignement des prédictions.
+\item Joindre les comptes de validation selon $(i,t)$, vérifier le nombre de lignes puis calculer les pertes. Vérifier la couverture de tous les triplets soumis.
+\end{enumerate}
+
+La randomisation des masques ne consulte pas la polarité des votes, mais utilise les langues disponibles après le seuil de support. La séparation par tableau empêche le même contexte visuel et les mêmes groupes de se répartir entre ajustement et validation dans un pli. Les plis servent à choisir un candidat avec un critère ciblé, pas à évaluer une généralisation indépendante après ce choix. Development constitue un ensemble public distinct et sondé plusieurs fois. Les ordres observés sur ce jeu sont descriptifs, tandis que l'évaluation finale correspond à une phase distincte.
+
+Le fichier de soumission contient les colonnes \code{painting, source_language, target_language, p_positive}. \code{from_phase} vérifie la cohérence des parts révélées et l'absence de chevauchement entre sources et cibles pour un tableau. La jointure de prédiction se fait par tableau, masque et langue cible. Les triplets de phase demeurent la clé de livraison. Le script vérifie le ZIP et impose la longueur attendue après la jointure au gold.
+
+\subsection{Trois entrées du swahili dans le protocole}
+Les annotations swahilies contribuent au train multilingue lorsqu'elles satisfont le filtre et le seuil. La langue peut apparaître comme source révélée ou comme cible cachée dans les masques. La sélection met à égalité les sources partenaires du swahili sur les plis, puis donne un poids égal aux plis. Enfin, les diagnostics ciblent le swahili dans Development et le comparent aux autres cibles. Les modèles ST2 n'appliquent pas un poids d'entraînement spécifique à cette langue.
+
+\section{Métriques et interprétation}
+\subsection{Perte logarithmique en bits}
+Le score officiel d'un triplet utilise $q^*=\clip_{[.01,.99]}(q)$ :
+\[
+\ell(k,n,q)=-\frac{k\log_2 q^*+(n-k)\log_2(1-q^*)}{n}.
+\]
+L'expression est l'entropie croisée par vote entre les lois de Bernoulli de paramètres $p=k/n$ et $q^*$. La base 2 mesure des bits. L'écrêtage empêche une pénalité infinie. Pour $k=3$, $n=5$ et $q=0{,}70$, la perte est d'environ $1{,}004$ bit. À $q=0{,}50$, elle est exactement de 1 bit quel que soit $k$.
+
+En écrivant $H(p)=-p\log_2p-(1-p)\log_2(1-p)$ avec $0\log_2 0=0$, la soustraction donne
+\[
+\ell(k,n,q)-H(p)
+=p\log_2\frac{p}{q^*}+(1-p)\log_2\frac{1-p}{1-q^*}
+=\KL(\B(p)\Vert\B(q^*)).
+\]
+La positivité de cette divergence donne la borne empirique $H(p)$. L'optimum sous contrainte est $\clip(p)$, donc la borne n'est pas atteinte aux extrêmes. En remplaçant $p$ par la probabilité population $\theta$ dans l'espérance, le minimum est obtenu à $q=\theta$ lorsque celle-ci est dans l'intervalle autorisé \cite{gneiting}. $H(p)$ décrit le désaccord observé et dépend de la taille finie des groupes. Une comparaison entre langues doit donc examiner simultanément la perte, l'entropie et le support. L'entropie empirique est un diagnostic calculé après observation du gold, avec un biais d'échantillonnage.
+
+\subsection{Agrégation et support}
+Pour les tableaux $I_{st}$ d'une paire dirigée, le score est $L_{st}=|I_{st}|^{-1}\sum_{i\in I_{st}}\ell_{ist}$. Si $S_t$ regroupe les sources éligibles, $L_t=|S_t|^{-1}\sum_{s\in S_t}L_{st}$. Enfin, pour les cibles admissibles $T$, $L=|T|^{-1}\sum_{t\in T}L_t$. Les petites paires éligibles ont le même poids que les grandes paires. Un tableau apparaît dans plusieurs paires lorsque plusieurs sources le couvrent. Réduire une prédiction multi-source à un seul score par tableau change l'estimand.
+
+Le calcul local de Development retient toutes les paires présentes. L'émulation applique le support documenté d'Evaluation sur ces mêmes lignes : au moins trois tableaux distincts par paire et cinq sources par cible. Cette émulation mesure l'effet du filtrage de support sur Development. Une langue peut conserver un score descriptif avec moins de cinq partenaires, tout en étant exclue du macroclassement. Une baisse de perte entre les deux protocoles peut simplement refléter la composition des groupes conservés.
+
+\subsection{Jensen--Shannon et corrélation du déplacement}
+La divergence de Jensen--Shannon binaire se calcule par $H((p+q)/2)-(H(p)+H(q))/2$. Le calcul local utilise $q$ avant écrêtage pour cette métrique, contrairement à la perte principale. La divergence est symétrique et comprise entre 0 et 1 bit. Pour comparer la variation interlangues, le diagnostic local corrèle $q-\hat p_{is}$ avec $p-\hat p_{is}$ par Pearson, sur les lignes prises ensemble. Les deux variables partagent le terme de source, ce qui peut donner une corrélation élevée même avec un transfert médiocre. Ce diagnostic mesure une relation linéaire et ne mesure pas directement la calibration des probabilités. Le code retourne zéro lorsque la corrélation n'est pas définie faute de variation ou de support.
+
+\section{Résultats et provenance}
+\subsection{Reproduction locale des modèles ST2}
+L'exécution indépendante réutilise le code de recherche du commit \href{https://github.com/alimisara/artemotion-28/commit/370a3cac842a910d01cf45f4ed3606ab2d632bc0}{\code{370a3ca}}, avec la graine 42, scikit-learn 1.6.1 et CatBoost 1.2.8. Le mélange officiel et sa reproduction ajustent $w=0{,}55$, avec une perte d’ajustement de $0{,}776090$ bit. Les contrôles Development donnent $1{,}000000$ bit au prédicteur constant $0{,}5$, $0{,}881420$ à l’a priori cible et $1{,}053462$ à la copie source. La réexécution indépendante du script officiel donne le même CSV que la référence déjà présente dans le dépôt de travail. Les métriques ci-dessous proviennent des 2\,320 lignes Development alignées au gold. Le manifeste original, dans le dossier \code{st2-20261207T215416696281Z}, fixe le commit \href{https://github.com/alimisara/artemotion-28/commit/aaa6d3f1730bcd12022bcc98e615d100a0b50e44}{\code{aaa6d3f}}, Python 3.13.18 et les mêmes empreintes des deux fichiers d'entrée. Le commit utilisé pour la reproduction diffère par la suppression d'un fichier d'instructions. Les prévisions originales et reproduites coïncident numériquement pour cinq des six modèles. La probabilité logistique diffère d'au plus $5{,}46\times 10^{-6}$. En swahili, sa perte est $0{,}792472$ dans l'original et $0{,}792471$ dans la reproduction. La reproduction a utilisé Python 3.12.14. Cette comparaison ne permet pas d’attribuer l’écart à une composante précise.
+
+Les ZIP couvrent chacun les 2\,320 triplets de Development. Le fichier \code{st2_dev_submission.zip} contient les prévisions du rétrécissement $0{,}5$. Le fichier \code{st2_catboost_dev_submission.zip} contient celles de CatBoost. Le contenu établit quels modèles figurent dans ces archives. Le dossier Drive distinct des baselines officielles n'était pas accessible. La reproduction par le script organisateur fournit la référence locale.
+
+\paragraph{Development et gains relatifs.} Une différence positive dans une colonne de gain désigne une réduction de perte contre le mélange. Les pertes sont en bits par vote selon la macro-agrégation.
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Modèle & Global & Swahili & Gain global (\%) & Gain swahili (\%) \\
+\midrule
+Mélange officiel & 0,795384 & 0,848917 & 0,00 & 0,00 \\
+Rétrécissement $0{,}5$ & 0,736587 & 0,779415 & 7,39 & 8,19 \\
+Rétrécissement 2 & 0,736257 & 0,792197 & 7,43 & 6,68 \\
+Rétrécissement 5 & 0,757469 & 0,820248 & 4,77 & 3,38 \\
+Logistique binomiale & 0,731006 & 0,792471 & 8,09 & 6,65 \\
+CatBoost & 0,727855 & 0,773021 & 8,49 & 8,94 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Le rétrécissement $0{,}5$ gagne $0{,}058797$ bit en global et $0{,}069503$ bit pour le swahili. CatBoost gagne $0{,}067530$ bit en global et $0{,}075897$ bit pour le swahili. Le classement Development global est CatBoost, logistique, rétrécissement $2$, rétrécissement $0{,}5$, rétrécissement $5$, puis mélange. Le classement swahili place CatBoost devant le rétrécissement $0{,}5$ puis les candidats $2$ et logistique. L'écart entre ces deux derniers est de moins de $0{,}0003$ bit.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.96\linewidth]{report_assets/st2_model_comparison.pdf}
+\caption{Perte logarithmique mesurée par reproduction locale sur les mêmes triplets de Development.}
+\end{figure}
+
+\paragraph{Validation interne.} Les pertes swahilies des plis déterminent le candidat sélectionné, l'ordre Development restant descriptif.
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Modèle & Pli 0 & Pli 1 & Pli 2 & Moyenne \\
+\midrule
+Mélange officiel & 0,858470 & 0,859529 & 0,812458 & 0,843486 \\
+Rétrécissement $0{,}5$ & 0,775909 & 0,763155 & 0,733454 & 0,757506 \\
+Rétrécissement 2 & 0,787525 & 0,775394 & 0,747578 & 0,770166 \\
+Rétrécissement 5 & 0,818977 & 0,810520 & 0,782933 & 0,804143 \\
+Logistique binomiale & 0,779139 & 0,761017 & 0,732409 & 0,757522 \\
+CatBoost & 0,782443 & 0,764292 & 0,731185 & 0,759306 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Émulation du support.} Le filtrage conserve 19 des 20 partenaires swahilis et 19 des 21 cibles, en retirant l’indonésien et le setswana de la macro-moyenne locale. Toutes les pertes ci-dessous utilisent encore Development.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Modèle & Global & Swahili \\
+\midrule
+Mélange officiel & 0,788533 & 0,878972 \\
+Rétrécissement $0{,}5$ & 0,730576 & 0,806165 \\
+Rétrécissement 2 & 0,732634 & 0,815780 \\
+Rétrécissement 5 & 0,755889 & 0,840502 \\
+Logistique binomiale & 0,722587 & 0,820969 \\
+CatBoost & 0,722288 & 0,800388 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Détail par langue cible}
+Les pertes sont en bits et les supports sont ceux de Development. Les colonnes $R_{0,5}$, $R_2$ et $R_5$ indiquent les trois rétrécissements. $H$ est l'entropie empirique calculée avec la même hiérarchie. On soustrait $H$ à chaque perte pour retrouver son excès sur la borne empirique.
+\begingroup\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{lrrrrrrrrr}
+\toprule
+Cible & Œuvres & Sources & $H$ & Mélange & $R_{0,5}$ & $R_2$ & $R_5$ & Logist. & CatBoost \\
+\midrule
+\endhead
+Arabic & 14 & 19 & 0,374 & 0,553 & 0,498 & 0,471 & 0,451 & 0,488 & 0,514 \\
+Burmese & 8 & 18 & 0,416 & 0,800 & 0,630 & 0,684 & 0,759 & 0,589 & 0,603 \\
+Chinese & 41 & 20 & 0,651 & 0,904 & 0,831 & 0,823 & 0,830 & 0,852 & 0,841 \\
+English & 15 & 20 & 0,620 & 0,795 & 0,794 & 0,762 & 0,767 & 0,793 & 0,761 \\
+Hausa & 27 & 20 & 0,464 & 0,692 & 0,629 & 0,623 & 0,645 & 0,621 & 0,625 \\
+Hindi & 27 & 20 & 0,490 & 0,661 & 0,566 & 0,576 & 0,607 & 0,583 & 0,579 \\
+Igbo & 48 & 21 & 0,414 & 0,713 & 0,642 & 0,639 & 0,659 & 0,664 & 0,638 \\
+Indonesian & 3 & 12 & 0,584 & 0,812 & 0,878 & 0,817 & 0,778 & 0,867 & 0,857 \\
+IsiZulu & 13 & 18 & 0,590 & 0,811 & 0,784 & 0,785 & 0,798 & 0,784 & 0,793 \\
+Korean & 37 & 19 & 0,574 & 0,908 & 0,848 & 0,856 & 0,879 & 0,866 & 0,850 \\
+Kyrgyz & 10 & 17 & 0,357 & 0,689 & 0,774 & 0,812 & 0,861 & 0,770 & 0,729 \\
+Malay & 22 & 20 & 0,598 & 0,875 & 0,751 & 0,773 & 0,804 & 0,751 & 0,755 \\
+Setswana & 4 & 14 & 0,393 & 0,666 & 0,495 & 0,530 & 0,587 & 0,529 & 0,524 \\
+Swahili & 28 & 20 & 0,499 & 0,849 & 0,779 & 0,792 & 0,820 & 0,792 & 0,773 \\
+Tagalog & 16 & 18 & 0,616 & 0,941 & 0,920 & 0,885 & 0,895 & 0,877 & 0,882 \\
+Tamil & 21 & 20 & 0,276 & 0,689 & 0,611 & 0,629 & 0,661 & 0,619 & 0,613 \\
+Thai & 5 & 16 & 0,558 & 0,819 & 0,681 & 0,719 & 0,776 & 0,658 & 0,674 \\
+Turkish & 15 & 19 & 0,800 & 0,908 & 0,882 & 0,874 & 0,887 & 0,880 & 0,873 \\
+Uzbek & 20 & 19 & 0,573 & 0,847 & 0,900 & 0,798 & 0,766 & 0,820 & 0,823 \\
+Vietnamese & 40 & 20 & 0,461 & 0,810 & 0,692 & 0,732 & 0,784 & 0,674 & 0,688 \\
+Yoruba & 29 & 19 & 0,682 & 0,960 & 0,882 & 0,881 & 0,891 & 0,875 & 0,888 \\
+\bottomrule
+\end{longtable}
+\endgroup
+\subsection{Traçabilité des chiffres}
+\begin{longtable}{>{\raggedright\arraybackslash}p{.22\linewidth}>{\raggedright\arraybackslash}p{.43\linewidth}>{\raggedright\arraybackslash}p{.25\linewidth}}
+\toprule
+Chiffres & Source & Partition et statut \\
+\midrule
+\endhead
+Effectifs bruts et seuils & \code{dataset_split_accounting.csv} & Train et validation, audit exécuté des annotations \\
+Masques et effectifs des matrices & \code{training_scenario_accounting.csv}, \code{training_fold_accounting.csv} & Train, reconstruction par code original \\
+Rangs et pertes & \code{metrics.csv}, \code{training_cv.csv} & Archives originales et reproduction, Development, émulation et plis Train \\
+Retrait d'une source et intervalle & \code{swahili_source_ablation.csv}, \code{swahili_paired_bootstrap.json} & Development, reproduction locale du candidat sélectionné \\
+Valeurs Codabench & Brief de recherche & Development, déclaration de l'auteur \\
+ST3 SigLIP 2 & \code{manifest.json}, \code{metrics.json} et trois ZIP du run SigLIP 2 & Development, sorties GPU archivées et scores locaux recalculés \\
+Comparaisons ST3 & \code{research/swahili_progress.md} et documentation officielle & Development, contrôles historiques et résultat organisateur \\
+\bottomrule
+\end{longtable}
+
+Les valeurs déclarées par l'auteur pour la plateforme Development sont $0{,}7954$ pour la référence, $0{,}7366$ pour le rétrécissement $0{,}5$ et $0{,}7279$ pour CatBoost. Pour CatBoost et le swahili, les valeurs déclarées sont $0{,}7730$ en perte et $0{,}0798$ en JSD. Le JSD de CatBoost en swahili vaut $0{,}079755$ dans la reproduction locale. Le dossier de travail et le tableau de provenance distinguent ces déclarations des mesures locales. L'arrondi d'une mesure locale à quatre décimales peut donner une concordance numérique. La traçabilité d'une soumission requiert aussi l'archive exacte et une preuve de la plateforme.
+
+\section{Incertitude et ablations}
+\subsection{Bootstrap apparié par tableau}
+Pour comparer un candidat $A$ à la référence sur le swahili, on définit pour chaque tableau-source $d_{is}=\ell^A_{ist}-\ell^{\mathrm{ref}}_{ist}$. Un résultat négatif favorise $A$. Rééchantillonner les tableaux avec remise préserve l'appariement et garde ensemble les sources du même tableau, ce qui respecte l'unité visuelle et la répétition du gold. Dans une réplication, on recalcule la moyenne par source sur ses tableaux tirés puis la macro-moyenne des sources présentes. Le code produit 2\,000 réplications multinomiales et les quantiles $2{,}5\,\%$ et $97{,}5\,\%$. Les partenaires rares peuvent disparaître dans une réplication. L'intervalle décrit la variabilité des tableaux Development sous ce schéma, en conditionnant sur les modèles ajustés et le cadre des sources observées. Il ne couvre pas directement l'incertitude de l'entraînement ou les écarts de recrutement entre populations.
+
+\subsection{Retrait de source}
+Pour une source $s$, on restreint aux tableaux à cible swahilie où $s$ est révélée. Les mêmes tableaux et labels cibles servent aux deux branches. La branche ablatée supprime $s$ des caractéristiques et recalcule la prédiction avec le modèle déjà ajusté. Le diagnostic publié par le script agrège une seule valeur par tableau et calcule $\Delta_s=\overline{\ell}_{-s}-\overline{\ell}_{\mathrm{complet}}$. Une valeur positive indique une contribution prédictive dans la configuration observée. Les ensembles diffèrent entre langues omises, donc un classement des valeurs mélange la contribution du signal et le support propre à chaque comparaison. L'identité du candidat vient du manifeste de sélection. Une ablation de rétrécissement appartient à ce candidat même si CatBoost obtient la plus faible perte Development. La suppression simultanée de toutes les sources peut être analysée comme expérience distincte.
+
+\subsection{Calibration, robustesse et erreurs}
+Un diagramme de fiabilité compare la probabilité moyenne à la fréquence positive observée dans chaque intervalle. Avec des prédictions multi-sources, la déduplication par tableau et cible évite de compter plusieurs fois le même gold. Une pondération par $n$ répond à une question de calibration par vote. La pondération égale par cible répond à une question par groupe. Le score quadratique binaire par vote est $p(1-q)^2+(1-p)q^2=(p-q)^2+p(1-p)$, où le second terme décrit la dispersion intrinsèque au sein du groupe. Il ne faut pas le confondre avec l'erreur quadratique entre deux proportions.
+
+Pour sélectionner des erreurs interprétables, on fixe une règle explicite avant la lecture des légendes, par exemple le plus grand excès de perte par rapport à la référence ou la plus grande valeur de $|p-q|$. On reporte les proportions d'entrée, $k/n$, la prédiction, le nombre de sources, l'identifiant et l'image du tableau. Les légendes peuvent suggérer des hypothèses de réception visuelle ou de contexte narratif. Une divergence peut aussi provenir du faible nombre de votes, de variations de traduction, de l'absence de sources informatives ou d'un choix idiosyncratique. Le protocole ne permet pas d'attribuer l'erreur à un mécanisme culturel causal.
+
+\subsection{Résultats de la reproduction}
+Le contraste apparié du rétrécissement $0{,}5$ avec le mélange est $-0{,}069503$ bit, sur 28 œuvres à cible swahilie. L'intervalle percentile à 95\,\% va de $-0{,}135086$ à $-0{,}010289$ bit. La borne supérieure reste négative dans ce rééchantillonnage. L'inférence est limitée aux œuvres de Development et au calcul par sources présentes. Le fichier original \code{swahili_paired_bootstrap.json} renvoie exactement les mêmes valeurs. Les retraits originaux et reproduits du rétrécissement fournissent également les mêmes effets à la précision présentée.
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Source omise & Tableaux & Perte complète & Perte ablatée & $\Delta$ bits \\
+\midrule
+Kyrgyz & 4 & 0,7957 & 0,8514 & 0,0558 \\
+Burmese & 1 & 0,2712 & 0,3190 & 0,0478 \\
+Vietnamese & 14 & 0,7999 & 0,8246 & 0,0247 \\
+Yoruba & 15 & 0,7355 & 0,7568 & 0,0213 \\
+Korean & 8 & 0,7752 & 0,7326 & -0,0426 \\
+Indonesian & 6 & 0,8000 & 0,7440 & -0,0560 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Le retrait du vietnamien sur 14 tableaux ou du yoruba sur 15 augmente la perte moyenne. Le retrait de l'indonésien améliore la perte dans six tableaux. Les effets du kirghize et du birman reposent sur quatre et un tableaux, respectivement. Les deux signes peuvent s'expliquer par la composition des ensembles, les interactions entre sources et le bruit de mesure. Les vingt retraits sont documentés dans le fichier CSV de la reproduction.
+
+\subsection{Robustesse exploratoire}
+Les diagnostics nouveaux regroupés dans \code{st2_one_source_vs_all.csv} donnent le même poids aux 28 tableaux et, dans la condition source unique, moyennent les pertes de toutes les sources possibles pour chaque tableau. Le rétrécissement passe de $0{,}8011$ bit avec toutes les sources à $0{,}8608$ en source unique. CatBoost passe de $0{,}7927$ à $0{,}8644$. Ce test mesure la sensibilité à la réduction de l'information fournie au modèle déjà ajusté. L'agrégation par tableau y est différente du score officiel par partenaire. Les variantes de caractéristiques de la logistique en Development donnent $0{,}7840$ bit en swahili pour le design fondé sur les parts brutes et $0{,}7913$ pour le design centré, contre $0{,}7925$ pour le design complet. Le diagnostic évalue ces variantes localement sur des données déjà consultées et fournit des hypothèses à tester sur une autre partition.
+
+Les réexécutions aux graines 17, 42 et 71 sélectionnent le rétrécissement $0{,}5$ dans leurs plis respectifs. À paramètres et a priori fixes, la prévision Development de cet estimateur reste la même. La perte swahilie de CatBoost dans ces réexécutions varie de $0{,}7665$ à $0{,}7774$ bit. Ce diagnostic mesure la sensibilité au changement combiné de masques, de plis et de graine. La validation interne de la graine 42 place le rétrécissement premier d'environ $0{,}000016$ bit devant la logistique. Cet écart invite à expliciter la graine et le protocole lorsqu'on présente le choix.
+
+\subsection{Répartition des erreurs en swahili}
+Par tableau équipondéré et avec une moyenne des prévisions partenaires pour la référence, le taux positif observé est $0{,}6429$. Le biais moyen prédit moins observé est $+0{,}0137$ pour le mélange, $-0{,}0167$ pour le rétrécissement et $-0{,}0186$ pour CatBoost. Le score de Brier par vote est de $0{,}2051$, $0{,}1877$ et $0{,}1869$ respectivement. Les erreurs absolues moyennes sont de $0{,}2495$, $0{,}2169$ et $0{,}2147$. Un biais moyen faible peut masquer des erreurs élevées dans les deux sens. Les intervalles de probabilité de la figure ont des effectifs propres à chaque modèle.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.86\linewidth]{report_assets/st2_swahili_reliability.png}
+\caption{Fiabilité des prévisions pour les 28 tableaux Development à cible swahilie. Diagnostic local par tableau.}
+\end{figure}
+
+Pour \emph{Le Serment de Claudius Civilis} de Rembrandt, six proportions révélées sont $0{,}2$, $0{,}2$, $0{,}4$, $0{,}6$, $0{,}8$ et $0$. Le modèle de rétrécissement donne $0{,}332$ et CatBoost $0{,}314$, alors que le groupe swahili compte quatre votes positifs sur cinq. La moyenne des résidus négatifs tire la probabilité vers le bas. Un seul partenaire, l'ouzbek, a une proportion révélée proche de la cible observée. Pour \emph{The Toilette} de Murillo, les cinq proportions révélées valent toutes 1 et le groupe swahili compte trois votes positifs sur cinq. Le rétrécissement répond $0{,}918$, CatBoost $0{,}888$ et le mélange $0{,}825$. La concordance de sources est ici associée à une prévision trop haute. Une explication possible tient au faible support du gold et à la variation des éléments remarqués par les annotateurs.
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.49\linewidth]{report_assets/st2_example_83225e8af1.png}\hfill
+\includegraphics[width=.49\linewidth]{report_assets/st2_example_cff3ffcc50.png}
+\caption{Deux cas réels de forte perte en Development swahili. La sélection des cas utilise les pertes calculées localement.}
+\end{figure}
+
+\section{Réception de l'art et limites}
+L'agrégation réduit huit émotions à deux parts et écarte les observations hors barème. Elle simplifie l'objectif statistique mais fait disparaître les différences intra-polarité et les styles de légendes. Le corpus conditionne aussi les analyses à des œuvres numérisées et aux langues ayant des groupes admissibles. Le mécanisme de masquage simulé correspond à une disponibilité uniforme conditionnelle aux langues admissibles. La disponibilité réelle peut dépendre du corpus, de l'œuvre ou du recrutement. Les analyses en fonction du nombre de sources et du support vérifient la sensibilité à ce décalage.
+
+Le modèle fournit une prévision de fréquences dans un dispositif d'annotation. Ses sorties ne décrivent ni l'émotion d'une personne, ni une norme d'une communauté linguistique. Une utilisation responsable contextualise les données, les variations internes aux langues et les limites de représentativité, et respecte les conditions de réutilisation des légendes et images. Une évaluation longitudinale, des groupes supplémentaires et un modèle de surdispersion permettraient de tester des hypothèses plus précises. La réplication indépendante reste centrale pour distinguer l'incertitude liée aux œuvres de celle liée aux annotateurs.
+
+\section{Travail complémentaire ST3}
+ST3 fournit l'image et une langue cible, et demande de prédire la proportion de votes positifs. La référence officielle emploie des caractéristiques CLIP et une régression logistique avec interactions langue-image. L'implémentation de recherche comporte un contrôle de caractéristiques de pixels, une régression logistique visuelle et une tête résiduelle. Les représentations visuelles préextraites restent fixes. La tête résiduelle transforme le vecteur image en un état latent, combine un effet image commun avec une interaction par langue et ajoute un biais initialisé au logit de l'a priori de langue. L'optimisation de la tête utilise des comptes de votes. Un poids swahili optionnel dans ce protocole ne doit pas être transposé à ST2.
+
+Le contraste officiel est la corrélation de Pearson entre le vecteur des proportions prédites et celui des proportions observées pour les langues d'un même tableau, moyennée sur les tableaux admissibles. Il faut au moins trois langues et un gold non constant. Ce contraste mesure un classement linéaire des différences internes à l'image. La perte logarithmique complémentaire évalue les probabilités absolues, puis s'agrège par langue admissible. Une analyse swahilie ciblée mesure un autre objet que le contraste multilingue officiel.
+
+Le rapport historique de recherche \code{research/swahili_progress.md} indique 849 couples Development, dont 55 pour le swahili. Le tableau ci-dessous reprend les contrôles historiques, distincts du run SigLIP 2 référencé dans Drive. Les résultats de la référence CLIP sont publiés par les organisateurs.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Estimateur & Contraste global & Perte globale & Perte swahili \\
+\midrule
+A priori langue & 0,3644 & 0,8678 & 0,9807 \\
+Logistique sur pixels & 0,3174 & 0,8631 & 0,9906 \\
+Tête résiduelle sur pixels & 0,3695 & 0,8960 & 1,0187 \\
+CLIP officiel & 0,448 & 0,750 & --- \\
+\bottomrule
+\end{tabular}
+\end{center}
+Les contrôles historiques sur pixels ne montrent pas de gain de perte swahilie sur l'a priori de langue. Le rapport historique donne $+0{,}0051$ de contraste pour la tête résiduelle, avec un intervalle apparié de $[-0{,}0246\,;\,+0{,}0340]$. L'intervalle recouvre zéro. Ces observations sont limitées aux contrôles sur pixels. Le run SigLIP 2 donne une comparaison distincte.
+
+La nouvelle réexécution locale de contrôle sur pixels produit un contraste $0{,}3189$ et une perte swahilie $0{,}9878$ pour la logistique, puis $0{,}3695$ et $1{,}0185$ pour la tête résiduelle. Ces mesures viennent de \code{st3_diagnostic_comparison.csv}. Elles reproduisent la direction de la comparaison historique de perte swahilie contre l'a priori.
+
+
+
+\subsection{Résultat original de l'expérience SigLIP 2}
+Le manifeste de \code{st3-siglip2-20261207T221508025669Z} confirme une exécution Tesla T4, graine 42 et caractéristiques gelées de \code{google/siglip2-base-patch16-224}. La tête résiduelle utilise 18 époques, 64 unités cachées, un dropout de $0{,}2$ et un poids swahili de $1{,}0$. Train contient 16\,019 groupes admissibles sur 1\,571 tableaux, dont 993 groupes swahilis. Development contient 849 paires éligibles, dont 55 swahilies. Le contraste local porte sur 82 tableaux satisfaisant son seuil et dont les proportions observées varient entre langues.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Estimateur & Contraste global & Perte globale & Perte swahili \\
+\midrule
+A priori langue & 0,364394 & 0,867758 & 0,980741 \\
+SigLIP 2 et logistique & 0,463830 & 0,751332 & 0,835412 \\
+SigLIP 2 et tête résiduelle & 0,430646 & 0,773946 & 0,852085 \\
+CLIP officiel, chiffre publié & 0,448 & 0,750 & --- \\
+\bottomrule
+\end{tabular}
+\end{center}
+Le calcul indépendant à partir des trois ZIP et du gold public restitue ces scores aux six décimales. La tête logistique SigLIP 2 obtient le meilleur contraste et les pertes les plus faibles parmi les trois modèles du run. Elle améliore la perte swahilie de $0{,}145330$ bit par rapport à l'a priori. Le contraste publié par les organisateurs pour CLIP est inférieur à la valeur locale du classifieur SigLIP 2 et leur perte globale publiée est légèrement inférieure. Ces comparaisons restent descriptives. Les pièces examinées documentent des résultats locaux de Development pour le run SigLIP 2.
+
+\section{Conclusion}
+L'apport méthodologique de ST2 est de combiner plusieurs langues révélées sur un tableau en tenant compte de leur fréquence positive d'entraînement. Le rétrécissement rend ce transfert explicite. La logistique et CatBoost offrent deux manières d'apprendre des interactions à partir du corpus. Les résultats doivent être lus avec leur unité d'agrégation, leur partition et les effectifs disponibles. La sélection par perte du swahili en validation interne et la comparaison multicritère en Development peuvent légitimement désigner des candidats différents.
+
+\section{Glossaire}
+\begin{description}
+\item[A priori empirique] Fréquence positive mutualisée sur les groupes admissibles de Train.
+\item[Calibration] Correspondance entre les probabilités annoncées et les fréquences observées sur des cas comparables.
+\item[Entropie empirique] Perte d'une loi de Bernoulli au paramètre observé, avant la contrainte d'écrêtage.
+\item[Masque] Répartition des langues admissibles d'une œuvre entre groupes révélés et cibles à prédire.
+\item[Macro-moyenne] Moyenne donnant le même poids à chacun des groupes admissibles après agrégation interne.
+\item[Probabilité écrêtée] Probabilité bornée entre $0{,}01$ et $0{,}99$ pour calculer la perte.
+\item[Rétrécissement] Réduction de l'amplitude de l'écart estimé par rapport au niveau moyen de la cible.
+\item[Support] Nombre de tableaux ou de sources sur lequel une estimation est calculée et peut entrer au classement.
+\end{description}
+
+\section{Annexe technique et reproductibilité}
+Les fonctions \code{load_annotations}, \code{sentiment_groups} et \code{painting_folds} fixent la provenance de Train. \code{simulate}, \code{features} et \code{fit_candidates} reconstruisent les matrices à partir du train seulement. \code{load_phase} et \code{from_phase} construisent la phase observée. \code{make_predictions}, \code{vote_log_loss} et \code{st2_scores} relient les modèles au score. Le manifeste doit renseigner le commit, les empreintes des entrées, la graine, la phase, les paramètres et le modèle retenu. Vérifier le fichier de plis et le ZIP avec leurs clés avant de comparer des pertes. Le notebook est la procédure exécutable associée à ce rapport. L'exécution sur les artefacts du run original et la reproduction indépendante doivent conserver des chemins différents et des manifestes distincts.
+
+\section{Questions de soutenance}
+\begin{description}
+\item[Pourquoi plusieurs sources ?] Le résidu de chaque source combine une information propre au tableau avec du bruit de mesure. L'agrégat peut stabiliser le signal lorsque les sources apportent des mesures complémentaires.
+\item[Pourquoi centrer par langue ?] Pour estimer si le tableau reçoit dans cette source un jugement plus positif que son niveau habituel sur Train. Le recentrage ne supprime pas tous les biais dus à la composition des œuvres.
+\item[Pourquoi la perte en bits peut-elle dépasser 1 ?] Une prédiction extrême erronée peut attribuer moins d'une chance sur deux à plusieurs votes observés et donc coûter plus d'un bit par vote en moyenne.
+\item[Pourquoi apparier le bootstrap ?] Les deux modèles prédisent les mêmes tableaux et la même population observée. Le contraste apparié retire une partie de la variabilité entre tableaux et conserve la dépendance entre les partenaires d'un même tableau.
+\item[Comment interpréter un retrait de source ?] Comme une intervention sur les données fournies au prédicteur, évaluée sur un sous-ensemble de tableaux commun aux deux prédictions. Le résultat dépend des autres sources présentes et de l'estimateur.
+\item[Pourquoi des classements différents ?] La validation interne mesure le swahili sous des masques simulés. Le classement global Development mesure une macro-moyenne multilingue sous la disponibilité officielle des sources. Le meilleur candidat descriptif peut changer avec ces critères.
+\end{description}
+
+\clearpage
+\begin{thebibliography}{9}
+\bibitem{artelingo} Y. Mohamed, R. Li, I. S. Ahmad, K. Haydarov, P. Torr, K. Church et M. Elhoseiny. \emph{No Culture Left Behind: ArtELingo-28, a Benchmark of WikiArt with Captions in 28 Languages}. EMNLP, p. 20939--20962, 2024. \url{https://aclanthology.org/search/?q=ArtELingo-28}
+\bibitem{competition} ArtEmotion-28. Dépôt et règlement de la tâche, baseline ST2 et métriques. \url{https://github.com/artemotion-28/artemotion-28}
+\bibitem{research} A. S. Gankou. Implémentation de recherche ST2 et ST3, branche \code{research/swahili}. \url{https://github.com/alimisara/artemotion-28/tree/research/swahili}
+\bibitem{codabench} ArtEmotion-28 ST2, plateforme Codabench. \url{https://www.codabench.org/competitions/18467/}
+\bibitem{gneiting} T. Gneiting et A. E. Raftery. \emph{Strictly Proper Scoring Rules, Prediction, and Estimation}. Journal of the American Statistical Association, 102(477), p. 359--378, 2007. \url{https://doi.org/10.1198/016214506000001437}
+\bibitem{sklearn} Scikit-learn. Documentation de \code{LogisticRegression}. \url{https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html}
+\bibitem{catboost} L. Prokhorenkova et al. \emph{CatBoost: unbiased boosting with categorical features}. Advances in Neural Information Processing Systems 31, 2018. \url{https://arxiv.org/abs/1706.09516}
+\end{thebibliography}
+\end{document}

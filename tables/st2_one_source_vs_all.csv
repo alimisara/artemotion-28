@@ -1,0 +1,3 @@
+model,paintings,full_bits,single_bits,single_minus_full_bits,provenance
+catboost,28,0.7926781923324773,0.8643729826167561,0.07169479028427883,original ST2 run artifacts
+shrinkage_0.5,28,0.8010863328105053,0.8608336735707933,0.05974734076028798,original ST2 run artifacts

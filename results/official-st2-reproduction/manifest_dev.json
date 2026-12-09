@@ -1,0 +1,22 @@
+{
+  "git_commit": "19efd62cdd9c3e919ad59ded4cbf3ea447e5eadb",
+  "git_dirty": true,
+  "hardware": {},
+  "inputs_sha256": {
+    "annotations/artelingo28_train_val.csv": "070194c3f786a8116e1a02bbe30bea8ac1d4f42404b4a56649bc667a489b7787",
+    "phase_inputs/dev/st2_test.csv": "56f74a5e8dd2df1d2c2677ea0bbfed3ac0ce7b1f6e7f95eb7e81b2ad06f56908"
+  },
+  "packages": {
+    "matplotlib": "3.10.3",
+    "numpy": "2.2.6",
+    "pandas": "2.2.3",
+    "pillow": "11.2.1",
+    "scikit-learn": "1.6.1",
+    "scipy": "1.15.3"
+  },
+  "phase": "dev",
+  "prediction_rows": 2320,
+  "python": "3.12.14",
+  "seed": 42,
+  "task": "st2"
+}

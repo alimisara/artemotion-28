@@ -1,0 +1,15 @@
+{
+  "source": "fresh full-Train inspection fit",
+  "seed": 42,
+  "masks_per_painting": 3,
+  "target_rows": 25125,
+  "logistic_matrix_columns": 105,
+  "logistic_iterations": 78,
+  "catboost_matrix_columns": 56,
+  "catboost_one_hot_max_size": 2,
+  "catboost_boosting_type": "Plain",
+  "catboost_split_types": {
+    "FloatFeature": 457,
+    "OnlineCtr": 23
+  }
+}

@@ -1,0 +1,13 @@
+model,all_target_log_loss,swahili_log_loss,swahili_source_partners,swahili_ranked,protocol
+official_blend,0.7953844978600456,0.848917374262235,20,True,development
+shrinkage_0.5,0.7365873483622497,0.7794148405475936,20,True,development
+shrinkage_2,0.736257085736964,0.792197200599896,20,True,development
+shrinkage_5,0.7574685382331066,0.8202477929558049,20,True,development
+binomial,0.7263199852471007,0.789919590284793,20,True,development
+catboost,0.7306026109072763,0.7664900874194366,20,True,development
+official_blend,0.7885329574127663,0.8789721431382937,19,True,evaluation_support_emulation
+shrinkage_0.5,0.7305763859581352,0.8061652182171111,19,True,evaluation_support_emulation
+shrinkage_2,0.7326337703641755,0.8157797104319928,19,True,evaluation_support_emulation
+shrinkage_5,0.7558893088306751,0.8405021353432427,19,True,evaluation_support_emulation
+binomial,0.7219867186866219,0.8144134625198277,19,True,evaluation_support_emulation
+catboost,0.7241571503732205,0.7923601282874418,19,True,evaluation_support_emulation

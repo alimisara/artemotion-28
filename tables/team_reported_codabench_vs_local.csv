@@ -1,0 +1,6 @@
+model,metric,team_reported_platform_value,local_value,local_matches_at_4_decimals
+official_blend,all_target_log_loss,0.7954,0.7953844978600456,True
+shrinkage_0.5,all_target_log_loss,0.7366,0.7365873483622497,True
+catboost,all_target_log_loss,0.7279,0.7278547178705992,True
+catboost,swahili_log_loss,0.773,0.7730206313647467,True
+catboost,swahili_local_jsd,0.0798,0.0797553440919299,True
