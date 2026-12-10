@@ -36,9 +36,9 @@ CatBoost improves 19 of the 21 targets. Indonesian and Kyrgyz are the exceptions
 
 ## 5. Swahili source contributions (4:45–5:55)
 
-For Swahili I use the original Shrinkage experiment to isolate the contribution of each revealed source. The chart shows all 20 partners. For each source, we remove it from the same set of paintings and recompute the prediction. A positive bar means the omission raised loss. A negative bar means the omission reduced loss.
+This chart repeats the source-omission analysis for CatBoost and shows all 20 Swahili partners. For each source, we compare predictions on the same paintings, before and after removing that source. A positive bar means the omission raised loss. A negative bar means the omission lowered loss.
 
-Omitting Yoruba raised loss by 0.021 bits on 15 paintings. Omitting Indonesian lowered loss by 0.056 bits on six paintings. The subsets and companion sources vary. Those differences describe prediction in this sample.
+Omitting Yoruba raised loss by about 0.036 bits on 15 paintings. Omitting Indonesian lowered it by about 0.036 bits on six paintings. The two comparisons cover different paintings with different companion sources. Each describes how CatBoost responds to a particular omission.
 
 ## 6. Two Swahili artwork cases (5:55–6:45)
 
@@ -46,11 +46,11 @@ Here is the answer to the opening example. For Crivelli, three of the five Swahi
 
 The Rembrandt painting shows a different outcome. The six revealed shares are listed alongside it. Four of the five Swahili votes are positive, but CatBoost predicts 31.4 percent. The mean blend forecast is 47.6 percent, and Shrinkage gives 33.2 percent. These two examples illustrate the range of errors behind the aggregate score.
 
-## 7. Limitations and Conclusions (6:45–7:30)
+## 7. Limitations and Next Steps (6:45–7:30)
 
-CatBoost had the lowest multilingual Val loss and improved 19 of 21 target languages relative to the blend. Shrinkage also improved global loss, using a simpler transfer rule. Source omission helps us see where the predictions depend on individual inputs.
+Support differs across languages, and five votes give an uncertain picture of sentiment. The source-removal results apply to the paintings where those sources were revealed.
 
-Support differs across targets, and a small vote group is a noisy measurement. Language labels in this corpus describe annotation groups. A separate Evaluation result will test generalization. Thank you.
+I would compare CatBoost with a small neural model that learns how to weight the revealed sources. I would then test features extracted directly from the paintings using a frozen image encoder. Evaluating both versions on the same held-out paintings would show whether the images add useful information beyond the revealed votes. Thank you.
 
 ## 8. Questions (7:30)
 
