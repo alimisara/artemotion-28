@@ -1,0 +1,7 @@
+numpy
+pandas
+scipy
+scikit-learn
+# The optional local title encoder additionally needs:
+# torch
+# transformers

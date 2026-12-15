@@ -18,3 +18,5 @@ All scores are local Development log loss (bits per vote, lower is better), scor
 The source-agreement calibration reduced average Train fold loss from 0.64728914 to 0.64652165. The paired 95% painting-bootstrap interval for its Development loss change was [−0.001807, +0.000673]. The title-only offset reduced Development loss by 0.000403 relative to the calibrated reference, but raised average Train fold loss to 0.646614. Keep the calibrated model as the working reference.
 
 Folds were disjoint by painting and variants were selected on Train before Development scoring. At prediction time the variants used official phase inputs only: the image, officially revealed vote fractions, language names and, for the title experiment, a title derived from the official painting identifier with artist and year removed. No prediction archives, model weights or annotation files are stored in this experiment log.
+
+Source, commands and aggregate fold metrics: [reproduction guide](reproduce/README.md).
