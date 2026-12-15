@@ -1,0 +1,87 @@
+{
+  "experiment_date": "2026-12-15",
+  "dataset": "official ArtEmotion-28 Development",
+  "scored_train_rows": 152447,
+  "scored_development_rows": 8057,
+  "development_languages": 28,
+  "embedding_coverage_paintings": 1654,
+  "organizer_reported_development_reference": {
+    "multimodal_macro_f1": 0.535,
+    "text_macro_f1": 0.55
+  },
+  "scores": {
+    "text": {
+      "macro_f1": 0.5499887110013557,
+      "weighted_f1": 0.6231535765009664,
+      "accuracy": 0.6242582385780263,
+      "swahili": 0.5608571180972723
+    },
+    "multimodal": {
+      "macro_f1": 0.5590893246742141,
+      "weighted_f1": 0.6288441602310664,
+      "accuracy": 0.6298664488440473,
+      "swahili": 0.555516590393798
+    },
+    "multimodal_synthetic_decoys": {
+      "macro_f1": 0.5512150506917423,
+      "weighted_f1": 0.6223246592713407,
+      "accuracy": 0.6238372844146891,
+      "swahili": 0.5461752052332169
+    },
+    "synthetic_decoy_test": {
+      "real_only": 209,
+      "decoy_only": 175,
+      "p_value": 0.04602362809890805,
+      "agreement": 0.9208141988333126
+    },
+    "train_holdout": {
+      "fold_f1_text": [
+        0.526967035588516,
+        0.5250950849016917,
+        0.5283107643722765
+      ],
+      "fold_f1_mm": [
+        0.5329965337665364,
+        0.5344667596159575,
+        0.5316691082534697
+      ],
+      "fold_f1_mm_decoy": [
+        0.5221866362199116,
+        0.5220065976044411,
+        0.5230506392185245
+      ],
+      "image_scale": 0.25,
+      "weights": [
+        0
+      ],
+      "shift": -0.16
+    },
+    "keys": 16114,
+    "phase_text_invariance": true,
+    "paired_painting_bootstrap_95": {
+      "mm_minus_text": [
+        0.0028583948912186603,
+        0.014120573916377522
+      ],
+      "mm_minus_synthetic_decoy": [
+        -0.0018194094490075804,
+        0.016071514655044975
+      ]
+    }
+  },
+  "official_unambiguous_decoy_subset": {
+    "n_pairs": 7946,
+    "total_dev": 8057,
+    "languages": 28,
+    "multimodal_real": 0.5603128165096195,
+    "multimodal_decoy": 0.5532833559574736,
+    "text": 0.5509024906234001,
+    "test": {
+      "real_only": 220,
+      "decoy_only": 168,
+      "p_value": 0.004766506109846721,
+      "agreement": 0.9202114271331487
+    }
+  },
+  "validated_zip_sha256": "ad361661a0077c4d3675346038067561b5b1f7c58fe79814995f0749bbada6d0"
+}

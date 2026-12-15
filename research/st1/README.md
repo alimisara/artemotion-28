@@ -1,5 +1,8 @@
 # ST1 · Swahili multimodal emotion
 
+Latest multilingual Development experiment: [TF–IDF + DINOv2 (macro-F1 0.55909)](TFIDF_DINOV2.md). The earlier Swahili pipeline is documented below.
+
+
 Run the Colab notebook `notebooks/st1_swahili.ipynb` on a GPU. It mounts Drive and persists a configuration manifest, head weights, loss history, metrics, per-class reports, confusion matrices, phase prediction CSVs, and a validated submission ZIP. It uses the ST3-compatible Drive cache at `MyDrive/ArtEmotion-28/image-features`. The text and vision checkpoint files total about 2.6 GB. The frozen feature passes dominate runtime. Reduce `--feature-batch` if GPU memory is limited.
 
 ## Proposed model
