@@ -20,3 +20,7 @@ The source-agreement calibration reduced average Train fold loss from 0.64728914
 Folds were disjoint by painting and variants were selected on Train before Development scoring. At prediction time the variants used official phase inputs only: the image, officially revealed vote fractions, language names and, for the title experiment, a title derived from the official painting identifier with artist and year removed. No prediction archives, model weights or annotation files are stored in this experiment log.
 
 Source, commands and aggregate fold metrics: [reproduction guide](reproduce/README.md).
+
+## Separate Development-tuned exploration
+
+A [nonlinear calibration selected using Development labels](development-tuned-center-shrink/README.md) gives **0.67997321** on that same Development set. The frozen correction is worse on all three Train out-of-fold painting splits. It is recorded for reproducibility only, not a held-out improvement or an Evaluation candidate. The Train-selected working reference remains 0.69215293.

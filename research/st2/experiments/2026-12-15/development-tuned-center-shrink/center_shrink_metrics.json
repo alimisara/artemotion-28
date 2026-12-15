@@ -1,0 +1,28 @@
+{
+  "protocol": "Development-tuned exploratory calibration, not a held-out Evaluation result",
+  "development": {
+    "reference": 0.6917498652878444,
+    "center_shrink": 0.6799732059914004,
+    "jsd": 0.04425150434883448,
+    "shift_correlation": 0.7626855899816399,
+    "rows": 2320,
+    "paintings": 83
+  },
+  "train_oof_posthoc_diagnostic": [
+    {
+      "fold": 0,
+      "title_reference": 0.607343905464962,
+      "fixed_development_tuned_formula": 0.6115520392431348
+    },
+    {
+      "fold": 1,
+      "title_reference": 0.6989967792754586,
+      "fixed_development_tuned_formula": 0.7042109731031562
+    },
+    {
+      "fold": 2,
+      "title_reference": 0.6335013076804554,
+      "fixed_development_tuned_formula": 0.6410874509876575
+    }
+  ]
+}
