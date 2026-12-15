@@ -11,7 +11,7 @@ of votes.
 
 `train_metrics.json` records the Train-locked recipes over the three historical
 folds and four fixed masks. The co-attention-minus-control offset marginally
-improves mean Train loss, by about 0.000011; one fold loses ground. The direct
+improves mean Train loss, by about 0.000011; two of the three folds lose ground. The direct
 co-attention blend is worse. Nothing has been promoted or submitted. The [Development report](development_metrics.json) records only the Train-locked recipes:
 
 | Recipe | Development loss |
