@@ -12,9 +12,17 @@ of votes.
 `train_metrics.json` records the Train-locked recipes over the three historical
 folds and four fixed masks. The co-attention-minus-control offset marginally
 improves mean Train loss, by about 0.000011; one fold loses ground. The direct
-co-attention blend is worse. Nothing has been promoted or submitted. Any
-Development report records the exact Train-locked arms, never a new selection
-from those scores.
+co-attention blend is worse. Nothing has been promoted or submitted. The [Development report](development_metrics.json) records only the Train-locked recipes:
+
+| Recipe | Development loss |
+|:--|--:|
+| Calibrated reference | 0.6921529263 |
+| Co-attention blend | 0.6969670935 |
+| Matched pooled control blend | 0.6966774041 |
+| Co-attention-minus-control offset | 0.6923815254 |
+
+None improves the reference. The paired painting-bootstrap interval for the
+offset change is approximately [−0.001042, +0.001194], spanning zero.
 
 ## Reproduce from a local artifacts directory
 
@@ -42,3 +50,6 @@ The network unit tests use synthetic inputs and require no images or
 annotation files. All predictions and per-fold checkpoints are written to
 the local artifacts directory only. A stopped run reuses completed atomic
 fold checkpoints. Never commit generated predictions or fold checkpoints.
+
+To independently reconstruct the official Development labels and rescore the
+created outputs, run `ARTEMOTION_REPO=/path/to/alimisara-artemotion-28 python /path/to/coattention/check_dev.py` from the same artifacts directory.
