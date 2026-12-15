@@ -7,5 +7,7 @@
 - [Bidirectional vote–patch co-attention](coattention/README.md)
 - [Exploratory calibration tuned on Development](development-tuned-center-shrink/README.md)
 
+- [Matched DINOv2 + SigLIP2 comparison](encoder-complementarity/README.md)
+
 Sibling ArtEmotion experiments: [ST1](https://github.com/alimisara/artemotion-28/tree/research/st1)
 and [ST3](https://github.com/alimisara/artemotion-28/tree/research/st3).

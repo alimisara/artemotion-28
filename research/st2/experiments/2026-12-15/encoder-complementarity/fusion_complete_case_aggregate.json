@@ -1,0 +1,50 @@
+{
+  "protocol": "Train-only paired-complete-encoder-coverage sensitivity for prelocked recipes; not used for selection",
+  "total_train_paintings": 1571,
+  "complete_train_paintings": 1553,
+  "complete_development_paintings": 83,
+  "train": [
+    {
+      "fold": 0,
+      "paired_paintings": 518,
+      "all_scorable_paintings": 518,
+      "log_loss": {
+        "anchor": 0.6072527717560723,
+        "dino|0.012|0.2": 0.6097039624048133,
+        "siglip|0.012|0.2": 0.6095829245605942,
+        "mean|0.012|0.2": 0.6096422779041343,
+        "agreement|0.012|0.2": 0.6096656585268964,
+        "mean_interaction|0.045|0.3": 0.6072529987948287,
+        "agreement_interaction|0.045|0.65": 0.6072843923400216
+      }
+    },
+    {
+      "fold": 1,
+      "paired_paintings": 517,
+      "all_scorable_paintings": 517,
+      "log_loss": {
+        "anchor": 0.6988282381009665,
+        "dino|0.012|0.2": 0.7000893445011124,
+        "siglip|0.012|0.2": 0.7001386841962148,
+        "mean|0.012|0.2": 0.700123587774747,
+        "agreement|0.012|0.2": 0.7001055301338397,
+        "mean_interaction|0.045|0.3": 0.6988321616305946,
+        "agreement_interaction|0.045|0.65": 0.6988054690414823
+      }
+    },
+    {
+      "fold": 2,
+      "paired_paintings": 518,
+      "all_scorable_paintings": 518,
+      "log_loss": {
+        "anchor": 0.6334839268421834,
+        "dino|0.012|0.2": 0.6333772299112166,
+        "siglip|0.012|0.2": 0.6333749401383689,
+        "mean|0.012|0.2": 0.6333743205930048,
+        "agreement|0.012|0.2": 0.6333741787231728,
+        "mean_interaction|0.045|0.3": 0.6334829498010485,
+        "agreement_interaction|0.045|0.65": 0.6334683498447924
+      }
+    }
+  ]
+}
