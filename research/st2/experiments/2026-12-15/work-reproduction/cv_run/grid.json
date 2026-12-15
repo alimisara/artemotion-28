@@ -1,0 +1,8 @@
+{
+  "epoch": 10,
+  "visual_weight": 1,
+  "family": "affine",
+  "scale": 1,
+  "offset": 0.05,
+  "cv_loss": 0.6567281452811704
+}

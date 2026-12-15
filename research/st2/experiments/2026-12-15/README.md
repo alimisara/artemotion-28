@@ -24,3 +24,5 @@ Source, commands and aggregate fold metrics: [reproduction guide](reproduce/READ
 ## Separate Development-tuned exploration
 
 A [nonlinear calibration selected using Development labels](development-tuned-center-shrink/README.md) gives **0.67997321** on that same Development set. The frozen correction is worse on all three Train out-of-fold painting splits. It is recorded for reproducibility only, not a held-out improvement or an Evaluation candidate. The Train-selected working reference remains 0.69215293.
+
+See the [complete ST2 research archive and sibling tracks](ARCHIVE.md).

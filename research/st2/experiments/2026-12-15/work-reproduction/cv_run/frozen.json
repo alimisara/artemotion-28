@@ -1,0 +1,10 @@
+{
+  "epoch": 10,
+  "visual_weight": 1,
+  "family": "temperature",
+  "parameters": {
+    "scale": 1.0349513606409988,
+    "offset": 0.0
+  },
+  "cv_loss": 0.6571505421713145
+}

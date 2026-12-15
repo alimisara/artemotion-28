@@ -1,0 +1,44 @@
+{
+  "selection": "blend|tree-votes|0.15",
+  "folds": {
+    "anchor": [
+      0.6081683189677297,
+      0.7000500353221498,
+      0.6336490770995477
+    ],
+    "blend|tree-votes|0.15": [
+      0.6072330621232223,
+      0.6992835881599941,
+      0.634050260299539
+    ]
+  },
+  "cv_mean": {
+    "anchor": 0.6472891437964757,
+    "blend|linear-visual|0.15": 0.6470289394795294,
+    "blend|linear-visual|0.35": 0.6477892828819715,
+    "blend|linear-visual|0.6": 0.6505734691866962,
+    "blend|tree-visual|0.15": 0.6475887564739797,
+    "blend|tree-visual|0.35": 0.649143657349352,
+    "blend|tree-visual|0.6": 0.6529949395333908,
+    "blend|tree-votes|0.15": 0.6468556368609185,
+    "blend|tree-votes|0.35": 0.6480195016516336,
+    "blend|tree-votes|0.6": 0.6523522792506015,
+    "offset|tree-visual|tree-votes|0.15": 0.6485899022582609,
+    "offset|tree-visual|tree-votes|0.35": 0.6515204206237225,
+    "offset|tree-visual|tree-votes|0.6": 0.6571177376693131,
+    "offset|linear-visual|linear-control|0.15": 0.6470286080999625,
+    "offset|linear-visual|linear-control|0.35": 0.6471307301085769,
+    "offset|linear-visual|linear-control|0.6": 0.6479789827066068,
+    "offset|tree-visual|linear-visual|0.15": 0.6481081913580348,
+    "offset|tree-visual|linear-visual|0.35": 0.6500575115186161,
+    "offset|tree-visual|linear-visual|0.6": 0.6538760159747378
+  },
+  "dev": {
+    "anchor": 0.6926519750332601,
+    "blend|tree-votes|0.15": 0.6930706258128252
+  },
+  "ci": [
+    -0.002236588626715204,
+    0.0031700893749241803
+  ]
+}
