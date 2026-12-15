@@ -57,3 +57,7 @@ for CLIP with language-specific weights. No organizer Swahili-only metrics were
 found in the released baseline documentation. The CLIP and SigLIP 2 weight
 CDN was blocked in Codex Cloud. The local pixel experiment gives measured
 CPU controls while both pretrained experiments await loading and execution in Colab.
+
+## Latest multilingual Development work
+
+See [the December ST3 experiment results and reproducible commands](experiments/README.md).

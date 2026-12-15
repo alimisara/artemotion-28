@@ -1,0 +1,68 @@
+{
+  "feature_banks": [
+    {
+      "filename": "siglip2_frozen_features.npz",
+      "sha256": "4a7488913a5c4325aea524489c785ec2d0651aa1d3a6a33e7358cd8cd0a9058c",
+      "shape": [
+        1636,
+        1152
+      ],
+      "required_for_low_count_votes": true
+    },
+    {
+      "filename": "openclip_frozen_features.npz",
+      "sha256": "8b44b2e62c2046811ee18034133fc9ceb6734259439455b4a7587d3c95449154",
+      "shape": [
+        1636,
+        512
+      ],
+      "required_for_low_count_votes": true
+    },
+    {
+      "filename": "dinov2_280_st2_features.npz",
+      "sha256": "5a3777e4a7e4dade30e3e8f2798621c4a39acb60e2612a93956f1006b02ae2b6",
+      "shape": [
+        1654,
+        384
+      ],
+      "required_for_low_count_votes": true
+    },
+    {
+      "filename": "dinov2_base_st2_features.npz",
+      "sha256": "bb1590ffea93d69d7e2d1950ef1b7838aec1e60288fc062842dd45888c84bfec",
+      "shape": [
+        1654,
+        768
+      ],
+      "required_for_low_count_votes": true
+    },
+    {
+      "filename": "dinov2_st2_features.npz",
+      "sha256": "411b4f669cdd76157988c38d7872c2e787348057dcaa82c55a64c250e46dd349",
+      "shape": [
+        1654,
+        384
+      ],
+      "required_for_low_count_votes": false
+    },
+    {
+      "filename": "st2_palette_features.npz",
+      "sha256": "490ce23e06da3a6cb0dfe26f7f2e666b2ad91bb9f591b656432259a92754fcde",
+      "shape": [
+        1654,
+        174
+      ],
+      "required_for_low_count_votes": false
+    },
+    {
+      "filename": "clip_semantic_st2_features.npz",
+      "sha256": "63e196e6e05073ce070f37bed52a2d849b88b35f1718a2f7c74e9f2d2a16bc6a",
+      "shape": [
+        1654,
+        34
+      ],
+      "required_for_low_count_votes": false
+    }
+  ],
+  "anchor_sha256": "1bdf1fe830bb4ea089a8f1e0d39d153deda0e317a96afad3c95ca49de12cce91"
+}
