@@ -4,7 +4,7 @@ We study how the available evidence changes cross-cultural emotion and sentiment
 
 | Subtask | Inputs | Primary metric | Start here |
 | --- | --- | --- | --- |
-| ST1 · Emotion prediction | Caption only, or caption + image | Macro-F1 ↑ | [System](research/st1/TFIDF_DINOV2.md) · [Latest variant](research/st1/VISUAL_INTERACTION.md) |
+| ST1 · Emotion prediction | Caption only, or caption + image | Macro-F1 ↑ | [System](research/st1/TFIDF_DINOV2.md) · [Latest variant](research/st1/LEXICAL_NEIGHBORS.md) |
 | ST2 · Sentiment divergence | Image, language pair, revealed source votes | Log loss in bits ↓ | [System and reproduction](research/st2/experiments/2026-12-15/reproduce/README.md) · [0.6917 model and OOF](research/st2/experiments/2026-12-15/title-offset-06917/README.md) |
 | ST3 · Image-only sentiment | Image and target language | Cultural contrast ↑ | [System and validation](research/st3/experiments/README.md) · [Latest variant](research/st3/experiments/dec16/ranking/README.md) |
 
