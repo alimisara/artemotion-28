@@ -1,0 +1,24 @@
+# Development results
+
+These are local Development results, not leaderboard positions or official Evaluation results. Use the same scoring implementation and coverage when comparing models.
+
+| Track and metric | Reference | Candidate | Interpretation |
+| --- | ---: | ---: | --- |
+| ST1 text-only macro-F1 ↑ | 0.550 (organizer, rounded) | 0.54999 (TF–IDF) | Text-only companion run |
+| ST1 multimodal macro-F1 ↑ | 0.535 (organizer, rounded) | 0.55909 (TF–IDF + DINOv2) | +0.00910 against our paired text-only run; real/decoy audit included |
+| ST2 log loss ↓ | 0.69265 (rank-8 DINOv2) | 0.69215 (revealed-vote agreement calibration) | Improved all three Train folds; paired Development interval includes zero |
+| ST2 log loss ↓ | 0.69215 | 0.69175 (title correction) | Exploratory result; worse on all three Train folds, not the Train-supported reference |
+| ST3 cultural contrast ↑ | 0.46383 (previous image model) | 0.47477 (extra Train votes) | Four Train folds improve; paired Development interval includes zero; secondary log loss worsens |
+
+[ST1 sources and metrics](../research/st1/TFIDF_DINOV2.md) · [ST2 experiment archive](../research/st2/experiments/2026-12-15/ARCHIVE.md) · [ST3 sources and metrics](../research/st3/experiments/README.md)
+
+## 16 December comparisons
+
+| Subtask | Train-selected variant | Development | Decision |
+| --- | --- | ---: | --- |
+| ST1 | [Multiclass score stacking with DINOv2](../research/st1/DEC16.md) | 0.56299 macro-F1 | +0.00390 vs 0.55909, all three Train folds improved, but the paired 95% interval includes zero. Exploratory candidate. |
+| ST2 | [Monotone paired-vote transfer](../research/st2/experiments/2026-12-16/monotone-pairs/README.md) | 0.69216 log loss | No gain over 0.69215. |
+| ST2 | [Visual clustering with partially weighted weak votes](../research/st2/experiments/2026-12-16/visual-pair-reliability/README.md) | 0.69585 log loss | Improved mean Train loss, but worse on Development. |
+| ST3 | [Language-coupled regularization](../research/st3/experiments/dec16/README.md) | 0.47539 contrast | All four Train folds improved, but the paired interval includes zero; secondary loss 0.76396 vs 0.76340. Exploratory candidate. |
+
+Report the number of scored languages and examples for each track. Include the ST1 text-only and multimodal runs, ST2 log loss on identical triples, and ST3 cultural contrast alongside secondary log loss. The Development-tuned ST2 calibration is an audit example, not a held-out result or an Evaluation candidate. 
