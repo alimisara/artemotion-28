@@ -1,0 +1,32 @@
+{
+  "model": "title_delta|0.25",
+  "split": "train",
+  "mask_seed": 815,
+  "masks_per_painting": 4,
+  "folds": [
+    {
+      "file": "fold-0.csv.gz",
+      "rows": 58892,
+      "paintings": 518,
+      "sha256": "2ed65d8bffd64a1197b94a97cde4aced3ea230295f09bcbc4884c0d960e911d2",
+      "log_loss": 0.607343905464962
+    },
+    {
+      "file": "fold-1.csv.gz",
+      "rows": 60592,
+      "paintings": 517,
+      "sha256": "1ec21ae016407013a92de3767ee8b7d622b2a34e524239f83482991b2cce4583",
+      "log_loss": 0.6989967792754586
+    },
+    {
+      "file": "fold-2.csv.gz",
+      "rows": 57436,
+      "paintings": 518,
+      "sha256": "00b5cfdff6e9727c4b4189eea7d877aa3461888daee7440ff964674126499613",
+      "log_loss": 0.6335013076804554
+    }
+  ],
+  "rows": 176920,
+  "paintings": 1553,
+  "mean_fold_log_loss": 0.6466139974736252
+}

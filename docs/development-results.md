@@ -7,7 +7,7 @@ These are local Development results, not leaderboard positions or official Evalu
 | ST1 text-only macro-F1 ↑ | 0.550 (organizer, rounded) | 0.54999 (TF–IDF) | Text-only companion run |
 | ST1 multimodal macro-F1 ↑ | 0.535 (organizer, rounded) | 0.55909 (TF–IDF + DINOv2) | +0.00910 against our paired text-only run; real/decoy audit included |
 | ST2 log loss ↓ | 0.69265 (rank-8 DINOv2) | 0.69215 (revealed-vote agreement calibration) | Improved all three Train folds; paired Development interval includes zero |
-| ST2 log loss ↓ | 0.69215 | 0.69175 (title correction) | Exploratory result; worse on all three Train folds, not the Train-supported reference |
+| ST2 log loss ↓ | 0.69215 | [0.69175 (title correction; code and OOF)](../research/st2/experiments/2026-12-15/title-offset-06917/README.md) | Exploratory result; worse on all three Train folds, not the Train-supported reference |
 | ST3 cultural contrast ↑ | 0.46383 (previous image model) | 0.47477 (extra Train votes) | Four Train folds improve; paired Development interval includes zero; secondary log loss worsens |
 
 [ST1 sources and metrics](../research/st1/TFIDF_DINOV2.md) · [ST2 experiment archive](../research/st2/experiments/2026-12-15/ARCHIVE.md) · [ST3 sources and metrics](../research/st3/experiments/README.md)
