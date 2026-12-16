@@ -55,3 +55,9 @@ python -m research.st3.experiments.validate_development \
 The `nonlinear`, `pairwise`, and `spatial` modules use these same argument
 names. This folder contains only source code and aggregated metrics; keep
 input banks and local generated archives out of version control.
+
+## Follow-up against 0.48182: latent profiles
+
+Nested low-rank forecast profiles and reliability gates were tested on the calibrated incumbent. The Train-selected latent correction improved 3 of 4 painting-disjoint folds (0.457976 → 0.458334), but exact Development contrast fell from 0.481822 to 0.481271 (paired 95% improvement interval -0.002844 to +0.001653). Vote log loss rose from 0.763511 to 0.763589. It was not adopted.
+
+To reproduce, run `python -m research.st3.experiments.dec16.ranking.latent_calibration` with the same common flags as above, but point `--incumbent-zip` to the locally reproduced `ST3_Development_Calibration_Culturelle.zip`.
