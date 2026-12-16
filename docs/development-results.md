@@ -22,3 +22,7 @@ These are local Development results, not leaderboard positions or official Evalu
 | ST3 | [Language-coupled regularization](../research/st3/experiments/dec16/README.md) | 0.47539 contrast | All four Train folds improved, but the paired interval includes zero; secondary loss 0.76396 vs 0.76340. Exploratory candidate. |
 
 Report the number of scored languages and examples for each track. Include the ST1 text-only and multimodal runs, ST2 log loss on identical triples, and ST3 cultural contrast alongside secondary log loss. The Development-tuned ST2 calibration is an audit example, not a held-out result or an Evaluation candidate. 
+
+## ST2 calibration follow-up
+
+[Train OOF calibration, training scripts and predictions](../research/st2/experiments/2026-12-16/oof-calibration/README.md) reduced local Development loss from 0.691750 to 0.688480 and then 0.688452. Both searches improved each Train fold relative to their immediate starting point. Earlier Development analysis informed this calibration family, and the last change has a paired interval spanning zero.
