@@ -1,0 +1,235 @@
+{
+  "chosen_train_only": "combined",
+  "variants": {
+    "published": {
+      "train_only_selection": {
+        "name": "published",
+        "bias": 0.0,
+        "language_scale": 0.0,
+        "cv": 0.5330441338786546,
+        "cv_decoy": 0.5224146243476256,
+        "fold": [
+          0.5329965337665364,
+          0.5344667596159575,
+          0.5316691082534697
+        ],
+        "fold_decoy": [
+          0.5221866362199116,
+          0.5220065976044411,
+          0.5230506392185245
+        ],
+        "decoy_p": 7.864227653753476e-52
+      },
+      "development": {
+        "text": {
+          "macro_f1": 0.5499887110013557,
+          "weighted_f1": 0.6231535765009664,
+          "accuracy": 0.6242582385780263,
+          "swahili": 0.5608571180972723
+        },
+        "multimodal": {
+          "macro_f1": 0.5590893246742141,
+          "weighted_f1": 0.6288441602310664,
+          "accuracy": 0.6298664488440473,
+          "swahili": 0.555516590393798
+        },
+        "multimodal_synthetic_decoys": {
+          "macro_f1": 0.5512150506917423,
+          "weighted_f1": 0.6223246592713407,
+          "accuracy": 0.6238372844146891,
+          "swahili": 0.5461752052332169
+        }
+      },
+      "official_decoy_audit": {
+        "n_pairs": 7946,
+        "total_dev": 8057,
+        "languages": 28,
+        "multimodal_real": 0.5603128165096195,
+        "multimodal_decoy": 0.5532833559574736,
+        "text": 0.5509024906234001,
+        "test": {
+          "real_only": 220,
+          "decoy_only": 168,
+          "p_value": 0.004766506109846721,
+          "agreement": 0.9202114271331487
+        }
+      }
+    },
+    "calibration": {
+      "train_only_selection": {
+        "name": "calibration",
+        "bias": 0.65,
+        "language_scale": 0.0,
+        "cv": 0.5343974707055063,
+        "cv_decoy": 0.5247254460594545,
+        "fold": [
+          0.5353469017467771,
+          0.5347670438987028,
+          0.533078466471039
+        ],
+        "fold_decoy": [
+          0.5234259595843319,
+          0.5236454796542331,
+          0.5271048989397987
+        ],
+        "decoy_p": 2.802185658003828e-51
+      },
+      "development": {
+        "text": {
+          "macro_f1": 0.5571953298211648,
+          "weighted_f1": 0.6237501352663992,
+          "accuracy": 0.6243715888972176,
+          "swahili": 0.5546750996420478
+        },
+        "multimodal": {
+          "macro_f1": 0.5601040978756667,
+          "weighted_f1": 0.6268943426408715,
+          "accuracy": 0.6267980945422952,
+          "swahili": 0.5556503705160993
+        },
+        "multimodal_synthetic_decoys": {
+          "macro_f1": 0.5480598187568821,
+          "weighted_f1": 0.6183988471071059,
+          "accuracy": 0.6188544416674542,
+          "swahili": 0.5427442495577333
+        }
+      },
+      "official_decoy_audit": {
+        "n_pairs": 7946,
+        "total_dev": 8057,
+        "languages": 28,
+        "multimodal_real": 0.5603095293306833,
+        "multimodal_decoy": 0.5510258313096104,
+        "text": 0.5593017510924083,
+        "test": {
+          "real_only": 211,
+          "decoy_only": 178,
+          "p_value": 0.05229126381319869,
+          "agreement": 0.9195821797130632
+        }
+      },
+      "paired_painting_delta_vs_published_ci95": [
+        -0.0019623899906683227,
+        0.0043797665929422485
+      ]
+    },
+    "language_vision": {
+      "train_only_selection": {
+        "name": "language_vision",
+        "bias": 0.0,
+        "language_scale": 0.18,
+        "cv": 0.5339024807154408,
+        "cv_decoy": 0.5204973163991223,
+        "fold": [
+          0.5351251090666437,
+          0.5339881285797036,
+          0.5325942044999752
+        ],
+        "fold_decoy": [
+          0.5210981698816936,
+          0.5192100305740607,
+          0.5211837487416127
+        ],
+        "decoy_p": 8.842148427611791e-60
+      },
+      "development": {
+        "text": {
+          "macro_f1": 0.5499887110013557,
+          "weighted_f1": 0.6231535765009664,
+          "accuracy": 0.6242582385780263,
+          "swahili": 0.5608571180972723
+        },
+        "multimodal": {
+          "macro_f1": 0.5590601138907115,
+          "weighted_f1": 0.6287362808462892,
+          "accuracy": 0.6305820223019369,
+          "swahili": 0.558712006837285
+        },
+        "multimodal_synthetic_decoys": {
+          "macro_f1": 0.5485034736836453,
+          "weighted_f1": 0.6209715426130092,
+          "accuracy": 0.6234466216583517,
+          "swahili": 0.5501325212582523
+        }
+      },
+      "official_decoy_audit": {
+        "n_pairs": 7946,
+        "total_dev": 8057,
+        "languages": 28,
+        "multimodal_real": 0.5604849808807431,
+        "multimodal_decoy": 0.5524778178379472,
+        "text": 0.5509024906234001,
+        "test": {
+          "real_only": 242,
+          "decoy_only": 193,
+          "p_value": 0.010630263302858291,
+          "agreement": 0.9114019632519507
+        }
+      },
+      "paired_painting_delta_vs_published_ci95": [
+        -0.003457492840247167,
+        0.003801651364151796
+      ]
+    },
+    "combined": {
+      "train_only_selection": {
+        "name": "combined",
+        "bias": 0.65,
+        "language_scale": 0.18,
+        "cv": 0.5355823727659083,
+        "cv_decoy": 0.5229235227204706,
+        "fold": [
+          0.537015078721408,
+          0.5354081135744988,
+          0.5343239260018181
+        ],
+        "fold_decoy": [
+          0.5214823119346558,
+          0.5217979375114273,
+          0.5254903187153289
+        ],
+        "decoy_p": 2.9424758532253873e-61
+      },
+      "development": {
+        "text": {
+          "macro_f1": 0.5571953298211648,
+          "weighted_f1": 0.6237501352663992,
+          "accuracy": 0.6243715888972176,
+          "swahili": 0.5546750996420478
+        },
+        "multimodal": {
+          "macro_f1": 0.5595755609130416,
+          "weighted_f1": 0.6282033922749936,
+          "accuracy": 0.6288038262616872,
+          "swahili": 0.5544789445397964
+        },
+        "multimodal_synthetic_decoys": {
+          "macro_f1": 0.5489194391137436,
+          "weighted_f1": 0.62046687721064,
+          "accuracy": 0.6218239327507252,
+          "swahili": 0.5522626335183863
+        }
+      },
+      "official_decoy_audit": {
+        "n_pairs": 7946,
+        "total_dev": 8057,
+        "languages": 28,
+        "multimodal_real": 0.5600849156593803,
+        "multimodal_decoy": 0.5503013930468038,
+        "text": 0.5593017510924083,
+        "test": {
+          "real_only": 233,
+          "decoy_only": 191,
+          "p_value": 0.02316911804458118,
+          "agreement": 0.9131638560281903
+        }
+      },
+      "paired_painting_delta_vs_published_ci95": [
+        -0.0028297536652615945,
+        0.005116220623170791
+      ]
+    }
+  },
+  "phase_ids": 16114,
+  "development_labels": 8057
+}

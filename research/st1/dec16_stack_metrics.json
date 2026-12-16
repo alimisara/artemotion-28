@@ -1,0 +1,46 @@
+{
+  "chosen_on_train": {
+    "cv": 0.5358087892083918,
+    "text_stack": "histogram",
+    "blend": 0.45,
+    "image_scale": 0.36,
+    "fold_cv": [
+      0.5351797912763155,
+      0.5350200828574002,
+      0.5372264934914596
+    ],
+    "decoy_cv": 0.5241304136935047,
+    "decoy_p_train": 5.469401032415598e-52,
+    "reference_cv": [
+      0.5330441338786546,
+      [
+        0.5329965337665364,
+        0.5344667596159575,
+        0.5316691082534697
+      ]
+    ]
+  },
+  "dev_f1_text": 0.5548633289406378,
+  "dev_f1_mm": 0.5629934274492956,
+  "dev_f1_mm_synthetic_decoys": 0.5514195645717015,
+  "dev_f1_published": 0.5590893246742141,
+  "paired_painting_ci95_mm_minus_published": [
+    -0.00169724824171891,
+    0.011741923848355946
+  ],
+  "swahili_mm_f1": 0.5586878713984182,
+  "official_decoy_audit": {
+    "n_pairs": 7946,
+    "total_dev": 8057,
+    "languages": 28,
+    "multimodal_real": 0.5639490397876774,
+    "multimodal_decoy": 0.5525304790115398,
+    "text": 0.5558233418665657,
+    "test": {
+      "real_only": 268,
+      "decoy_only": 228,
+      "p_value": 0.039907506075101844,
+      "agreement": 0.898691165366222
+    }
+  }
+}
