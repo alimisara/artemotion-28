@@ -45,3 +45,7 @@ python -m research.st3.experiments.validate_development \
 
 Other scripts accept the same arguments. This folder contains code and aggregate
 results only. Intermediate and per-row files are not part of this commit.
+
+## Ranking follow-up
+
+See [nested calibration and other comparisons against 0.47539](ranking/README.md). The selected calibration scores 0.48182 on Development.

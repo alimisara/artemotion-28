@@ -1,0 +1,109 @@
+{
+  "feature_kind": "DINO CLS + mean patch representation",
+  "train_only_winner": "visual",
+  "anchor_train_cv": 0.5358087892083918,
+  "anchor_train_folds": [
+    0.5351797912763155,
+    0.5350200828574002,
+    0.5372264934914596
+  ],
+  "anchor": {
+    "text_f1": 0.5548633289406378,
+    "multimodal_f1": 0.5629934274492956,
+    "synthetic_decoy_f1": 0.5514195645717015,
+    "swahili_f1": 0.5586878713984182,
+    "audit": {
+      "n_pairs": 7946,
+      "total_dev": 8057,
+      "languages": 28,
+      "multimodal_real": 0.5639490397876774,
+      "multimodal_decoy": 0.5525304790115398,
+      "text": 0.5558233418665657,
+      "test": {
+        "real_only": 268,
+        "decoy_only": 228,
+        "p_value": 0.039907506075101844,
+        "agreement": 0.898691165366222
+      }
+    },
+    "n_phase_ids": 16114
+  },
+  "candidates": {
+    "visual": {
+      "text_f1": 0.5548633289406378,
+      "multimodal_f1": 0.5655997746640851,
+      "synthetic_decoy_f1": 0.5512266033112755,
+      "swahili_f1": 0.5607743090775383,
+      "audit": {
+        "n_pairs": 7946,
+        "total_dev": 8057,
+        "languages": 28,
+        "multimodal_real": 0.5658656193976507,
+        "multimodal_decoy": 0.5503936883567151,
+        "text": 0.5558233418665657,
+        "test": {
+          "real_only": 302,
+          "decoy_only": 252,
+          "p_value": 0.01863213165425588,
+          "agreement": 0.8876164107727158
+        }
+      },
+      "n_phase_ids": 16114,
+      "paired_painting_diff_vs_anchor_ci95": [
+        -0.0024746765436795297,
+        0.0067750292694027546
+      ],
+      "train_only_selection": {
+        "cv": 0.5367935490096486,
+        "folds": [
+          0.5358913914925562,
+          0.5358447700625381,
+          0.5386444854738517
+        ],
+        "epochs": 9,
+        "neural_scale": 0.18,
+        "ridge_scale": 0.36,
+        "decoy_f1": 0.5232557832635109,
+        "decoy_p": 6.896083251613968e-61
+      }
+    },
+    "interaction": {
+      "text_f1": 0.5548633289406378,
+      "multimodal_f1": 0.56517575826143,
+      "synthetic_decoy_f1": 0.5488342511898442,
+      "swahili_f1": 0.5707761403306004,
+      "audit": {
+        "n_pairs": 7946,
+        "total_dev": 8057,
+        "languages": 28,
+        "multimodal_real": 0.5667620675546562,
+        "multimodal_decoy": 0.5512067895652977,
+        "text": 0.5558233418665657,
+        "test": {
+          "real_only": 320,
+          "decoy_only": 258,
+          "p_value": 0.005554325626218266,
+          "agreement": 0.8788069468915177
+        }
+      },
+      "n_phase_ids": 16114,
+      "paired_painting_diff_vs_anchor_ci95": [
+        -0.0024869532766953694,
+        0.00578892651097482
+      ],
+      "train_only_selection": {
+        "cv": 0.5362458515686453,
+        "folds": [
+          0.5359250726020195,
+          0.5349573881916673,
+          0.5378550939122493
+        ],
+        "epochs": 4,
+        "neural_scale": 0.3,
+        "ridge_scale": 0.36,
+        "decoy_f1": 0.5223192409376574,
+        "decoy_p": 1.347507564651345e-61
+      }
+    }
+  }
+}

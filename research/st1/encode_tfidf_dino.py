@@ -28,7 +28,7 @@ def select_paintings(root: Path):
     return keys, paths
 
 
-def extract(root: Path, source: Path, weights: Path, output: Path, threads: int = 5):
+def extract(root: Path, source: Path, weights: Path, output: Path, threads: int = 5, include_patches: bool = False):
     source, root = source.resolve(), root.resolve()
     head = subprocess.check_output(["git", "-C", str(source), "rev-parse", "HEAD"], text=True).strip()
     if head != SOURCE_REVISION:
@@ -58,19 +58,29 @@ def extract(root: Path, source: Path, weights: Path, output: Path, threads: int 
             return np.asarray(boxed, dtype=np.float32) / 255
 
     vectors = []
+    patches = []
     for start in range(0, len(keys), 24):
         image_keys = keys[start : start + 24]
         pixels = (torch.from_numpy(np.stack([load(k) for k in image_keys])).permute(0, 3, 1, 2) - mean) / std
         with torch.inference_mode():
-            pooled = F.normalize(encoder.forward_features(pixels)["x_norm_clstoken"], dim=1).numpy()
+            result = encoder.forward_features(pixels)
+            pooled = F.normalize(result["x_norm_clstoken"], dim=1).numpy()
+            if include_patches:
+                patch = F.normalize(result["x_norm_patchtokens"].mean(1), dim=1).numpy()
+                if patch.shape != pooled.shape or not np.isfinite(patch).all():
+                    raise ValueError("Invalid DINOv2 mean patch matrix.")
+                patches.append(patch)
         if pooled.shape != (len(image_keys), 384) or not np.isfinite(pooled).all():
             raise ValueError("Invalid DINOv2 pooled feature matrix.")
         vectors.append(pooled)
     output.parent.mkdir(parents=True, exist_ok=True)
     with output.open("wb") as handle:
-        np.savez_compressed(handle, paintings=keys, features=np.concatenate(vectors))
+        extra = {"patch_mean": np.concatenate(patches)} if include_patches else {}
+        np.savez_compressed(handle, paintings=keys, features=np.concatenate(vectors), **extra)
     manifest = dict(model="dinov2_vits14", input_size=SIZE, letterbox=True,
                     weights_sha256=digest, source_revision=head, paintings=len(keys))
+    if include_patches:
+        manifest["feature_arrays"] = ["features", "patch_mean"]
     output.with_suffix(".manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
 
 
@@ -81,8 +91,10 @@ def main() -> None:
     parser.add_argument("--weights", type=Path, required=True, help="official ViT-S/14 weights")
     parser.add_argument("--out", type=Path, required=True, help="output NPZ path (keep off GitHub)")
     parser.add_argument("--threads", type=int, default=5)
+    parser.add_argument("--include-patches", action="store_true",
+                        help="also store normalized means of DINO patch tokens")
     args = parser.parse_args()
-    extract(args.root, args.source, args.weights, args.out, args.threads)
+    extract(args.root, args.source, args.weights, args.out, args.threads, args.include_patches)
 
 
 if __name__ == "__main__":

@@ -12,7 +12,17 @@ These are local Development results, not leaderboard positions or official Evalu
 
 [ST1 sources and metrics](../research/st1/TFIDF_DINOV2.md) · [ST2 experiment archive](../research/st2/experiments/2026-12-15/ARCHIVE.md) · [ST3 sources and metrics](../research/st3/experiments/README.md)
 
-## 16 December comparisons
+## 16 December: latest validated candidates
+
+| Subtask | Variant | Development | Interpretation |
+| --- | --- | ---: | --- |
+| ST1 | [Supervised DINO image residual](../research/st1/VISUAL_INTERACTION.md) | 0.56560 macro-F1 | 0.56299 before the change; all three Train folds improved. Official-pair local decoy test p = 0.0186; paired interval for the F1 gain includes zero. |
+| ST3 | [Language-specific probability calibration](../research/st3/experiments/dec16/ranking/README.md) | 0.48182 cultural contrast | 0.47539 before the change; all four outer Train folds improved. Unadjusted paired Development contrast gain 95% interval [+0.00053, +0.01250]. Log loss 0.76351 vs 0.76396. |
+| ST3 | Spatial DINO features | 0.47674 cultural contrast | Alternative; log loss 0.76332. Paired contrast interval includes zero. |
+
+The validated Development archives are not final Evaluation submissions.
+
+## 16 December: earlier comparisons
 
 | Subtask | Train-selected variant | Development | Decision |
 | --- | --- | ---: | --- |
