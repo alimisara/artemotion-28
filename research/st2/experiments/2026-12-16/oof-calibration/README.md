@@ -37,3 +37,13 @@ Use `bash "$exp/replay.sh" full` to also train the [five-fold CPU models](../../
 The search crosses 11 conditioning signals with six logit corrections and six coefficients. We select the lowest mean Train loss among rules improving every fold and at least three of the four mask indices. The selected rule improves all four. It adjusts the exponential shrinkage logit by 0.2 × tanh(5μ − m) × (b − 0.8). Here μ is the average revealed share minus the corresponding language prior, m is the mean raw logit deviation from language priors over hidden targets, and b is the target prior logit. Priors use eligible votes outside the held-out fold, with 3.5 positive pseudo-votes out of five. Development uses priors estimated on Train.
 
 Mean Train loss decreased from 0.646046 to 0.645609. On Development 14 of 21 languages improved. The paired change was −0.000713 with an approximate 95% interval of [−0.001498, 0.000043]. The interval includes zero. Masks share paintings and the three folds have already supported earlier searches. These results remain exploratory.
+
+## Language effects and stability
+
+The [language search](lang_run/grid.csv) combines six statistics of each target language with ten features of the source panel or the predicted logits and eight coefficients. Each statistic uses only training paintings outside the current fold. The selection rule is unchanged from conditional calibration. The selected term measures how far a language usually deviates from the other languages on the same painting, interacting with the fraction of source panels reporting unanimous sentiment and the initial prediction relative to its language prior.
+
+All three Train folds and all four mask indices improved. Mean loss fell from 0.645609 to 0.645316. Development loss increased from 0.687739 to 0.687964 on the same 2,320 triples. Seven languages improved. The paired difference interval includes zero. Keep the conditional calibration for now.
+
+The [stability diagnostic](lang_run/stability.csv) selects on two folds and tests the rule on the remaining fold. The diagnostic omits pooled mask constraints because they would expose the held-out fold. Each split selected a different rule and two of the three held-out changes were unfavorable. The diagnostic reuses the existing base OOF predictions and does not refit the full upstream pipeline.
+
+A second [smooth calibration experiment](smooth_run/locked.json) averages 15 regularized logit adjustments fitted on two folds at a time. All three held-out folds regressed. No Development predictions were generated for that experiment. Run replay.sh to repeat both experiments.

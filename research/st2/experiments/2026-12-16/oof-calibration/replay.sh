@@ -29,3 +29,7 @@ run_model "$here/refine.py"
 python "$here/refine_paired.py"
 run_model "$here/adaptive.py"
 python "$here/adaptive_paired.py"
+run_model "$here/lang_effect.py"
+python "$here/lang_paired.py"
+python "$here/stability.py"
+python "$here/smooth.py" cv
