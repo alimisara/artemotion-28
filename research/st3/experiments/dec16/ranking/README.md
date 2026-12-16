@@ -61,3 +61,9 @@ input banks and local generated archives out of version control.
 Nested low-rank forecast profiles and reliability gates were tested on the calibrated incumbent. The Train-selected latent correction improved 3 of 4 painting-disjoint folds (0.457976 → 0.458334), but exact Development contrast fell from 0.481822 to 0.481271 (paired 95% improvement interval -0.002844 to +0.001653). Vote log loss rose from 0.763511 to 0.763589. It was not adopted.
 
 To reproduce, run `python -m research.st3.experiments.dec16.ranking.latent_calibration` with the same common flags as above, but point `--incumbent-zip` to the locally reproduced `ST3_Development_Calibration_Culturelle.zip`.
+
+## Matched spatial blend against 0.48182
+
+The region residual was compared against the exact nested cultural-calibration reference, not the earlier coupling model. A blend of 0.20 was selected inside four painting-disjoint Train folds (0.457976 → 0.458141, three folds improve). Development contrast increases to **0.482905** from 0.481822, and vote loss improves to 0.762902 from 0.763511. The paired 95% painting-bootstrap interval for the gain is [-0.000644, +0.002894], so this modest improvement is inconclusive; Development is not Evaluation. This is an exploratory combination of two previously evaluated components. The official local validator verified all 849 Development keys.
+
+Run `python -m research.st3.experiments.dec16.ranking.matched_spatial` with the common flags and with the local `ST3_Development_Calibration_Culturelle.zip` as `--incumbent-zip`. It also requires `dinov2_st2_spatial_features.npz` with the checksum listed above. Predictions stay local.
