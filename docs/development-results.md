@@ -26,3 +26,5 @@ Report the number of scored languages and examples for each track. Include the S
 ## ST2 calibration follow-up
 
 [Train OOF calibration, training scripts and predictions](../research/st2/experiments/2026-12-16/oof-calibration/README.md) reduced local Development loss from 0.691750 to 0.688480 and then 0.688452. Both searches improved each Train fold relative to their immediate starting point. Earlier Development analysis informed this calibration family, and the last change has a paired interval spanning zero.
+
+[Conditional calibration](../research/st2/experiments/2026-12-16/oof-calibration/README.md#conditional-calibration) improved all three Train folds and reduced local ST2 Development loss to 0.687739 on 2,320 triples. The paired interval against 0.688452 includes zero.

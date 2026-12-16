@@ -29,3 +29,11 @@ bash "$exp/replay.sh"
 ```
 
 Use `bash "$exp/replay.sh" full` to also train the [five-fold CPU models](../../2026-12-15/work-reproduction/README.md), run the two-branch OpenCLIP network (0.712323), add semantic features (0.715530), and replay the earlier proxy-based agreement transfer (0.691547). These auxiliary runs use different masks and fold definitions. Each results directory contains the search table, selected parameters and language diagnostics. The full command regenerates intermediate arrays. The [Colab notebook](ST2_Colab.ipynb) is an optional GPU extension for DINOv2 and SigLIP2. It has not been run on GPU here.
+
+## Conditional calibration
+
+[Adaptive predictions](adaptive_run/ST2_Adaptive.zip) reached 0.687739 on Development, compared with 0.688452 for exponential shrinkage. See the [396 adjustments and identity](adaptive_run/grid.csv), [locked rule](adaptive_run/locked.json), and [per-language scores](adaptive_run/languages.csv).
+
+The search crosses 11 conditioning signals with six logit corrections and six coefficients. We select the lowest mean Train loss among rules improving every fold and at least three of the four mask indices. The selected rule improves all four. It adjusts the exponential shrinkage logit by 0.2 × tanh(5μ − m) × (b − 0.8). Here μ is the average revealed share minus the corresponding language prior, m is the mean raw logit deviation from language priors over hidden targets, and b is the target prior logit. Priors use eligible votes outside the held-out fold, with 3.5 positive pseudo-votes out of five. Development uses priors estimated on Train.
+
+Mean Train loss decreased from 0.646046 to 0.645609. On Development 14 of 21 languages improved. The paired change was −0.000713 with an approximate 95% interval of [−0.001498, 0.000043]. The interval includes zero. Masks share paintings and the three folds have already supported earlier searches. These results remain exploratory.
