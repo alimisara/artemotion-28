@@ -69,3 +69,7 @@ Other experiment entry points accept the same options. For retrieval use the
 same `--out` as the grid. For calibration use the same `--out` as low-count training.
 Development labels are used for final scoring, not for fitting or selection.
 Do not submit these Development archives as Evaluation submissions.
+
+## December 16 follow-up
+
+[Read the three comparisons against 0.47477, including the 0.47539 language-coupling candidate.](dec16/README.md)
