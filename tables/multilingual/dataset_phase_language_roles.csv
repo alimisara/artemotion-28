@@ -1,0 +1,29 @@
+language,train_raw_captions,train_valid_captions,train_eligible_groups,val_raw_captions,val_valid_captions,val_eligible_groups,train_revealed_rows,train_hidden_rows,dev_revealed_paintings,dev_target_paintings,dev_target_triples,train_pooled_prior,dev_target_source_partners,dev_partners_with_three_paintings,dev_meets_eval_support_threshold,organizer_excludes_evaluation_target,evaluation_target_eligibility
+Arabic,5744,5055,535,323,280,29,804,798,15,14,71,0.8505576208178439,19,14,True,True,excluded publicly available test annotations
+Burmese,6983,5467,198,377,294,10,269,325,2,8,43,0.633399209486166,18,7,True,False,depends on released official Evaluation inputs and support rules
+Chinese,6579,6395,1113,356,347,61,1506,1788,18,41,210,0.682602014683285,20,18,True,True,excluded publicly available test annotations
+Darija,6024,6006,17,317,316,0,25,26,0,0,0,0.5411764705882353,0,0,False,False,depends on released official Evaluation inputs and support rules
+Emakhuwa,1850,1734,5,90,81,0,7,8,0,0,0,0.64,0,0,False,False,depends on released official Evaluation inputs and support rules
+English,6166,5481,648,349,308,36,961,977,21,15,76,0.7218777679362267,20,13,True,True,excluded publicly available test annotations
+Hausa,7084,6975,930,373,363,49,1340,1450,22,27,148,0.7658064516129032,20,19,True,False,depends on released official Evaluation inputs and support rules
+Hindi,6906,6497,908,347,319,44,1287,1437,17,27,145,0.7468354430379747,20,17,True,False,depends on released official Evaluation inputs and support rules
+Igbo,7376,7324,1269,392,390,71,1797,2010,23,48,234,0.7569739952718676,21,19,True,False,depends on released official Evaluation inputs and support rules
+Indonesian,5732,4232,296,306,228,12,429,459,9,3,17,0.6861128725428028,12,0,False,False,depends on released official Evaluation inputs and support rules
+IsiNdebele,2062,2015,0,103,102,0,0,0,0,0,0,,0,0,False,False,depends on released official Evaluation inputs and support rules
+IsiXhosa,1872,1850,0,95,95,0,0,0,0,0,0,,0,0,False,False,depends on released official Evaluation inputs and support rules
+IsiZulu,7583,6773,756,399,357,42,1053,1215,29,13,70,0.6166666666666667,18,15,True,False,depends on released official Evaluation inputs and support rules
+Kazakh,2426,2248,0,117,107,0,0,0,0,0,0,,0,0,False,False,depends on released official Evaluation inputs and support rules
+Kinyarwanda,5534,5384,9,297,290,0,16,11,0,0,0,0.6,0,0,False,False,depends on released official Evaluation inputs and support rules
+Korean,7290,6977,1053,381,369,55,1526,1633,18,37,188,0.557644824311491,19,19,True,False,depends on released official Evaluation inputs and support rules
+Kyrgyz,6111,6110,642,306,306,28,893,1033,18,10,52,0.4937810945273632,17,10,True,False,depends on released official Evaluation inputs and support rules
+Malay,7063,6283,720,386,344,45,998,1162,23,22,122,0.6697472139168252,20,19,True,False,depends on released official Evaluation inputs and support rules
+Setswana,5974,5742,333,298,288,12,503,496,8,4,23,0.7291291291291291,14,3,False,False,depends on released official Evaluation inputs and support rules
+Swahili,6947,6942,993,372,372,55,1411,1568,27,28,147,0.61067472306143,20,19,True,False,depends on released official Evaluation inputs and support rules
+Tagalog,7924,6506,658,414,346,41,914,1060,25,16,82,0.6234640140433002,18,15,True,False,depends on released official Evaluation inputs and support rules
+Tamil,6620,5604,662,365,306,37,972,1014,16,21,119,0.7116929485272241,20,16,True,False,depends on released official Evaluation inputs and support rules
+Thai,4986,4077,240,263,218,14,357,363,9,5,34,0.5991803278688524,16,5,True,False,depends on released official Evaluation inputs and support rules
+Turkish,7195,6513,572,378,345,29,865,851,14,15,75,0.7034552163703455,19,14,True,False,depends on released official Evaluation inputs and support rules
+Urdu,3024,2944,18,165,160,1,23,31,1,0,0,0.8586956521739131,0,0,False,False,depends on released official Evaluation inputs and support rules
+Uzbek,7312,6970,1044,388,364,49,1499,1633,29,20,113,0.753448275862069,19,16,True,False,depends on released official Evaluation inputs and support rules
+Vietnamese,7559,7310,1228,403,394,70,1749,1935,30,40,202,0.6633771929824561,20,19,True,False,depends on released official Evaluation inputs and support rules
+Yoruba,7087,7033,1172,372,368,59,1674,1842,30,29,149,0.6264505119453925,19,18,True,False,depends on released official Evaluation inputs and support rules

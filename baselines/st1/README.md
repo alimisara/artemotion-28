@@ -29,58 +29,6 @@ text-only run labels every caption and its decoy identically, and the
 multimodal run scores lower on decoys than on real rows, so both pass the
 checks described in the main README.
 
-## Requirements
 
-One GPU. On an NVIDIA GB10 the three trainings took about 4.8 hours in total
-(text-only 1.2 h, multimodal 2.6 h, image-only 1 h); early stopping makes this
-vary. About 6 GB of disk for image tensors and
-checkpoints.
 
-```bash
-pip install -r requirements.txt
-```
-
-## Run
-
-Everything runs from this folder, using `../../annotations/` and
-`../../images/` in the repository.
-
-```bash
-cd baselines/st1
-./run_all.sh                      # text-only, then multimodal, then the summary
-./run_all.sh image_only           # optional
-python3 predict_phase.py --phase dev
-```
-
-`run_all.sh` preprocesses the images once, trains on the `train` split with
-early stopping on `val`, and writes `results/summary_per_language.csv`. It is
-safe to interrupt and rerun: finished steps are skipped and an interrupted
-training resumes from its last checkpoint.
-
-With two GPUs, train the two runs in parallel, one GPU each, then summarise:
-
-```bash
-CUDA_VISIBLE_DEVICES=0 ./run_all.sh text_only
-CUDA_VISIBLE_DEVICES=1 ./run_all.sh multimodal
-./run_all.sh summary
-```
-
-`predict_phase.py` loads each run's best checkpoint and predicts
-`../../phase_inputs/<phase>/st1_test.csv`, decoys included. It writes
-`results/st1_<phase>_submission.zip`, ready to upload to Codabench. Use
-`--phase test` once the evaluation-phase file is released.
-
-## Settings
-
-Up to 8 epochs, early stopping after 2 epochs without improvement in val
-F1-Macro, batch size 32, learning rate 2e-5, captions truncated to 96 tokens,
-seed 42. The best checkpoint was epoch 4 for both text-only and multimodal.
-
-| File | Purpose |
-|---|---|
-| `model.py` | the classifier (text-only, image-only or multimodal) |
-| `precompute_image_pixels.py` | ViT preprocessing of all 1,658 images, once |
-| `finetune_st1.py` | training and val prediction for one mode |
-| `summarize.py` | per-language scores, as the competition scores them |
-| `predict_phase.py` | Codabench submission for a phase input file |
-| `run_all.sh` | runs the steps above in order |
+[Original implementation and configuration](https://github.com/alimisara/artemotion-28/tree/290e1979614985eb0338084616b00beabce637e7/baselines/st1)

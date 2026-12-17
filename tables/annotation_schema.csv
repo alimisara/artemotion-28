@@ -1,0 +1,10 @@
+column,dtype,missing_parsed,empty_or_whitespace,distinct_values
+image_id,float64,0,0,1604
+genre,object,0,0,9
+emotion,object,0,0,10
+caption,object,0,0,170423
+art_style,object,0,0,27
+painting,object,0,0,1658
+language,object,0,0,28
+image_name,object,0,0,1658
+split,object,0,0,2

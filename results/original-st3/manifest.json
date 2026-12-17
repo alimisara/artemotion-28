@@ -1,0 +1,41 @@
+{
+  "config": {
+    "batch_size": 512,
+    "cache_dir": "/content/drive/MyDrive/ArtEmotion-28/image-features",
+    "cpu_threads": 2,
+    "device": "cuda",
+    "dropout": 0.2,
+    "encoder": "siglip2",
+    "epochs": 18,
+    "extract_batch_size": 32,
+    "lr": 0.002,
+    "out": "/content/drive/MyDrive/ArtEmotion-28/runs/st3-siglip2-20261207T221508025669Z",
+    "phase": "dev",
+    "root": "/content/artemotion-st3",
+    "seed": 42,
+    "swahili_weight": 1.0,
+    "weight_decay": 0.01,
+    "width": 64
+  },
+  "elapsed_seconds": 965.08,
+  "encoder": "google/siglip2-base-patch16-224@75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+  "git_commit": "aaa6d3f1730bcd12022bcc98e615d100a0b50e44",
+  "git_dirty": false,
+  "hardware": "Tesla T4",
+  "inputs_sha256": {
+    "annotations/artelingo28_train_val.csv": "070194c3f786a8116e1a02bbe30bea8ac1d4f42404b4a56649bc667a489b7787",
+    "phase_inputs/dev/st3_test.csv": "d777a7da97e14f7ed88c33dab20feb60c2f78549374b2b1b8ba91b1b3fc7f7e5"
+  },
+  "packages": {
+    "matplotlib": "3.10.3",
+    "numpy": "2.2.6",
+    "pandas": "2.2.3",
+    "pillow": "11.2.1",
+    "scikit-learn": "1.6.1",
+    "scipy": "1.15.3",
+    "torch": "2.14.1+cu130",
+    "transformers": "4.57.6"
+  },
+  "python": "3.13.16",
+  "seed": 42
+}

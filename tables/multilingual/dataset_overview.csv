@@ -1,0 +1,2 @@
+raw_rows,paintings,raw_languages,genres,art_styles,mappable_rows,eligible_groups,eligible_languages,train_revealed_languages,train_hidden_languages,development_source_languages,development_target_languages,development_revealed_source_rows,development_hidden_target_rows
+173745,1658,28,9,27,160504,16868,25,25,25,22,21,404,443

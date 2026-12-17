@@ -1,0 +1,41 @@
+{
+  "config": {
+    "batch_size": 512,
+    "cache_dir": "research/artifacts/vision",
+    "cpu_threads": 2,
+    "device": "cpu",
+    "dropout": 0.2,
+    "encoder": "pixels",
+    "epochs": 18,
+    "extract_batch_size": 32,
+    "lr": 0.002,
+    "out": "/workspace/work/errors/st3-pixel-rerun",
+    "phase": "dev",
+    "root": "/workspace/work/research-repo",
+    "seed": 42,
+    "swahili_weight": 1.0,
+    "weight_decay": 0.01,
+    "width": 64
+  },
+  "elapsed_seconds": 14.53,
+  "encoder": "RGB hand-designed descriptors",
+  "git_commit": "370a3cac842a910d01cf45f4ed3606ab2d632bc0",
+  "git_dirty": false,
+  "hardware": "cpu",
+  "inputs_sha256": {
+    "annotations/artelingo28_train_val.csv": "070194c3f786a8116e1a02bbe30bea8ac1d4f42404b4a56649bc667a489b7787",
+    "phase_inputs/dev/st3_test.csv": "d777a7da97e14f7ed88c33dab20feb60c2f78549374b2b1b8ba91b1b3fc7f7e5"
+  },
+  "packages": {
+    "matplotlib": "3.10.3",
+    "numpy": "2.2.6",
+    "pandas": "2.2.3",
+    "pillow": "11.2.1",
+    "scikit-learn": "1.6.1",
+    "scipy": "1.15.3",
+    "torch": "2.15.0+cpu",
+    "transformers": "4.57.6"
+  },
+  "python": "3.12.14",
+  "seed": 42
+}

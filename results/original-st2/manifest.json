@@ -1,0 +1,37 @@
+{
+  "binomial_C": 0.03,
+  "catboost": {
+    "depth": 4,
+    "iterations": 120,
+    "learning_rate": 0.05,
+    "version": "1.2.8"
+  },
+  "git_commit": "aaa6d3f1730bcd12022bcc98e615d100a0b50e44",
+  "git_dirty": false,
+  "inputs_sha256": {
+    "annotations/artelingo28_train_val.csv": "070194c3f786a8116e1a02bbe30bea8ac1d4f42404b4a56649bc667a489b7787",
+    "phase_inputs/dev/st2_test.csv": "56f74a5e8dd2df1d2c2677ea0bbfed3ac0ce7b1f6e7f95eb7e81b2ad06f56908"
+  },
+  "packages": {
+    "matplotlib": "3.10.3",
+    "numpy": "2.2.6",
+    "pandas": "2.2.3",
+    "pillow": "11.2.1",
+    "scikit-learn": "1.6.1",
+    "scipy": "1.15.3",
+    "torch": "2.14.1+cpu",
+    "transformers": "5.24.1"
+  },
+  "phase": "dev",
+  "python": "3.13.18",
+  "reference_weight": 0.55,
+  "seed": 42,
+  "selected": "shrinkage_0.5",
+  "selection": "Swahili source-macro log loss across 3 training painting folds",
+  "shrinkage_lambda": {
+    "shrinkage_0.5": 0.5,
+    "shrinkage_2": 2,
+    "shrinkage_5": 5
+  },
+  "training_masks_per_painting": 3
+}

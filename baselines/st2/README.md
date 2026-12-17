@@ -22,15 +22,6 @@ Log loss in bits per annotator, aggregated as the competition scores it
 | Target-language prior alone | 0.880 |
 | **Blend (this baseline)** | **0.795** |
 
-## Run
 
-From this folder, using `../../annotations/` and `../../phase_inputs/`. Runs in
-seconds on a CPU.
 
-```bash
-pip install -r requirements.txt
-python3 blend.py --phase dev      # or --phase test once released
-```
-
-It writes `results/<phase>/predictions.csv` and
-`results/st2_<phase>_submission.zip`, ready to upload to Codabench.
+[Original implementation and configuration](https://github.com/alimisara/artemotion-28/tree/290e1979614985eb0338084616b00beabce637e7/baselines/st2)

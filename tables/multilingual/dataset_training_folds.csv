@@ -1,0 +1,7 @@
+fold,role,eligible_groups,eligible_paintings,eligible_languages,eligible_swahili_groups,eligible_paintings_with_one_language,scenario_paintings,masks,revealed_source_rows,hidden_target_rows,swahili_target_rows,source_target_triplets,multisource_feature_wide_rows,multisource_feature_wide_columns,logistic_matrix_rows,logistic_matrix_columns,logistic_implementation_bernoulli_rows,logistic_nonzero_weight_rows,logistic_total_vote_weight,catboost_soft_label_rows,catboost_matrix_columns,catboost_total_vote_weight,ordered_reference_blend_pairs
+0,fit,10684,1047,25,665,12,1035,3105,15267,16749,1014,88521,16749,60,16749,105,33498.0,26447.0,85883.0,16749.0,56,85883.0,107850.0
+0,validation,5335,524,25,328,6,518,1554,7611,8376,554,44169,8376,60,8376,105,,,,,56,,
+1,fit,10598,1047,25,664,11,1036,3108,15129,16632,1068,87246,16632,60,16632,105,33264.0,26405.0,85289.0,16632.0,56,85289.0,106242.0
+1,validation,5421,524,25,329,7,517,1551,7749,8493,500,45444,8493,60,8493,105,,,,,56,,
+2,fit,10756,1048,25,657,13,1035,3105,15360,16869,1054,89613,16869,60,16869,105,33738.0,26476.0,86460.0,16869.0,56,86460.0,109244.0
+2,validation,5263,523,24,336,5,518,1554,7518,8256,514,43077,8256,60,8256,105,,,,,56,,

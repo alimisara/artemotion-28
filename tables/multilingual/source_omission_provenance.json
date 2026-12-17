@@ -1,0 +1,33 @@
+{
+  "method": "Fit unchanged ST2 model heads on Train once; omit sources at inference only.",
+  "fit_seed": 42,
+  "simulation_masks": 3,
+  "comparison_phase": "public Development",
+  "max_abs_refit_vs_archive_probability": {
+    "binomial": 5.456500726030988e-06,
+    "catboost": 1.1102230246251565e-16,
+    "shrinkage_0.5": 1.1102230246251565e-16
+  },
+  "packages": {
+    "numpy": "2.2.6",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.6.1",
+    "catboost": "1.2.8"
+  },
+  "no_source_policy": "Use the existing feature encoding: pooled training vote share as source mean, zero source count, centered mean, spread, slots and presence, known target identity/prior. Shrinkage returns clipped target prior. Learned heads use their fitted prediction.",
+  "bootstrap_repetitions": 2000,
+  "bootstrap_seed": 42,
+  "comparison_note": "Positive means removal worsens loss. Pair summaries use equal-weighted affected paintings. Global source summaries average eligible observed target-pair means equally and include sparse pairs. Omission CIs are descriptive percentile intervals for at least 5 affected paintings; no multiplicity adjustment.",
+  "source_region_grouping": {
+    "predominantly_african_observed_source_labels": [
+      "Hausa",
+      "Igbo",
+      "IsiZulu",
+      "Setswana",
+      "Swahili",
+      "Yoruba"
+    ],
+    "definition": "Languages predominantly associated with sub-Saharan African communities in this corpus. Arabic is transregional and is assigned to the other set by convention. The other observed sources are not a homogeneous linguistic or cultural category.",
+    "comparison": "Both deletion directions use the same Swahili paintings with at least one revealed source from each set. Number removed can differ, so contrasts are descriptive."
+  }
+}

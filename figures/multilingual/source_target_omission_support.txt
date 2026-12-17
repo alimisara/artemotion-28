@@ -1,0 +1,1 @@
+Public Development triples; support common to all three omission analyses. Gray means unavailable.

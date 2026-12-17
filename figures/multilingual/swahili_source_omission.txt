@@ -1,0 +1,1 @@
+Matched public Development omission. Intervals are exploratory 95% painting percentile intervals for n ≥ 5. Positive bars indicate a loss increase after removal. Each source uses its own matched painting subset.

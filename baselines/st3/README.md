@@ -19,21 +19,6 @@ log loss is reported alongside.
 | CLIP features, same image weights for every language | 0.370 | 0.766 |
 | **CLIP features with language-specific weights (this baseline)** | **0.448** | **0.750** |
 
-## Run
 
-From this folder, using `../../annotations/`, `../../images/` and
-`../../phase_inputs/`. Embedding the 1,658 paintings takes a few minutes on a
-CPU and is cached in `results/`.
 
-```bash
-pip install -r requirements.txt
-python3 clip_language_lr.py --phase dev      # or --phase test once released
-```
-
-It writes `results/<phase>/predictions.csv` and
-`results/st3_<phase>_submission.zip`, ready to upload to Codabench.
-
-## Settings
-
-Logistic regression with L2 regularisation `C = 0.3`, trained on the 16,019
-(painting, language) pairs with at least 5 annotators in the `train` split.
+[Original implementation and configuration](https://github.com/alimisara/artemotion-28/tree/290e1979614985eb0338084616b00beabce637e7/baselines/st3)

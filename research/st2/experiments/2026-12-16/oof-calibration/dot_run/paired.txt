@@ -1,0 +1,2 @@
+delta -0.0032695870416058113 improved 17
+fixed-weight paired interval [-0.00580778 -0.00091753]

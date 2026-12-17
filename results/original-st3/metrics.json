@@ -1,0 +1,55 @@
+{
+  "encoder": "google/siglip2-base-patch16-224@75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+  "models": {
+    "language_prior": {
+      "official_style_contrast": 0.3643938073934239,
+      "official_style_log_loss_bits": 0.8677576488110037,
+      "swahili": {
+        "brier_group": 0.10224266892877075,
+        "brier_vote": 0.24333357801967978,
+        "calibration_gap": 0.02522017760688422,
+        "log_loss_bits": 0.9807414377698214,
+        "mae": 0.2635649546827794,
+        "n": 55,
+        "pearson_across_paintings": null
+      }
+    },
+    "visual_logistic": {
+      "official_style_contrast": 0.4638295979329178,
+      "official_style_log_loss_bits": 0.7513316081420021,
+      "swahili": {
+        "brier_group": 0.056018089954385834,
+        "brier_vote": 0.19710899904529494,
+        "calibration_gap": 0.049991741281094404,
+        "log_loss_bits": 0.835411936416901,
+        "mae": 0.18728307147766746,
+        "n": 55,
+        "pearson_across_paintings": 0.6960380164342886
+      }
+    },
+    "visual_residual": {
+      "official_style_contrast": 0.43064643197901065,
+      "official_style_log_loss_bits": 0.7739461924156061,
+      "swahili": {
+        "brier_group": 0.060073810220893344,
+        "brier_vote": 0.20116472098468377,
+        "calibration_gap": 0.04517284826798862,
+        "log_loss_bits": 0.8520850705098724,
+        "mae": 0.2003011271628467,
+        "n": 55,
+        "pearson_across_paintings": 0.6548619758291307
+      }
+    }
+  },
+  "organizer_reported_clip_dev": {
+    "official_style_contrast": 0.448,
+    "official_style_log_loss_bits": 0.75
+  },
+  "phase": "dev",
+  "rows": 849,
+  "training": {
+    "groups": 16019,
+    "paintings": 1571,
+    "swahili_groups": 993
+  }
+}

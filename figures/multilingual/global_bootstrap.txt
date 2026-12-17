@@ -1,0 +1,1 @@
+Public Development; 83 paintings, paired percentile intervals from 2,000 resamples. Pair and target averages use represented groups within every resample; comparisons are exploratory.
