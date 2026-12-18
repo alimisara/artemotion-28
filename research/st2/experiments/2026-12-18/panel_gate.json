@@ -1,0 +1,199 @@
+{
+  "folds": [
+    {
+      "fold": 0,
+      "anchor_loss": 0.6062500034698952,
+      "rules": {
+        "identity": {
+          "overall": 0.0,
+          "small_panel": 0.0,
+          "large_panel": 0.0,
+          "low_disagreement": 0.0,
+          "high_disagreement": 0.0
+        },
+        "constant": {
+          "overall": -0.0005832681889836517,
+          "small_panel": -5.7382967906692214e-05,
+          "large_panel": -0.000672082006581181,
+          "low_disagreement": -0.0009392771208311503,
+          "high_disagreement": 0.0007053620772098616
+        },
+        "small_panel": {
+          "overall": -8.290887286662414e-06,
+          "small_panel": -5.7382967906692214e-05,
+          "large_panel": 0.0,
+          "low_disagreement": -8.525394635808572e-05,
+          "high_disagreement": 0.0002702889977280162
+        },
+        "large_panel": {
+          "overall": -0.000574977301696989,
+          "small_panel": 0.0,
+          "large_panel": -0.000672082006581181,
+          "low_disagreement": -0.0008540231744730644,
+          "high_disagreement": 0.00043507307948184544
+        },
+        "low_disagreement": {
+          "overall": -0.0007359552950506407,
+          "small_panel": -0.00046233223807848946,
+          "large_panel": -0.0007821659647907714,
+          "low_disagreement": -0.0009392771208311503,
+          "high_disagreement": 0.0
+        },
+        "high_disagreement": {
+          "overall": 0.0001526871060669897,
+          "small_panel": 0.0004049492701717971,
+          "large_panel": 0.00011008395820959039,
+          "low_disagreement": 0.0,
+          "high_disagreement": 0.0007053620772098616
+        },
+        "small_high_disagreement": {
+          "overall": 5.850845430772891e-05,
+          "small_panel": 0.0004049492701717971,
+          "large_panel": 0.0,
+          "low_disagreement": 0.0,
+          "high_disagreement": 0.0002702889977280162
+        }
+      }
+    },
+    {
+      "fold": 1,
+      "anchor_loss": 0.697194174061043,
+      "rules": {
+        "identity": {
+          "overall": 0.0,
+          "small_panel": 0.0,
+          "large_panel": 0.0,
+          "low_disagreement": 0.0,
+          "high_disagreement": 0.0
+        },
+        "constant": {
+          "overall": -0.00029895832178554276,
+          "small_panel": -0.00011408652291550601,
+          "large_panel": -0.00032209730014721104,
+          "low_disagreement": -0.000672180259721311,
+          "high_disagreement": 0.000717409177904657
+        },
+        "small_panel": {
+          "overall": -1.2690907751185023e-05,
+          "small_panel": -0.00011408652291550601,
+          "large_panel": 0.0,
+          "low_disagreement": -1.8017465050760244e-05,
+          "high_disagreement": 1.8145089305577286e-06
+        },
+        "large_panel": {
+          "overall": -0.0002862674140343579,
+          "small_panel": 0.0,
+          "large_panel": -0.00032209730014721104,
+          "low_disagreement": -0.000654162794670551,
+          "high_disagreement": 0.0007155946689740989
+        },
+        "low_disagreement": {
+          "overall": -0.0004916431799317901,
+          "small_panel": -0.00011846760536138566,
+          "large_panel": -0.0005383506907466649,
+          "low_disagreement": -0.000672180259721311,
+          "high_disagreement": 0.0
+        },
+        "high_disagreement": {
+          "overall": 0.00019268485814624676,
+          "small_panel": 4.381082445879475e-06,
+          "large_panel": 0.00021625339059945387,
+          "low_disagreement": 0.0,
+          "high_disagreement": 0.000717409177904657
+        },
+        "small_high_disagreement": {
+          "overall": 4.873486521468546e-07,
+          "small_panel": 4.381082445879475e-06,
+          "large_panel": 0.0,
+          "low_disagreement": 0.0,
+          "high_disagreement": 1.8145089305577286e-06
+        }
+      }
+    },
+    {
+      "fold": 2,
+      "anchor_loss": 0.6333813976465362,
+      "rules": {
+        "identity": {
+          "overall": 0.0,
+          "small_panel": 0.0,
+          "large_panel": 0.0,
+          "low_disagreement": 0.0,
+          "high_disagreement": 0.0
+        },
+        "constant": {
+          "overall": -0.0011798196884141663,
+          "small_panel": 0.0006401476380039287,
+          "large_panel": -0.0015259486330931708,
+          "low_disagreement": -0.0012532117736555682,
+          "high_disagreement": -0.0009751676798752624
+        },
+        "small_panel": {
+          "overall": 0.00010229167989326358,
+          "small_panel": 0.0006401476380039287,
+          "large_panel": 0.0,
+          "low_disagreement": 0.00015107848016835911,
+          "high_disagreement": -3.3749102074498524e-05
+        },
+        "large_panel": {
+          "overall": -0.00128211136830743,
+          "small_panel": 0.0,
+          "large_panel": -0.0015259486330931708,
+          "low_disagreement": -0.0014042902538239277,
+          "high_disagreement": -0.0009414185778007638
+        },
+        "low_disagreement": {
+          "overall": -0.0009224159489101226,
+          "small_panel": 0.0006958967060861379,
+          "large_panel": -0.001230193370682284,
+          "low_disagreement": -0.0012532117736555682,
+          "high_disagreement": 0.0
+        },
+        "high_disagreement": {
+          "overall": -0.00025740373950404347,
+          "small_panel": -5.574906808220904e-05,
+          "large_panel": -0.00029575526241088705,
+          "low_disagreement": 0.0,
+          "high_disagreement": -0.0009751676798752624
+        },
+        "small_high_disagreement": {
+          "overall": -8.908360334492218e-06,
+          "small_panel": -5.574906808220904e-05,
+          "large_panel": 0.0,
+          "low_disagreement": 0.0,
+          "high_disagreement": -3.3749102074498524e-05
+        }
+      }
+    }
+  ],
+  "outer_choices": [
+    {
+      "fold": 0,
+      "choice": "identity",
+      "overall": 0.0,
+      "small_panel": 0.0,
+      "large_panel": 0.0,
+      "low_disagreement": 0.0,
+      "high_disagreement": 0.0
+    },
+    {
+      "fold": 1,
+      "choice": "identity",
+      "overall": 0.0,
+      "small_panel": 0.0,
+      "large_panel": 0.0,
+      "low_disagreement": 0.0,
+      "high_disagreement": 0.0
+    },
+    {
+      "fold": 2,
+      "choice": "low_disagreement",
+      "overall": -0.0009224159489101226,
+      "small_panel": 0.0006958967060861379,
+      "large_panel": -0.001230193370682284,
+      "low_disagreement": -0.0012532117736555682,
+      "high_disagreement": 0.0
+    }
+  ],
+  "passes_gate": false
+}
