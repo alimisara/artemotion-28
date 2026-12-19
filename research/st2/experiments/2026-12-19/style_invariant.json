@@ -1,0 +1,99 @@
+{
+  "blend": 0.1,
+  "folds": [
+    {
+      "fold": 0,
+      "reference": 0.6062500034698955,
+      "overall": {
+        "False": 0.0013119626078873514,
+        "True": 0.0015935143561208731
+      },
+      "heldout_styles": {
+        "Impressionism": {
+          "paintings": 92,
+          "delta": {
+            "False": 0.003669371271791011,
+            "True": 0.00412737946420938
+          }
+        },
+        "Realism": {
+          "paintings": 74,
+          "delta": {
+            "False": 0.00046573903775992687,
+            "True": 0.000507768344011339
+          }
+        },
+        "Post_Impressionism": {
+          "paintings": 43,
+          "delta": {
+            "False": 0.00147095261361474,
+            "True": 0.0013677656458479515
+          }
+        }
+      }
+    },
+    {
+      "fold": 1,
+      "reference": 0.6971941740610426,
+      "overall": {
+        "False": 0.001045238684549754,
+        "True": 0.0010870739996151624
+      },
+      "heldout_styles": {
+        "Impressionism": {
+          "paintings": 99,
+          "delta": {
+            "False": 0.0007860387342765174,
+            "True": 0.0006967014331115129
+          }
+        },
+        "Realism": {
+          "paintings": 74,
+          "delta": {
+            "False": 0.001448149084199768,
+            "True": 0.0016643154643622982
+          }
+        },
+        "Romanticism": {
+          "paintings": 49,
+          "delta": {
+            "False": 0.0004922459600648077,
+            "True": 0.0005978876102428199
+          }
+        }
+      }
+    },
+    {
+      "fold": 2,
+      "reference": 0.6333813976465371,
+      "overall": {
+        "False": 3.9316411526546524e-05,
+        "True": -4.962171837485929e-05
+      },
+      "heldout_styles": {
+        "Impressionism": {
+          "paintings": 91,
+          "delta": {
+            "False": -0.0009207006314714272,
+            "True": -0.0009065985903350393
+          }
+        },
+        "Realism": {
+          "paintings": 69,
+          "delta": {
+            "False": -0.0011584075447298448,
+            "True": -0.0011381544778085173
+          }
+        },
+        "Post_Impressionism": {
+          "paintings": 51,
+          "delta": {
+            "False": -0.0012972365156755927,
+            "True": -0.0012858646901747761
+          }
+        }
+      }
+    }
+  ],
+  "passed": false
+}
