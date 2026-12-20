@@ -1,0 +1,62 @@
+{
+  "folds": [
+    {
+      "fold": 0,
+      "reference": 0.6062500034698952,
+      "stress": {
+        "full": {
+          "simple": 0.6818714046423123,
+          "weighted": 0.6746795612305473
+        },
+        "positive_removed": {
+          "simple": 0.699397915915817,
+          "weighted": 0.6909589343973588
+        },
+        "rare_source_removed": {
+          "simple": 0.6865189726741772,
+          "weighted": 0.6802849172163465
+        }
+      },
+      "blend_delta": 0.002218103801404414
+    },
+    {
+      "fold": 1,
+      "reference": 0.697194174061043,
+      "stress": {
+        "full": {
+          "simple": 0.7679602301716505,
+          "weighted": 0.7631553332882124
+        },
+        "positive_removed": {
+          "simple": 0.7703372885600658,
+          "weighted": 0.7657826731542534
+        },
+        "rare_source_removed": {
+          "simple": 0.7742735633205543,
+          "weighted": 0.7700846347010729
+        }
+      },
+      "blend_delta": 0.0016275340827638374
+    },
+    {
+      "fold": 2,
+      "reference": 0.6333813976465362,
+      "stress": {
+        "full": {
+          "simple": 0.7053363278697935,
+          "weighted": 0.6977788583003979
+        },
+        "positive_removed": {
+          "simple": 0.7161833071146049,
+          "weighted": 0.7085724378031228
+        },
+        "rare_source_removed": {
+          "simple": 0.7078205194102659,
+          "weighted": 0.7006350454594781
+        }
+      },
+      "blend_delta": -5.0790867078931434e-05
+    }
+  ],
+  "passed": false
+}
