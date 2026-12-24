@@ -1,0 +1,67 @@
+{
+  "folds": [
+    {
+      "fold": 0,
+      "anchor": 0.6062500034698955,
+      "latent": 0.6273427933965616,
+      "visual_latent": 0.6170906584524648,
+      "latent_blend_delta": 0.0006555235793040959,
+      "visual_blend_delta": -0.00047066746671886595,
+      "panel_fit": {
+        "converged": true,
+        "iterations": 36,
+        "objective": 26829.36650416737
+      },
+      "visual_fit": {
+        "converged": true,
+        "iterations": 88,
+        "objective": 26131.298205026735
+      }
+    },
+    {
+      "fold": 1,
+      "anchor": 0.6971941740610427,
+      "latent": 0.7203149273587861,
+      "visual_latent": 0.7051683273390442,
+      "latent_blend_delta": 0.0008083913073708704,
+      "visual_blend_delta": -0.001393692557721149,
+      "panel_fit": {
+        "converged": true,
+        "iterations": 35,
+        "objective": 26711.245643653638
+      },
+      "visual_fit": {
+        "converged": true,
+        "iterations": 74,
+        "objective": 26029.34503084988
+      }
+    },
+    {
+      "fold": 2,
+      "anchor": 0.6333813976465371,
+      "latent": 0.6576013562794563,
+      "visual_latent": 0.6451633974699013,
+      "latent_blend_delta": 0.000721875031367003,
+      "visual_blend_delta": -0.0002502574200995422,
+      "panel_fit": {
+        "converged": true,
+        "iterations": 45,
+        "objective": 26516.09419632787
+      },
+      "visual_fit": {
+        "converged": true,
+        "iterations": 83,
+        "objective": 25825.897432439484
+      }
+    }
+  ],
+  "blend": 0.2,
+  "rank": 2,
+  "quadrature_nodes_per_factor": 9,
+  "passed": true,
+  "development": {
+    "log_loss": 0.691213674487862,
+    "jsd": 0.04771403257723924,
+    "shift_correlation": 0.752743157184487
+  }
+}
