@@ -1,0 +1,23 @@
+{
+  "reference": {
+    "log_loss": 0.6877389002897155,
+    "jsd": 0.04644653418478687,
+    "shift_correlation": 0.7542278792336812
+  },
+  "candidate": {
+    "log_loss": 0.691213674487862,
+    "jsd": 0.047714032577239225,
+    "shift_correlation": 0.752743157184487
+  },
+  "paired_delta": 0.0034747741981463695,
+  "fixed_weight_painting_bootstrap_95": [
+    0.0008145393485745793,
+    0.00644819873121979
+  ],
+  "targets_improved": 6,
+  "support": {
+    "triples": 2320,
+    "paintings": 83,
+    "targets": 21
+  }
+}
