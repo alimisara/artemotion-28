@@ -1,0 +1,164 @@
+{
+  "folds": [
+    {
+      "fold": 0,
+      "anchor": 0.6062500034698955,
+      "nominal_delta": 0.00014529056734784542,
+      "robust_delta": -0.0002415488905139,
+      "subgroups": [
+        {
+          "group": 0,
+          "paintings": 70,
+          "weight": 0.014016086564925933,
+          "nominal_delta": 0.003720098502273349,
+          "robust_delta": 0.0023290049448825532
+        },
+        {
+          "group": 1,
+          "paintings": 59,
+          "weight": 0.011298564760089702,
+          "nominal_delta": -0.014415352214937447,
+          "robust_delta": -0.012299370924869909
+        },
+        {
+          "group": 2,
+          "paintings": 273,
+          "weight": 0.16022260036152258,
+          "nominal_delta": 0.0012312000975248322,
+          "robust_delta": 0.0010630461956196843
+        },
+        {
+          "group": 3,
+          "paintings": 272,
+          "weight": 0.18014645838215404,
+          "nominal_delta": -0.0010171253172413003,
+          "robust_delta": -0.0016319496028010978
+        },
+        {
+          "group": 4,
+          "paintings": 175,
+          "weight": 0.22576131307355143,
+          "nominal_delta": 0.000756295531166681,
+          "robust_delta": 0.00026290537155113325
+        },
+        {
+          "group": 5,
+          "paintings": 175,
+          "weight": 0.40855497685775627,
+          "nominal_delta": 0.0001743836436679045,
+          "robust_delta": -0.00017357549657876233
+        }
+      ],
+      "worst_nominal": 0.003720098502273349,
+      "worst_robust": 0.0023290049448825532
+    },
+    {
+      "fold": 1,
+      "anchor": 0.6971941740610427,
+      "nominal_delta": -0.0008080227659924598,
+      "robust_delta": -0.00094440837098946,
+      "subgroups": [
+        {
+          "group": 0,
+          "paintings": 73,
+          "weight": 0.014838732526044984,
+          "nominal_delta": -0.0022012116815955285,
+          "robust_delta": -0.002241897758067707
+        },
+        {
+          "group": 1,
+          "paintings": 60,
+          "weight": 0.00855165044248743,
+          "nominal_delta": -0.004396289275589517,
+          "robust_delta": -0.0048446488696929305
+        },
+        {
+          "group": 2,
+          "paintings": 257,
+          "weight": 0.1477017008284011,
+          "nominal_delta": -0.0007748855086459705,
+          "robust_delta": -0.000648980037929767
+        },
+        {
+          "group": 3,
+          "paintings": 256,
+          "weight": 0.23156252121154708,
+          "nominal_delta": -0.002319022062386819,
+          "robust_delta": -0.00215655757861487
+        },
+        {
+          "group": 4,
+          "paintings": 187,
+          "weight": 0.19745956664555392,
+          "nominal_delta": -0.00016310470709860405,
+          "robust_delta": 0.0002831952361041994
+        },
+        {
+          "group": 5,
+          "paintings": 187,
+          "weight": 0.3998858283459655,
+          "nominal_delta": -0.0001353060143282326,
+          "robust_delta": -0.0008262307035799368
+        }
+      ],
+      "worst_nominal": -0.0001353060143282326,
+      "worst_robust": 0.0002831952361041994
+    },
+    {
+      "fold": 2,
+      "anchor": 0.6333813976465371,
+      "nominal_delta": 0.001751069817271098,
+      "robust_delta": 0.0013401812841292028,
+      "subgroups": [
+        {
+          "group": 0,
+          "paintings": 78,
+          "weight": 0.014909015011291821,
+          "nominal_delta": 0.005014927261340765,
+          "robust_delta": 0.0024790016576433115
+        },
+        {
+          "group": 1,
+          "paintings": 65,
+          "weight": 0.012949829202554884,
+          "nominal_delta": 0.005010469392907728,
+          "robust_delta": 0.0029698395869005366
+        },
+        {
+          "group": 2,
+          "paintings": 269,
+          "weight": 0.1781640638757812,
+          "nominal_delta": -0.0008042072346657118,
+          "robust_delta": -0.0008027419330162675
+        },
+        {
+          "group": 3,
+          "paintings": 267,
+          "weight": 0.20704848915018242,
+          "nominal_delta": 0.0026798695305904046,
+          "robust_delta": 0.0023489153080129706
+        },
+        {
+          "group": 4,
+          "paintings": 171,
+          "weight": 0.2235935877795936,
+          "nominal_delta": -0.0006286569639042413,
+          "robust_delta": -0.0007689541259086835
+        },
+        {
+          "group": 5,
+          "paintings": 171,
+          "weight": 0.36333501498059606,
+          "nominal_delta": 0.0036891545572617108,
+          "robust_delta": 0.0030092792104419877
+        }
+      ],
+      "worst_nominal": 0.005014927261340765,
+      "worst_robust": 0.0030092792104419877
+    }
+  ],
+  "tau_nats": 0.005,
+  "ridge": 0.025,
+  "robust_fraction": 0.5,
+  "passed": false
+}
