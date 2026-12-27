@@ -1,0 +1,77 @@
+{
+  "blend": 0.2,
+  "folds": [
+    {
+      "fold": 0,
+      "paintings": 518,
+      "reference": 0.6062500034698955,
+      "iterations": {
+        "language": 18,
+        "visual": 66
+      },
+      "language": {
+        "standalone": 0.6245135239441362,
+        "blend": 0.6052190869246059,
+        "delta": -0.0010309165452896396
+      },
+      "visual": {
+        "standalone": 0.6162918329719335,
+        "blend": 0.604635629353915,
+        "delta": -0.0016143741159805325
+      },
+      "visual_offset": {
+        "loss": 0.6061814686396424,
+        "delta": -6.853483025315299e-05
+      }
+    },
+    {
+      "fold": 1,
+      "paintings": 517,
+      "reference": 0.6971941740610427,
+      "iterations": {
+        "language": 18,
+        "visual": 64
+      },
+      "language": {
+        "standalone": 0.7126511908062702,
+        "blend": 0.6952883986982241,
+        "delta": -0.0019057753628185514
+      },
+      "visual": {
+        "standalone": 0.7026670811834336,
+        "blend": 0.6940513564501755,
+        "delta": -0.00314281761086721
+      },
+      "visual_offset": {
+        "loss": 0.6964404520749015,
+        "delta": -0.0007537219861412092
+      }
+    },
+    {
+      "fold": 2,
+      "paintings": 518,
+      "reference": 0.6333813976465371,
+      "iterations": {
+        "language": 17,
+        "visual": 60
+      },
+      "language": {
+        "standalone": 0.663623405476063,
+        "blend": 0.6346025975321224,
+        "delta": 0.0012211998855853334
+      },
+      "visual": {
+        "standalone": 0.6558914514657181,
+        "blend": 0.6342965985659095,
+        "delta": 0.0009152009193723609
+      },
+      "visual_offset": {
+        "loss": 0.6334972281786859,
+        "delta": 0.00011583053214880845
+      }
+    }
+  ],
+  "reference_mean": 0.6456085250591584,
+  "promote_blend": false,
+  "promote_offset": false
+}
