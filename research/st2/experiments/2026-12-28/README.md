@@ -1,0 +1,15 @@
+# Cross-fitted visual emotion projection (2026-12-28)
+
+This experiment learns a compact supervised representation of OpenCLIP images from language-adjusted emotion distributions, separately from the ST2 conditional predictor. The control learns from the eight scored emotions in groups with at least five scored votes. The expanded representation uses all ten annotation categories (including "something else" and "other") and groups of any size. Neither catch-all category is counted as a binary ST2 outcome. Only official Train annotations are used in the projection.
+
+For each painting-disjoint outer fold, the representation of each fitting painting is obtained by three-way **inner painting-disjoint cross-fitting**. The held-out paintings are projected using only the outer fitting paintings. Kernel ridge uses exp(4(cosine-1)), ridge 0.8, and two language-prior pseudo-votes per group. A binomial ridge model (0.025) predicts target sentiment given the revealed panel, target language, and projected visual features. The matched panel-only control omits the visual features. The primary arm mixes 20% of the independent probability with the conditional incumbent; a Train-only diagnostic instead adds 20% of the visual-minus-panel logit contrast. Official macro pair weights and the existing four-mask, three-fold Train design are preserved. The incumbent uses archived upstream OOF forecasts, not a newly refitted fully nested pipeline.
+
+## Result
+The expanded visual projection beats the matched panel-only probability model on every fold, but its 20% probability blend is worse than the incumbent on all three folds (+0.0022883, +0.0007116, +0.0003175 bits). The diagnostic expanded visual logit contrast is better than incumbent on all three folds (-0.0004397, -0.0007810, -0.0000088), but does not beat the matched eligible-only visual contrast on fold 1. The stricter all-fold matched-control gate rejects both arms. No Development labels were scored; no new model was selected. See train.json for aggregate results. Reference Train mean: 0.6456085251; unchanged previously verified local Development reference: 0.6877389003.
+
+## Reproduce
+Use the public repository inputs and the archived calibration replay under research/st2/experiments/2026-12-16/oof-calibration. From a scratch child directory of a checkout containing research/, annotations/, tables/, phase_inputs/, and results/st2-visual-ablation/openclip_embeddings.npz, link the first four directories, copy the archived base69175.zip, and put emotion_projection.py in a subdirectory named supervised_bottleneck. The existing OpenCLIP bank has SHA256 4d42f87d2d466adf9494b9021235dfb11537004af81ec29076ffc5264bc02186. Use NumPy, pandas, scipy, scikit-learn, and the archived replay requirements.
+
+    PYTHONPATH=..:../research/st2/experiments/2026-12-16/oof-calibration OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python supervised_bottleneck/emotion_projection.py cv
+
+The program saves only aggregate Train metrics. Separate predict/evaluate commands are guarded by the Train gate. Archive contents, row predictions and learned weights are not published.
