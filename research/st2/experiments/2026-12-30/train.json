@@ -1,0 +1,83 @@
+{
+  "folds": [
+    {
+      "fold": 0,
+      "paintings": 518,
+      "reference": 0.6062500034698952,
+      "fit": {
+        "binomial": {
+          "iterations": 35
+        },
+        "beta": {
+          "iterations": 29,
+          "concentration_quantiles": [
+            10.73100984934947,
+            10.989352812535355,
+            11.417055307994074
+          ]
+        }
+      },
+      "binomial": 0.6321555263950386,
+      "binomial_blend": 0.608061818114503,
+      "beta": 0.6329007651246112,
+      "beta_blend": 0.6081371045677861,
+      "beta_offset": 0.6062862814978928
+    },
+    {
+      "fold": 1,
+      "paintings": 517,
+      "reference": 0.697194174061043,
+      "fit": {
+        "binomial": {
+          "iterations": 33
+        },
+        "beta": {
+          "iterations": 28,
+          "concentration_quantiles": [
+            10.851008845477107,
+            11.085692114830799,
+            11.533666725199906
+          ]
+        }
+      },
+      "binomial": 0.7227516716688991,
+      "binomial_blend": 0.6984264540793776,
+      "beta": 0.7223994956932918,
+      "beta_blend": 0.698265147768222,
+      "beta_offset": 0.6969974462789832
+    },
+    {
+      "fold": 2,
+      "paintings": 518,
+      "reference": 0.6333813976465362,
+      "fit": {
+        "binomial": {
+          "iterations": 32
+        },
+        "beta": {
+          "iterations": 28,
+          "concentration_quantiles": [
+            10.841029852865768,
+            11.310164240568398,
+            12.203027481101355
+          ]
+        }
+      },
+      "binomial": 0.6540901153049526,
+      "binomial_blend": 0.6334178491223063,
+      "beta": 0.6546088292535264,
+      "beta_blend": 0.6333840415800895,
+      "beta_offset": 0.6333286065513475
+    }
+  ],
+  "mean": {
+    "reference": 0.6456085250591581,
+    "binomial": 0.6696657711229634,
+    "binomial_blend": 0.6466353737720624,
+    "beta": 0.6699696966904765,
+    "beta_blend": 0.6465954313053659,
+    "beta_offset": 0.6455374447760746
+  },
+  "promote_blend": false,
+  "promote_offset": false
+}
