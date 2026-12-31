@@ -1,0 +1,56 @@
+{
+  "folds": [
+    {
+      "fold": 0,
+      "paintings": 518,
+      "reference": 0.6062500034698952,
+      "control": 0.6321555263950386,
+      "pixels": 0.6323780191774659,
+      "control_blend": 0.608061818114503,
+      "pixels_blend": 0.6080802052986568,
+      "pixels_offset": 0.6062939593845527,
+      "iterations": {
+        "control": 35,
+        "pixels": 34
+      }
+    },
+    {
+      "fold": 1,
+      "paintings": 517,
+      "reference": 0.697194174061043,
+      "control": 0.7227516716688991,
+      "pixels": 0.7218328137033151,
+      "control_blend": 0.6984264540793776,
+      "pixels_blend": 0.698294161310633,
+      "pixels_offset": 0.6970576819967538,
+      "iterations": {
+        "control": 33,
+        "pixels": 32
+      }
+    },
+    {
+      "fold": 2,
+      "paintings": 518,
+      "reference": 0.6333813976465362,
+      "control": 0.6540901153049526,
+      "pixels": 0.6532704008667293,
+      "control_blend": 0.6334178491223063,
+      "pixels_blend": 0.6332397318226828,
+      "pixels_offset": 0.633208922841056,
+      "iterations": {
+        "control": 32,
+        "pixels": 32
+      }
+    }
+  ],
+  "mean": {
+    "reference": 0.6456085250591581,
+    "control": 0.6696657711229634,
+    "pixels": 0.66916041124917,
+    "control_blend": 0.6466353737720624,
+    "pixels_blend": 0.6465380328106576,
+    "pixels_offset": 0.6455201880741208
+  },
+  "promote_blend": false,
+  "promote_offset": false
+}
