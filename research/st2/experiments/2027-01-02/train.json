@@ -1,0 +1,91 @@
+{
+  "components": 8,
+  "max_em_steps": 50,
+  "ridge": 0.018,
+  "language_pseudo_votes": 10.0,
+  "folds": [
+    {
+      "fold": 0,
+      "paintings": 518,
+      "reference": 0.6062500034698952,
+      "panel": 0.6694527973744384,
+      "visual": 0.6656468923937306,
+      "blend": 0.6086108166172669,
+      "offset": 0.606260117181571,
+      "fit": {
+        "panel": {
+          "iterations": 50,
+          "penalized_log_likelihood": -26.919284132764133,
+          "min_step": 6.587722094053561e-06,
+          "mixture_weight_min": 0.06021545024141559,
+          "source_denominator_fallbacks": 0
+        },
+        "visual": {
+          "iterations": 50,
+          "penalized_log_likelihood": -26.509302884277393,
+          "min_step": 0.0002610851817088644,
+          "mixture_weight_min": 0.07476844575410313,
+          "source_denominator_fallbacks": 0
+        }
+      }
+    },
+    {
+      "fold": 1,
+      "paintings": 517,
+      "reference": 0.697194174061043,
+      "panel": 0.7803593135635275,
+      "visual": 0.7744120378312388,
+      "blend": 0.7039894860635306,
+      "offset": 0.6974839151240058,
+      "fit": {
+        "panel": {
+          "iterations": 50,
+          "penalized_log_likelihood": -26.77182946018711,
+          "min_step": 3.337129700753394e-05,
+          "mixture_weight_min": 0.057980851812016995,
+          "source_denominator_fallbacks": 0
+        },
+        "visual": {
+          "iterations": 50,
+          "penalized_log_likelihood": -26.396877744455278,
+          "min_step": 6.377802069579275e-06,
+          "mixture_weight_min": 0.08185666448804675,
+          "source_denominator_fallbacks": 0
+        }
+      }
+    },
+    {
+      "fold": 2,
+      "paintings": 518,
+      "reference": 0.6333813976465362,
+      "panel": 0.6832657981885596,
+      "visual": 0.6771206380317383,
+      "blend": 0.6341730287122304,
+      "offset": 0.6337239657844941,
+      "fit": {
+        "panel": {
+          "iterations": 50,
+          "penalized_log_likelihood": -26.600449218282616,
+          "min_step": 7.577927551238872e-05,
+          "mixture_weight_min": 0.07868962898148887,
+          "source_denominator_fallbacks": 0
+        },
+        "visual": {
+          "iterations": 50,
+          "penalized_log_likelihood": -26.193185968243885,
+          "min_step": 1.8205566409079665e-05,
+          "mixture_weight_min": 0.07015592945522148,
+          "source_denominator_fallbacks": 0
+        }
+      }
+    }
+  ],
+  "mean": {
+    "reference": 0.6456085250591581,
+    "panel": 0.7110259697088419,
+    "visual": 0.7057265227522359,
+    "blend": 0.648924443797676,
+    "offset": 0.6458226660300236
+  },
+  "selected": null
+}
