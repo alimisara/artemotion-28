@@ -1,0 +1,51 @@
+{
+  "development": {
+    "encoder": {
+      "model": "openai/clip-vit-base-patch32",
+      "revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+      "weight_sha256": "a63082132ba4f97a80bea76823f544493bffa8082296d62d71581a4feff1576f",
+      "config_sha256": "b575ef3c36f2a057fa19e221650105052d61cc9c1a972ec15019c6261ec98770",
+      "preprocess_sha256": "910e70b3956ac9879ebc90b22fb3bc8a75b6a0677814500101a4c072bd7857bd",
+      "torch": "2.5.1+cpu",
+      "pillow": "13.1.0",
+      "images": 1656,
+      "new_images_encoded": 1656
+    },
+    "phase": "dev",
+    "train_paintings": 1571,
+    "train_groups": 16019,
+    "phase_rows": 849,
+    "phase_paintings": 85,
+    "target_languages": 22,
+    "sparse_model_iterations": 78,
+    "phase_csv_sha256": "d777a7da97e14f7ed88c33dab20feb60c2f78549374b2b1b8ba91b1b3fc7f7e5",
+    "contrast": 0.4494273765711588,
+    "log_loss_bits": 0.7502724503965212,
+    "contrast_paintings": 82,
+    "elapsed_seconds": 99.63,
+    "max_rss_mib": 1488.9
+  },
+  "replay": {
+    "exact_prediction_csv": true,
+    "elapsed_seconds": 9.54,
+    "max_rss_mib": 1048.0
+  },
+  "synthetic_test": {
+    "phase_rows": 9,
+    "phase_paintings": 1,
+    "target_languages": 9,
+    "new_images_encoded": 1,
+    "schema_valid": true,
+    "elapsed_seconds": 10.55
+  },
+  "versions": {
+    "torch": "2.5.1+cpu",
+    "torchvision": "0.20.1+cpu",
+    "transformers": "4.49.0",
+    "numpy": "2.6.0",
+    "pandas": "2.2.3",
+    "scipy": "1.17.0",
+    "scikit-learn": "1.8.0",
+    "pillow": "13.1.0"
+  }
+}
